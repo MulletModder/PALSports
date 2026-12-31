@@ -1,4 +1,4 @@
-PAL SPORTS v0.5.6 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.5.7 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -44,6 +44,8 @@ THE BOTTOM SCREEN
 During a match, touch Scores, Map or Media. The media player reads:
   music   /3ds/PALSports/music
   videos  /3ds/PALSports/videos
+Playlists: make a folder inside music or videos, for example /3ds/PALSports/videos/Party night. Every folder is a playlist under Lists. Touch the stars at songs and videos to fill "My favorites".
+Club house TV: touch TV next to a playlist and the TV plays it by itself whenever you're in the club house. It waits while you're in a stadium. Touch it again to turn it off. It's off until you pick one.
 Full screen (or a touch on the small picture) fills the whole bottom screen. Touch the picture to show or hide the buttons. "Fill" cuts off the edges so there are no black bars, "Top too" also uses the top screen. X or SELECT goes back.
 Game sound: turns the game's own sounds off while something plays. Quiet videos and songs are made louder on their own.
 In the club house the TV hangs by the pool table, and the singer's mouth follows the song.
@@ -68,4 +70,4 @@ GRAPHICS AND SPEED (Options)
   Show the speed puts pictures per second on the top screen, with the time for
   the graphics chip and the game. Under 16.7 ms each means a full 60.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.6.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.7.zip.

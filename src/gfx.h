@@ -23,7 +23,7 @@ void plat_amb(int s,float v); // the background of the place: a sound that goes 
 void plat_music(int which);                  // 0 off, 1 menu tune, 2 club house tune, 3 crowd, 4 the singer's own song, 5 disco, 6 disco during a match
 void plat_save(const void*d,int n); bool plat_load_save(void*d,int n);
 bool plat_ask(char*buf,int max,const char*hint);
-int  plat_list(const char*dir,char (*out)[96],int max); char*plat_text(const char*path); // small text files on the SD card
+int  plat_list(const char*dir,char (*out)[96],int max); char*plat_text(const char*path); void plat_puttext(const char*path,const char*t); // small text files on the SD card
 bool plat_old_pal(uint8_t*look,int n);        // the PAL from Counter Force, if there is one
 bool plat_new3ds(void); double plat_time(void);
 int  plat_dir(const char*dir,char (*out)[96],int max); FILE*plat_fopen(const char*path); // whole paths: sdmc:/ or romfs:/

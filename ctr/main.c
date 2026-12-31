@@ -108,6 +108,7 @@ int plat_list(const char*p,char(*o)[96],int m){char b[200];snprintf(b,200,DIR_"/
 FILE*plat_fopen(const char*p){return fopen(p,"rb");}
 char*plat_text(const char*p){char b[200];snprintf(b,200,DIR_"/%s",p);FILE*f=fopen(b,"rb");if(!f)return 0;fseek(f,0,SEEK_END);long z=ftell(f);rewind(f);if(z<0||z>65536)z=65536;char*t=calloc(1,z+1);if(t)fread(t,1,z,f);fclose(f);return t;}
 static void folders(void){static const char*const n[]={"sdmc:/3ds",DIR_,DIR_"/music",DIR_"/videos",DIR_"/npcs"};for(int i=0;i<5;i++)mkdir(n[i],0777);}
+void plat_puttext(const char*p,const char*t){char b[200];snprintf(b,200,DIR_"/%s",p);FILE*f=fopen(b,"wb");if(f){fwrite(t,1,strlen(t),f);fclose(f);}}
 void plat_save(const void*d,int n){FILE*f=fopen(DIR_"/save.new","wb");if(!f)return;bool ok=fwrite(d,1,n,f)==(size_t)n;ok&=!fclose(f);if(ok){remove(DIR_"/save.bin");rename(DIR_"/save.new",DIR_"/save.bin");}}
 bool plat_load_save(void*d,int n){FILE*f=fopen(DIR_"/save.bin","rb");if(!f)f=fopen(DIR_"/save.new","rb");if(!f)return false;bool ok=fread(d,1,n,f)==(size_t)n;fclose(f);return ok;}
 bool plat_old_pal(u8*o,int n){FILE*f=fopen("sdmc:/3ds/Fizzkeg/save.bin","rb");if(!f)return false;u8 b[64];int k=fread(b,1,4+n,f);fclose(f);int m;memcpy(&m,b,4);if(k!=4+n||m!=0x465A4B36)return false;memcpy(o,b+4,n);return true;}
