@@ -1,4 +1,4 @@
-PAL SPORTS v0.3.2 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.3.3 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -36,4 +36,4 @@ Menu, Online leaderboard. It asks before it shows you to anyone. If you say yes,
 SETTINGS FILES
 Your progress is in /3ds/PALSports/save.bin.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.3.2.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.3.3.zip.

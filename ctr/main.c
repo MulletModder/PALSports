@@ -24,7 +24,17 @@ void __system_allocateHeaps(void){Handle r=0;s64 lim=0,cur=0;ResourceLimitType t
 static C3D_Tex tx[80];static u8 tmode[80];static int ntx;static Vtx*vb[8];static int nvb;static int uM,uT,uO,uA,uK,uG;static C3D_Mtx proj,view,pv;static bool two,bottom;static float iod;static int curTex=-1,curFl=-1,curVb=-2;
 #define DYN 40000
 static Vtx*dyn[2];static int dn,di;static bool romok;static void fail(const char*w,const char*n);
-void*plat_load(const char*n,int*s){char b[80];snprintf(b,80,"romfs:/%s",n);FILE*f=fopen(b,"rb");if(!f)fail("A file of the game is missing",n);fseek(f,0,SEEK_END);*s=ftell(f);rewind(f);void*p=malloc(*s);if(!p)fail("Out of memory at",n);fread(p,1,*s,f);fclose(f);return p;}
+// ---- starting up: a picture with a bar while the files load. A start that never got as far as the first pictures is remembered, and the next one leaves out what could be in the way
+#define DIR_ "sdmc:/3ds/PALSports"
+#define TX_FILES 30 // about as many files as load besides the sounds
+#define BOOT DIR_"/start.txt"
+static bool booting,safe;static int bootn;static char at_[48]="the beginning";
+static void bootlog(const char*s){FILE*f=fopen(BOOT,"w");if(f){fprintf(f,"%s\n",s);fclose(f);}}
+static void box(u8*fb,int x,int y,int w,int h,int r,int g,int b){for(int i=x;i<x+w;i++)for(int j=y;j<y+h;j++){u8*p=fb+(i*240+239-j)*3;p[0]=b;p[1]=g;p[2]=r;}}
+static void bar(void){u8*fb=gfxGetFramebuffer(GFX_BOTTOM,GFX_LEFT,NULL,NULL);int k=bootn*200/(TX_FILES+S_COUNT);box(fb,0,0,320,240,26,72,92);box(fb,56,112,208,16,14,40,54);box(fb,60,116,k>200?200:k,8,255,206,58);gfxFlushBuffers();gfxScreenSwapBuffers(GFX_BOTTOM,false);}
+static void at_file(const char*n){snprintf(at_,sizeof at_,"%s",n);if(booting){bootn++;if(bootn%3==1)bar();}}
+static FILE*open_(const char*n){char b[80];snprintf(b,80,"romfs:/%s",n);FILE*f=fopen(b,"rb");if(!f)fail("A file of the game is missing",n);setvbuf(f,NULL,_IONBF,0);return f;} // in one go: small pieces take a real console many seconds
+void*plat_load(const char*n,int*s){at_file(n);FILE*f=open_(n);fseek(f,0,SEEK_END);*s=ftell(f);rewind(f);void*p=malloc(*s);if(!p)fail("Out of memory at",n);fread(p,1,*s,f);fclose(f);return p;}
 static u8 M8[8];static void mort_init(void){for(int x=0;x<8;x++)M8[x]=(x&1)|(x&2)<<1|(x&4)<<2;}
 static void fill(C3D_Tex*t,const char*name,int mode){char b[40];int n;snprintf(b,40,"%s.tex",name);u8*d=plat_load(b,&n),*s=d+4;int w=d[0]|d[1]<<8,h=d[2]|d[3]<<8;bool m=mode&&w>=64;
   if(!t->data){bool ok;int fm=mode==1?GPU_RGB565:GPU_RGBA8;if(m)ok=C3D_TexInitMipmap(t,w,h,fm);else ok=C3D_TexInit(t,w,h,fm);if(!ok)fail("No room for the picture",name);}
@@ -45,7 +55,7 @@ void gfx_yuv(int id,const u8*const p[3],const int s[3],int w,int h){C3D_Tex*t=&t
   #define C8(v) ((v)<0?0:(v)>255?255:(v))
   for(int y=0;y<h;y++){const u8*Y=p[0]+y*s[0],*U=p[1]+(y>>1)*s[1],*V=p[2]+(y>>1)*s[2];u16*d=(u16*)t->data+(y>>3)*W*8+M8[y&7]*2;for(int x=0;x<w;x++){int c=298*(Y[x]-16)+128,u=U[x>>1]-128,v=V[x>>1]-128,r=(c+409*v)>>8,g=(c-100*u-208*v)>>8,b=(c+516*u)>>8;d[(x>>3)*64+M8[x&7]]=(C8(r)>>3)<<11|(C8(g)>>2)<<5|C8(b)>>3;}}C3D_TexFlush(t);}
 int gfx_vbuf(const Vtx*v,int n){Vtx*p=linearAlloc(n*sizeof(Vtx));if(!p||nvb>=8)fail("No room for the models","");vb[nvb]=p;memcpy(p,v,n*sizeof(Vtx));GSPGPU_FlushDataCache(p,n*sizeof(Vtx));return nvb++;}
-int gfx_vfile(const char*name,int word,void**head){char b[80];snprintf(b,80,"romfs:/%s",name);FILE*f=fopen(b,"rb");if(!f)fail("A file of the game is missing",name);int h[2]={0};fread(h,4,2,f);fseek(f,0,SEEK_END);int k=h[word]*sizeof(Vtx),s=ftell(f)-k;rewind(f);*head=malloc(s);Vtx*p=linearAlloc(k);if(!*head||!p||nvb>=8)fail("No room for the models",name);fread(*head,1,s,f);if(fread(p,1,k,f)!=(size_t)k)fail("A file of the game can't be read",name);fclose(f);GSPGPU_FlushDataCache(p,k);vb[nvb]=p;return nvb++;}
+int gfx_vfile(const char*name,int word,void**head){at_file(name);FILE*f=open_(name);int h[2]={0};fread(h,4,2,f);fseek(f,0,SEEK_END);int k=h[word]*sizeof(Vtx),s=ftell(f)-k;rewind(f);*head=malloc(s);Vtx*p=linearAlloc(k);if(!*head||!p||nvb>=8)fail("No room for the models",name);fread(*head,1,s,f);if(fread(p,1,k,f)!=(size_t)k)fail("A file of the game can't be read",name);fclose(f);GSPGPU_FlushDataCache(p,k);vb[nvb]=p;return nvb++;}
 void gfx_vupdate(int b,const Vtx*v,int n){memcpy(vb[b],v,n*sizeof(Vtx));GSPGPU_FlushDataCache(vb[b],n*sizeof(Vtx));}
 static void conv(C3D_Mtx*o,const M4*a){for(int i=0;i<4;i++){o->r[i].x=a->m[i][0];o->r[i].y=a->m[i][1];o->r[i].z=a->m[i][2];o->r[i].w=a->m[i][3];}}
 void gfx_camera(const M4*v,float f){two=false;Mtx_PerspStereoTilt(&proj,f,C3D_AspectRatioTop,gfx_near,gfx_far,iod*app_depth*app_focus,app_focus,false);conv(&view,v);Mtx_Multiply(&pv,&proj,&view);}
@@ -55,7 +65,8 @@ static void state(int t,int fl){if(t!=curTex){C3D_TexBind(0,&tx[t]);curTex=t;}if
   if(fl&(F_BLEND|F_ADD)){int d=(fl&F_ADD)?GPU_ONE:GPU_ONE_MINUS_SRC_ALPHA;C3D_AlphaBlend(GPU_BLEND_ADD,GPU_BLEND_ADD,GPU_SRC_ALPHA,d,GPU_ONE,d);C3D_AlphaTest(true,GPU_GREATER,3);}else{C3D_AlphaBlend(GPU_BLEND_ADD,GPU_BLEND_ADD,GPU_ONE,GPU_ZERO,GPU_ONE,GPU_ZERO);C3D_AlphaTest(false,GPU_ALWAYS,0);}}
 static void src(int id,Vtx*p){if(curVb==id)return;curVb=id;C3D_BufInfo*b=C3D_GetBufInfo();BufInfo_Init(b);BufInfo_Add(b,p,sizeof(Vtx),3,0x210);}
 static void unis(const float*t,float u,float v){C3D_FVUnifSet(GPU_VERTEX_SHADER,uA,gfx_la[0],gfx_la[1],gfx_la[2],1);C3D_FVUnifSet(GPU_VERTEX_SHADER,uK,gfx_lk[0],gfx_lk[1],gfx_lk[2],0);C3D_FVUnifSet(GPU_VERTEX_SHADER,uG,gfx_lg[0],gfx_lg[1],gfx_lg[2],gfx_lg[3]);if(t)C3D_FVUnifSet(GPU_VERTEX_SHADER,uT,t[0],t[1],t[2],t[3]);else C3D_FVUnifSet(GPU_VERTEX_SHADER,uT,1,1,1,1);C3D_FVUnifSet(GPU_VERTEX_SHADER,uO,u,v,0,0);}
-void gfx_draw(int b,int first,int n,int t,const M4*m,const float*tint,float u,float v,int fl){C3D_Mtx M,R;conv(&M,m);Mtx_Multiply(&R,&pv,&M);state(t,fl);src(b,vb[b]);C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER,uM,&R);unis(tint,u,v);C3D_DrawArrays(GPU_TRIANGLES,first,n);}
+void gfx_draw(int b,int first,int n,int t,const M4*m,const float*tint,float u,float v,int fl){if(n<3)return; // nothing to draw freezes the real graphics chip (an emulator doesn't mind)
+  C3D_Mtx M,R;conv(&M,m);Mtx_Multiply(&R,&pv,&M);state(t,fl);src(b,vb[b]);C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER,uM,&R);unis(tint,u,v);C3D_DrawArrays(GPU_TRIANGLES,first,n);}
 void gfx_dyn(const Vtx*v,int n,int t,const float*tint,int fl){if(dn+n>DYN||n<3)return;Vtx*d=dyn[di]+dn;memcpy(d,v,n*sizeof(Vtx));GSPGPU_FlushDataCache(d,n*sizeof(Vtx));state(t,fl);src(100+di,dyn[di]);C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER,uM,two?&proj:&pv);unis(tint,0,0);C3D_DrawArrays(GPU_TRIANGLES,dn,n);dn+=n;}
 // ---- sound: channel 0 the game's music, 1 to 18 the effects, 20 the media player
 static ndspWaveBuf wb[24];static s16*pcm[S_COUNT];static int pl[S_COUNT];static bool snd;
@@ -83,9 +94,8 @@ static LightLock pl_;static Thread th;static volatile bool run;static bool(*vola
 void plat_lock(void){LightLock_Lock(&pl_);}void plat_unlock(void){LightLock_Unlock(&pl_);}
 static void loop(void*a){while(run){if(!step())svcSleepThread(4000000);else svcSleepThread(50000);}}
 void plat_worker(bool(*f)(void)){if(!f){run=false;if(th){threadJoin(th,3000000000ULL);threadFree(th);th=NULL;}return;}LightLock_Init(&pl_);step=f;run=true;s32 pr=0x30;svcGetThreadPriority(&pr,CUR_THREAD_HANDLE);
-  if(isnew)th=threadCreate(loop,NULL,256*1024,pr-1,2,false);if(!th){APT_SetAppCpuTimeLimit(isnew?80:70);th=threadCreate(loop,NULL,256*1024,pr-1,1,false);}if(!th)th=threadCreate(loop,NULL,256*1024,pr+1,-2,false);}
+  if(isnew&&!safe)th=threadCreate(loop,NULL,256*1024,pr-1,2,false);if(!th){APT_SetAppCpuTimeLimit(isnew?80:70);th=threadCreate(loop,NULL,256*1024,pr-1,1,false);}if(!th)th=threadCreate(loop,NULL,256*1024,pr+1,-2,false);}
 // ---- files
-#define DIR_ "sdmc:/3ds/PALSports"
 int plat_dir(const char*p,char(*o)[96],int m){DIR*d=opendir(p);if(!d)return 0;struct dirent*e;int n=0;while((e=readdir(d))&&n<m)if(e->d_name[0]!='.'&&strlen(e->d_name)<95)strcpy(o[n++],e->d_name);closedir(d);return n;}
 int plat_list(const char*p,char(*o)[96],int m){char b[200];snprintf(b,200,DIR_"/%s",p);return plat_dir(b,o,m);}
 FILE*plat_fopen(const char*p){return fopen(p,"rb");}
@@ -95,7 +105,7 @@ void plat_save(const void*d,int n){FILE*f=fopen(DIR_"/save.new","wb");if(!f)retu
 bool plat_load_save(void*d,int n){FILE*f=fopen(DIR_"/save.bin","rb");if(!f)f=fopen(DIR_"/save.new","rb");if(!f)return false;bool ok=fread(d,1,n,f)==(size_t)n;fclose(f);return ok;}
 bool plat_old_pal(u8*o,int n){FILE*f=fopen("sdmc:/3ds/Fizzkeg/save.bin","rb");if(!f)return false;u8 b[64];int k=fread(b,1,4+n,f);fclose(f);int m;memcpy(&m,b,4);if(k!=4+n||m!=0x465A4B36)return false;memcpy(o,b+4,n);return true;}
 bool plat_ask(char*b,int m,const char*hint){static SwkbdState k;char o[512];swkbdInit(&k,SWKBD_TYPE_WESTERN,2,m);swkbdSetInitialText(&k,b);swkbdSetHintText(&k,hint);swkbdSetValidation(&k,SWKBD_NOTEMPTY_NOTBLANK,0,0);if(swkbdInputText(&k,o,m+1<512?m+1:512)!=SWKBD_BUTTON_CONFIRM)return false;int j=0;for(int i=0;o[i]&&j<m;i++)if(o[i]>=32&&o[i]<127)b[j++]=o[i];b[j]=0;return j>0;}
-static void fail(const char*w,const char*n){consoleInit(GFX_BOTTOM,NULL);printf("\n\n  PAL Sports can't go on.\n\n  %s\n  %s\n\n  Free: %lu KB linear\n\n  Press START.",w,n,(unsigned long)linearSpaceFree()/1024);for(;;){gspWaitForVBlank();hidScanInput();if(hidKeysHeld()&KEY_START)svcExitProcess();}}
+static void fail(const char*w,const char*n){bootlog("starting");gfxSetDoubleBuffering(GFX_BOTTOM,false);consoleInit(GFX_BOTTOM,NULL);printf("\n\n  PAL Sports can't go on.\n\n  %s\n  %s\n\n  Free: %lu KB linear\n\n  Please send a photo of this.\n  Press START to close it. The next\n  start leaves out sound and extras.",w,n,(unsigned long)linearSpaceFree()/1024);for(;;){gfxFlushBuffers();gfxScreenSwapBuffers(GFX_BOTTOM,false);gspWaitForVBlank();hidScanInput();if(hidKeysHeld()&KEY_START)svcExitProcess();}}
 #ifdef TESTLOG
 FILE*tl_;static float tg,tc,tmx;static int tf;
 #endif
@@ -105,16 +115,24 @@ bool plat_net(bool on){static u32*mem;static bool up;if(!on){if(up)socExit();up=
 uint32_t plat_ip(void){return gethostid();}
 void net_sha(const uint8_t*m,int n,uint8_t o[32]);
 void plat_random(uint8_t*b,int n){static u8 pool[32];static u32 c;while(n>0){struct{u8 p[32];u64 t,o;u32 c;touchPosition tp;angularRate g;accelVector a;}s;memset(&s,0,sizeof s);memcpy(s.p,pool,32);s.t=svcGetSystemTick();s.o=osGetTime();s.c=c++;hidTouchRead(&s.tp);hidGyroRead(&s.g);hidAccelRead(&s.a);u8 h[33];net_sha((u8*)&s,sizeof s,h);memcpy(pool,h,32);h[32]=1;u8 o[32];net_sha(h,33,o);int k=n<32?n:32;memcpy(b,o,k);b+=k;n-=k;}}
+static u8 xstack[8192]__attribute__((aligned(8)));static ERRF_ExceptionData xdata;
+static void on_crash(ERRF_ExceptionInfo*i,CpuRegisters*r){static bool once;if(once)for(;;)svcSleepThread(1000000000);once=true;static char b[96];static const char*const k[]={"prefetch","data","undefined","vfp"};snprintf(b,96,"%s pc %08lx lr %08lx\n  at %08lx, %s",k[i->type&3],r->pc,r->lr,i->far,at_);fail("The game crashed.",b);}
+static void hello(void){FILE*f=fopen(BOOT,"r");char l[32]="";if(f){fgets(l,32,f);fclose(f);safe=!strncmp(l,"starting",8);}bootlog(safe?"simple start":"starting"); // a simple start isn't followed by another
+  int n;u8*d=plat_load("logo.tex",&n),*s=d+4;for(int e=0;e<2;e++){u8*fb=gfxGetFramebuffer(GFX_TOP,e?GFX_RIGHT:GFX_LEFT,NULL,NULL);box(fb,0,0,400,240,26,72,92);for(int y=0;y<128;y++)for(int x=0;x<256;x++){int c[4]={0};for(int k=0;k<4;k++){u8*q=s+((y*2+(k>>1))*512+x*2+(k&1))*4;for(int j=0;j<3;j++)c[j]+=q[j]*q[3];c[3]+=q[3];}u8*p=fb+((x+72)*240+239-(y+56))*3;for(int j=0;j<3;j++)p[2-j]=(c[j]+p[2-j]*(1020-c[3]))/1020;}}
+  free(d);gfxFlushBuffers();gfxScreenSwapBuffers(GFX_TOP,true);booting=true;bar();}
+static u64 frames;
+// waits for the graphics chip, but not for ever
+static void frame_begin(void){u64 t=svcGetSystemTick();C3D_FrameSync();while(!C3D_FrameBegin(C3D_FRAME_NONBLOCK)){if(svcGetSystemTick()-t>6ULL*SYSCLOCK_ARM11){char b[80];snprintf(b,80,"Picture %llu, %s",frames,at_);fail("The graphics chip stopped answering.",b);}svcSleepThread(200000);}frames++;}
 int main(void){
-  APT_CheckNew3DS(&isnew);osSetSpeedupEnable(true);gfxInitDefault();gfxSet3D(true);mort_init();LightLock_Init(&sl);romok=R_SUCCEEDED(romfsInit());if(!romok)fail("The game's own files can't be read. Install it again.","");folders();C3D_Init(C3D_DEFAULT_CMDBUF_SIZE*4);irrstInit();y2r=R_SUCCEEDED(y2rInit());
+  APT_CheckNew3DS(&isnew);osSetSpeedupEnable(true);gfxInitDefault();gfxSet3D(true);mort_init();LightLock_Init(&sl);romok=R_SUCCEEDED(romfsInit());if(!romok)fail("The game's own files can't be read. Install it again.","");folders();threadOnException(on_crash,xstack+sizeof xstack,&xdata);hello();C3D_Init(C3D_DEFAULT_CMDBUF_SIZE*4);irrstInit();y2r=!safe&&R_SUCCEEDED(y2rInit());
   // with the 3D slider down there is time to draw the top screen twice as fine and shrink it: smooth edges
-  C3D_RenderTarget*A=C3D_RenderTargetCreate(480,800,GPU_RB_RGBA8,GPU_RB_DEPTH24_STENCIL8),*L=C3D_RenderTargetCreate(240,400,GPU_RB_RGBA8,GPU_RB_DEPTH24_STENCIL8),*R=C3D_RenderTargetCreate(240,400,GPU_RB_RGBA8,GPU_RB_DEPTH24_STENCIL8),*B=C3D_RenderTargetCreate(240,320,GPU_RB_RGBA8,GPU_RB_DEPTH16);
+  C3D_RenderTarget*A=safe?NULL:C3D_RenderTargetCreate(480,800,GPU_RB_RGBA8,GPU_RB_DEPTH24_STENCIL8),*L=C3D_RenderTargetCreate(240,400,GPU_RB_RGBA8,GPU_RB_DEPTH24_STENCIL8),*R=C3D_RenderTargetCreate(240,400,GPU_RB_RGBA8,GPU_RB_DEPTH24_STENCIL8),*B=C3D_RenderTargetCreate(240,320,GPU_RB_RGBA8,GPU_RB_DEPTH16);
   if(!L||!R||!B)fail("The screens can't be set up.","");
   C3D_RenderTargetSetOutput(L,GFX_TOP,GFX_LEFT,DTF(GX_TRANSFER_SCALE_NO));C3D_RenderTargetSetOutput(R,GFX_TOP,GFX_RIGHT,DTF(GX_TRANSFER_SCALE_NO));C3D_RenderTargetSetOutput(B,GFX_BOTTOM,GFX_LEFT,DTF(GX_TRANSFER_SCALE_NO));
   DVLB_s*dv=DVLB_ParseFile((u32*)v_shbin,v_shbin_size);shaderProgram_s pr;shaderProgramInit(&pr);shaderProgramSetVsh(&pr,&dv->DVLE[0]);C3D_BindProgram(&pr);uM=shaderInstanceGetUniformLocation(pr.vertexShader,"mvp");uT=shaderInstanceGetUniformLocation(pr.vertexShader,"tint");uO=shaderInstanceGetUniformLocation(pr.vertexShader,"uvo");uA=shaderInstanceGetUniformLocation(pr.vertexShader,"la");uK=shaderInstanceGetUniformLocation(pr.vertexShader,"lk");uG=shaderInstanceGetUniformLocation(pr.vertexShader,"lg");
   C3D_AttrInfo*a=C3D_GetAttrInfo();AttrInfo_Init(a);AttrInfo_AddLoader(a,0,GPU_FLOAT,3);AttrInfo_AddLoader(a,1,GPU_FLOAT,2);AttrInfo_AddLoader(a,2,GPU_UNSIGNED_BYTE,4);
   C3D_TexEnv*e=C3D_GetTexEnv(0);C3D_TexEnvInit(e);C3D_TexEnvSrc(e,C3D_Both,GPU_TEXTURE0,GPU_PRIMARY_COLOR,0);C3D_TexEnvFunc(e,C3D_Both,GPU_MODULATE);
-  for(int i=0;i<2;i++)if(!(dyn[i]=linearAlloc(DYN*sizeof(Vtx))))fail("Out of memory.","");app_init();sound_init();
+  for(int i=0;i<2;i++)if(!(dyn[i]=linearAlloc(DYN*sizeof(Vtx))))fail("Out of memory.","");app_init();if(!safe)sound_init();booting=false;snprintf(at_,sizeof at_,"the title");
 #ifdef TESTLOG
   tl_=fopen(DIR_"/log.txt","w");fprintf(tl_,"smooth target %d, linear free %lu KB of %lu, other memory used %d KB of %lu, new %d, sound %d, y2r %d\n",A!=0,(unsigned long)linearSpaceFree()/1024,__ctru_linear_heap_size/1024,mallinfo().uordblks/1024,__ctru_heap_size/1024,isnew,snd,y2r);fflush(tl_);
 #endif
@@ -129,7 +147,11 @@ int main(void){
     extern void test_pad(Pad*p,float dt);test_pad(&p,dt);
 #endif
     if(!app_update(&p,dt))break;
-    float s=osGet3DSliderState();bool f=A&&s<=0&&slow<30;C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+    float s=osGet3DSliderState();bool f=A&&s<=0&&slow<30;frame_begin();
+#ifdef TESTFAIL
+    if(frames==40)fail("A test","of this screen");
+#endif
+    if(frames==60)bootlog("ready");
     if(C3D_GetDrawingTime()>15.2f&&fine)slow++;else if(slow>0&&slow<30)slow--; // too much for this scene: back to the plain way
     if(f!=fine){fine=f;C3D_RenderTargetSetOutput(f?A:L,GFX_TOP,GFX_LEFT,DTF(f?GX_TRANSFER_SCALE_XY:GX_TRANSFER_SCALE_NO));}
     di^=1;dn=0;curTex=curFl=-1;curVb=-2;C3D_RenderTarget*q=f?A:L;C3D_RenderTargetClear(q,C3D_CLEAR_ALL,0x000000FF,0);C3D_FrameDrawOn(q);bottom=false;iod=-s*.026f;app_top(-1);
@@ -139,4 +161,4 @@ int main(void){
     tg+=C3D_GetDrawingTime();tc+=C3D_GetProcessingTime();if(dn>tmx)tmx=dn;if(++tf==120){fprintf(tl_,"draw %.1f ms, program %.1f ms, moving vertices %.0f of %d, commands %.0f%%, fine %d slow %d, linear free %lu KB, other used %d KB, held %d KB\n",tg/120,tc/120,tmx,DYN,C3D_GetCmdBufUsage()*100,fine,slow,(unsigned long)linearSpaceFree()/1024,mallinfo().uordblks/1024,mallinfo().arena/1024);fflush(tl_);tf=0;tg=tc=tmx=0;}
 #endif
     C3D_FrameEnd(0);}
-  extern void media_exit(void);media_exit();if(y2r)y2rExit();if(snd)ndspExit();C3D_Fini();irrstExit();romfsExit();gfxExit();return 0;}
+  bootlog("ready");extern void media_exit(void);media_exit();if(y2r)y2rExit();if(snd)ndspExit();C3D_Fini();irrstExit();romfsExit();gfxExit();return 0;}
