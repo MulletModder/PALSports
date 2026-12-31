@@ -1,4 +1,4 @@
-PAL SPORTS v0.5.2 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.5.3 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -26,7 +26,8 @@ Philtrumites, the Conqueror, the Kernel and Threeman don't get dizzy when they m
 Mash A and B when you're down: the faster you get up, the more health you get. Mash in the break between rounds to heal as well.
 
 CAN'T SEE THE BALL?
-Options, Highlight the ball: a ring, or a ring and an arrow. It works in every game with a ball or a puck.
+A big dark shadow always lies straight under a flying ball, so you can see where it comes down.
+Want more? Options, Highlight the ball: a ring, or a ring and an arrow. It works in every game with a ball or a puck.
 
 LEVELS
 Easy, Normal, Hard and Ultra Hard. On Ultra Hard you only meet philtrumites, who are faster and stronger than anybody else. Wins there earn more tokens and points. In boxing the Conqueror turns up there more often, about once in 12 fights.
@@ -39,14 +40,15 @@ THE BOTTOM SCREEN
 During a match, touch Scores, Map or Media. The media player reads:
   music   /3ds/PALSports/music
   videos  /3ds/PALSports/videos
-Touch the small picture to fill the whole bottom screen. "Top too" also fills the top screen. X or B goes back.
+Full screen (or a touch on the small picture) fills the whole bottom screen. Touch the picture to show or hide the buttons. "Fill" cuts off the edges so there are no black bars, "Top too" also uses the top screen. X or SELECT goes back.
+Game sound: turns the game's own sounds off while something plays. Quiet videos and songs are made louder on their own.
 In the club house the TV hangs by the pool table, and the singer's mouth follows the song.
 
 YOUR OWN PALS AND LINES
 Make a PAL on the online maker and enter its code under PALs and wardrobe. A saved PAL file goes in /3ds/PALSports/npcs and walks around as an extra character. Your own dialogue.txt goes in /3ds/PALSports.
 
 PLAY WITH A FRIEND
-Menu, Play with a friend. One makes a room and picks the game, the other types the 6-letter code. It works on the same Wi-Fi or over the internet, for all 13 games. Both need v0.5.2: it does not play with older versions. The internet match goes encrypted through public message relays, so nobody sees the other's internet address. Expect a short delay on the buttons.
+Menu, Play with a friend. One makes a room and picks the game, the other types the 6-letter code. It works on the same Wi-Fi or over the internet, for all 13 games. Both need v0.5.2 or newer. The internet match goes encrypted through public message relays, so nobody sees the other's internet address. Expect a short delay on the buttons.
 
 LEADERBOARD
 Menu, Online leaderboard. It asks before it shows you to anyone. If you say yes, your PAL, its name and your points are public. You can leave at any time. Your entry is updated when you open the board. There is no protection against cheating.
@@ -62,4 +64,4 @@ GRAPHICS AND SPEED (Options)
   Show the speed puts pictures per second on the top screen, with the time for
   the graphics chip and the game. Under 16.7 ms each means a full 60.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.2.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.3.zip.

@@ -38,6 +38,11 @@ void bigscore(const char*a,const char*b,int sa,int sb,const char*sub){static con
 // small plate for facts under the clock or at a corner
 void tag(float x,float y,const char*s,int al,const uint8_t*c){float w=tw(s,0,.92f)+18;x-=w*al/2;static const uint8_t bk[3]={14,20,46};para(x-2,y-1,w+4,18,4,WHT,235);para(x,y+1,w,14,3.2f,bk,255);col3(c,255);text(x+w/2+1.5f,y-.5f,s,0,.92f,1);}
 
+// the big dark shadow straight under a ball: x y z is the spot on the ground, up how high the ball is above it. It never gets smaller than
+// a few dots, so the landing spot can always be seen. ground: the height of uneven land, or 0
+void ball_shadow(float x,float y,float z,float up,float r,float(*ground)(float,float)){static const uint8_t c[3]={4,6,16};V3 g=v3(x,y,z);float px=len(sub(g,eye))*tanf(fov*.5f)/120,R=fmaxf(r,px*7.5f)*(1+clampf(up*.05f,0,.35f));if(!visible(g,R*1.3f))return;V3 v[16],o[16];
+  for(int i=0;i<16;i++){float a=-i*PI/8,s=sinf(a),k=cosf(a);v[i]=v3(x+k*R,y,z+s*R);o[i]=v3(x+k*R*1.28f,y,z+s*R*1.28f);if(ground){v[i].y=ground(v[i].x,v[i].z)+.05f;o[i].y=ground(o[i].x,o[i].z)+.05f;}}
+  poly3(v,16,c,205);for(int i=0;i<16;i++){int j=(i+1)&15;V3 q[4]={v[i],v[j],o[j],o[i]};poly3(q,4,c,90);}polys_draw(F_BLEND|F_NOWRITE);}
 // the ring (and arrow) that an option puts around the ball. It shows through everything and never gets smaller than a few dots
 void ball_mark(V3 p,float r){if(!S.ball)return;V3 u=v3(view.m[1][0],view.m[1][1],view.m[1][2]),q=v3(view.m[0][0],view.m[0][1],view.m[0][2]);float d=len(sub(p,eye));if(d<.3f)return;float px=d*tanf(fov*.5f)/120,R=fmaxf(r*1.7f,px*7)+px*sinf(T*7),w=fmaxf(px*1.6f,r*.16f);static const uint8_t dk[3]={16,20,50},hi[3]={255,236,70};
   #define RP_(a,R_) add(p,add(mul(q,cosf(a)*(R_)),mul(u,sinf(a)*(R_))))
