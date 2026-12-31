@@ -4,7 +4,7 @@
   "author": "MulletModder",
   "description": "PAL Sports, Counter Force and more homebrew for the Nintendo 3DS.",
   "version": 3,
-  "revision": 3,
+  "revision": 4,
   "file": "mulletmodder.unistore",
   "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/mulletmodder.unistore",
   "infoURL": "https://github.com/MulletModder/PALSports",
@@ -108,7 +108,7 @@
     "color": "#5a5d61",
     "icon_index": 1,
     "sheet_index": 0,
-    "version": "0.5.1",
+    "version": "0.6",
     "title_ids": [
      1006187
     ],
@@ -116,10 +116,22 @@
     "license": "",
     "llm_generation": "yes",
     "stars": 0,
-    "last_updated": "2026-12-30 at 10:21 (UTC)",
+    "last_updated": "2026-12-31 at 23:21 (UTC)",
     "preinstall_message": "",
-    "releasenotes": "",
+    "releasenotes": "v0.6: the PAL maker, wardrobe, PAL codes and special PALs from PAL Sports. New map Aurora. Crates with skins, hats and suits. 8 knives and 7 knife skins. Callout wheel on the D-pad. Look at your gun or knife. List of open rooms. Online needs v0.6 on every 3DS.",
     "screenshots": [
+     {
+      "description": "Aurora",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-aurora.png"
+     },
+     {
+      "description": "Callouts",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-callouts.png"
+     },
+     {
+      "description": "Knife skins",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-knife-skins.png"
+     },
      {
       "description": "A match",
       "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-match.png"
@@ -148,7 +160,7 @@
     "wiki": "https://github.com/MulletModder/CF"
    },
    "CounterForce.cia": {
-    "size": "9 MiB",
+    "size": "16 MiB",
     "script": [
      {
       "type": "downloadFile",
