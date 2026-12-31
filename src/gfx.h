@@ -19,7 +19,8 @@ extern float gfx_near,gfx_far,app_focus;
 // platform
 void *plat_load(const char*name,int*size);
 void plat_play(int snd,float vol,float pan,float pitch);
-void plat_music(int which);                  // 0 off, 1 menu tune, 2 club house tune, 3 crowd, 4 the singer's own song
+void plat_amb(int s,float v); // the background of the place: a sound that goes on, or -1
+void plat_music(int which);                  // 0 off, 1 menu tune, 2 club house tune, 3 crowd, 4 the singer's own song, 5 disco, 6 disco during a match
 void plat_save(const void*d,int n); bool plat_load_save(void*d,int n);
 bool plat_ask(char*buf,int max,const char*hint);
 int  plat_list(const char*dir,char (*out)[96],int max); char*plat_text(const char*path); // small text files on the SD card

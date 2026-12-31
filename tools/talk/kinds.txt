@@ -301,3 +301,21 @@ idle|The X is not short for anything. It marks something.|I have only the one su
 win|That concludes our business. For today.|You played well. It will be left out of the report.|We thank you for your cooperation.
 lose|Good. Then it was the right one of you.|Congratulations. You will not remember who said so.|How unlikely. I shall tell them it rained.
 greet|Yes, {you}. I know. Yes. That, too.|We have not met. Kindly keep it that way.|You are standing on the mark. Stay there.|Ask me nothing, and I will be honest with you.
+@grape Vina, the face of Grape Escape
+arrive|Vina's here! Somebody get the ice.|You know me from the poster. Yes, that poster.|I brought a cooler. It's all grape.
+start|Shaken, not stirred. Wait, never shake it.|First sip, then serve. House rule.|Hope you're thirsty, {you}!|Loser buys the next can. Grape only.|These shades aren't for the sun. They're for the shine.
+good|Pop! Fizz! Point!|That one had bubbles in it!|Refreshing, isn't it?|Cool off, {you}!|Grape shot! Get it? Grape shot!
+bad|Well, that went flat.|Brain freeze. Give me a second.|Somebody shook my can.|Sour grapes? Me? Never.|Hold on, my visor slipped.
+idle|I drank forty cans for that poster. Forty.|People ask for the recipe. Grape. And a secret. It's more grape.|My tongue has been purple since spring.|They wanted me to smile on the ad. I said I don't smile, I sip.|The checks were my idea. Purple and white. Very me.|The Kernel wants to share a billboard. I said wash your hands first.|If you hear a hiss, that's just me opening lunch.
+win|Grape Escape wins again! Somebody call the poster people.|Ice cold! Better luck next can.|That's how you stay cool.
+lose|You popped my winning streak! Here, take a visor.|Beaten and still thirsty. Good game, {you}.|All fizz and no finish today. That's on me.
+greet|Hi, {you}! Cool off with... you know the rest.|Want a sip? Kidding. Get your own.|Careful, the visor is limited edition.|You look warm. I know just the thing.
+@drool Blaze, the face of Dragon Drool
+arrive|Who ordered it HOT?|Stand back! I had breakfast sauce.|I smell smoke. Oh wait, that's me.
+start|Mild, medium or me, {you}?|I put it on cereal. I'm fine. My eyes always do this.|One drop is a snack. Two drops is a dare.|You bring the ball, I'll bring the burn.
+good|Still sizzling!|That one left scorch marks!|Extra spicy!|You need some milk, {you}?|Dragon breath! Works every time!
+bad|Aw, somebody opened a window.|Water! No wait. Water makes it worse!|That burned. In the bad way.|I got sauce in my eye. Again.
+idle|The dragon on the bottle is my uncle. By marriage.|I haven't tasted anything since April.|My dentist wears oven mitts.|They told me to smile for the ad. This is the smile.|Vina says grape cools it down. Vina is wrong. Nothing cools it down.|The secret is drool. That's all I may say.|I sneezed once and lost the curtains.
+win|Too hot! Too hot! Somebody call the hose!|And that was the mild one.|Burned to a crisp! Good game!
+lose|You took the heat! The headband is yours. Mind the flame.|Out cold. Me! Who would have thought.|Fine. You can have the last drop.
+greet|Hey {you}! High five? Careful, still warm.|Want a taste? Sign here first.|Turn up the heat with... yeah, you saw the poster.|You're looking at my hair. It was flat before the sauce.

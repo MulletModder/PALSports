@@ -1,6 +1,6 @@
 import struct,gzip,base64
 R='romfs/';o=b''
-for n in ['white.tex','faces.tex','blob.tex','iris.tex','beard.tex','jersey.tex','suits.tex','net.tex','camo.tex','bball.tex','letters.tex','models.bin']:
+for n in ['white.tex','faces.tex','blob.tex','iris.tex','beard.tex','jersey.tex','suits.tex','net.tex','camo.tex','bball.tex','letters.tex','grape.tex','models.bin']:
     d=open(R+n,'rb').read(); d+=b'\0'*(-len(d)%4); o+=n.encode().ljust(24,b'\0')+struct.pack('<i',len(d))+d
 z=base64.b64encode(gzip.compress(o,9)).decode()
 p=open('host/web/page.html').read(); logo=base64.b64encode(open('build/logo_full.png','rb').read()).decode()

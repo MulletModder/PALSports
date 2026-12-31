@@ -8,3 +8,5 @@ The media player comes from Mii-dia Center (AGPL v3).
 EXAMPLE MEDIA
 Big Buck Bunny (www.bigbuckbunny.org), (c) Blender Foundation, CC BY 3.0. Changes: a short extract, resized.
 Songs, sounds, pictures and models: made for this game and for Mii-dia Center.
+
+Luckiest Guy (lettering of the Dragon Drool advertisement), Apache License 2.0, see LuckiestGuy-LICENSE.txt

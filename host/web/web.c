@@ -6,7 +6,7 @@ bool rec_on;void rec_pal(const Look*l,const Pose*p){}void rec_part(int id,const 
 #include <GLES2/gl2.h>
 #define X_ EMSCRIPTEN_KEEPALIVE
 Save S;Match M;Look*ME;bool demo;
-void plat_play(int s,float v,float p,float k){}void plat_save(const void*d,int n){}int plat_list(const char*d,char(*o)[96],int m){return 0;}char*plat_text(const char*p){return 0;}
+void plat_play(int s,float v,float p,float k){}void plat_amb(int s,float v){}void plat_save(const void*d,int n){}int plat_list(const char*d,char(*o)[96],int m){return 0;}char*plat_text(const char*p){return 0;}
 static uint8_t*pack;static int packn;static GLuint tx[40],vb[4],dyn,prog,fbo,rt,rd;static int ntx,nvb,uM,uT,uO,U2,uA,uK,uG;static M4 V;static float FY=1,asp=1;static int is2d;
 void*plat_load(const char*n,int*s){for(int p=0;p<packn;){char*nm=(char*)pack+p;int l;memcpy(&l,pack+p+24,4);if(!strcmp(nm,n)){void*r=malloc(l);memcpy(r,pack+p+28,l);*s=l;return r;}p+=28+l;}*s=4096;uint8_t*z=calloc(1,4096);if(strstr(n,".tex")){z[0]=z[2]=1;memset(z+4,255,4);}return z;}
 int gfx_tex(const char*n,int mip){char b[64];snprintf(b,64,"%s.tex",n);int s;uint8_t*d=plat_load(b,&s);glGenTextures(1,&tx[ntx]);glBindTexture(GL_TEXTURE_2D,tx[ntx]);glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,d[0]|d[1]<<8,d[2]|d[3]<<8,0,GL_RGBA,GL_UNSIGNED_BYTE,d+4);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);free(d);return ntx++;}

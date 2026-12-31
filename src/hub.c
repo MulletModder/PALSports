@@ -25,7 +25,7 @@ bool fisted(int w){return skin_of(w,4)==SK_CROW;} // for boxing the crowbar's pl
 bool gear(int w,int g,const M4*m){int k=skin_of(w,g);if(k==SK_SPEC&&SPN[g].n)gear_draw(g,1,m);else if(k==SK_CROW&&(CROWS>>g&1))gear_draw(g,2,m);else return false;return true;}
 bool has_skin(int game,int k){return k==SK_CROW?game==4?owned(P_CONQ):(CROWS>>game&1)&&owned(P_CROW):k==SK_SPEC?SPN[game].n&&owned(gear_prize(game)):k==0||(k<NSKIN?owned(skin_id(game,k)):owned(12+k-NSKIN));}
 int hat_of_prize(int i){return i<12?19+i:i==PSK-1?40:i==P_HEN?15:42+i-P_HAT2;}
-bool hat_locked(int top){if(top!=15&&top<19)return false;for(int s=0;s<NSUIT;s++)if(owned(12+s)&&suit_hat(NPLAIN+s)==top)return false;for(int i=0;i<P_GEAR;i++)if(PHAT(i)&&hat_of_prize(i)==top)return !owned(i);return true;}bool style_locked(int st){return st>=NPLAIN&&st<FROBE&&!owned(12+st-NPLAIN);}
+bool hat_locked(int top){if(top==50||top==51)return !(S.knows&(top==50?4:8));if(top!=15&&top<19)return false;for(int s=0;s<NSUIT;s++)if(owned(12+s)&&suit_hat(NPLAIN+s)==top)return false;for(int i=0;i<P_GEAR;i++)if(PHAT(i)&&hat_of_prize(i)==top)return !owned(i);return true;}bool style_locked(int st){return st>=NPLAIN&&st<FROBE&&!owned(12+st-NPLAIN);}
 int owned_count(int*hats,int*suits,int*skins){int a=0,b=0,c=0;for(int i=0;i<NPRIZE;i++)if(owned(i)){if(i>=P_ENT)continue;if(PHAT(i))a++;else if(i<PSK)b++;else c++;}if(hats)*hats=a;if(suits)*suits=b;if(skins)*skins=c;return a+b+c;}
 const char*prize_name(int i,char*o){if(i<12)strcpy(o,HATN_[i]);else if(i==PSK-1)strcpy(o,"Alien latcher");else if(i==P_HEN)strcpy(o,"Chicken hat");else if(i>=P_ENT)strcpy(o,ENTN[i-P_ENT+1]);else if(i==P_CROW)strcpy(o,"Crowbar");else if(i>=P_GEAR)snprintf(o,40,"%s: %s",EQN[gear_game(i)],SPN[gear_game(i)].n);else if(i>=P_HAT2)strcpy(o,HATN2[i-P_HAT2]);else if(i<PSK){strcpy(o,STYLEN[17+i-12]);o[0]-=o[0]>='a'?32:0;}else snprintf(o,40,"%s: %s",EQN[(i-PSK)/(NSKIN-1)],SKINN[(i-PSK)%(NSKIN-1)+1]);return o;}
 // tokens: one for a round you win (at most 6 in a match), more for the match itself
@@ -63,7 +63,7 @@ extern int visits;void hub_reset(void){visits++;door=-1;door_t=0;hub_t=0;fade=1;
 // ------------------------------------------------------------------ every frame
 // a talk of several lines: Lord Lip about his plans, Dr. Keliver about the man who never speaks. At its end somebody new can be chosen as a rival
 static int conv_,cn_;static float ct_,news_t;static int news_;static const char*const CK[3]={"","club.plans","club.threeman"};
-static void conv_say(void){V3 z=wk[conv_-1].p;bub_force=2;bubble(1,add(z,v3(0,conv_==1?2.2f:1.95f,0)),dlg_fill(dlg_line(CK[conv_],cn_)),4.6f);bub_force=0;ct_=0;}
+static void conv_say(void){V3 z=wk[conv_-1].p;bub_force=2;talker=1000+conv_*4;bubble(1,add(z,v3(0,conv_==1?2.2f:1.95f,0)),dlg_fill(dlg_line(CK[conv_],cn_)),4.6f);bub_force=0;ct_=0;}
 static void conv_go(int k){conv_=k;cn_=0;news_t=0;if(!dlg_count(CK[k])){cn_=99;return;}conv_say();}
 static bool conv_step(const Pad*p,float dt){if(news_t>0)news_t-=dt;if(!conv_)return false;int w=conv_-1;wk[w].wait=2;wk[w].yaw=yaw_to(me.p.x-wk[w].p.x,me.p.z-wk[w].p.z);ct_+=dt;if(ct_>4.4f||(ct_>.35f&&((p->down&(K_A|K_X))||(p->touchDown&&p->ty>PY)))||cn_>=99){if(++cn_<dlg_count(CK[conv_]))conv_say();else{bubble_off(1);S.knows|=conv_;news_=conv_;news_t=5;snd(S_REVEAL,.9f,1);save_now();conv_=0;}}return true;}
 int hub_conv(void){return conv_;}void hub_near(int w){wk[w].wait=9;me.p=add(wk[w].p,v3(0,0,1.0f));me.yaw=cyaw=0;going=-1;} // tests: stands in front of one of the two

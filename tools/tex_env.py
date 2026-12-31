@@ -86,8 +86,43 @@ st.paste(K.crop((0,0,980,640)).resize((392,256),Image.LANCZOS),(0,0)); sd=ImageD
 try: f_.set_variation_by_axes([900])
 except Exception: pass
 sd.multiline_text((704,128),"IT'S\nCLUCKIN' GOOD!",font=f_,fill=(214,60,64),stroke_width=9,stroke_fill=(255,255,255),anchor='mm',align='center',spacing=-6)
-im.paste(st.resize((256,64),Image.LANCZOS),(0,256)); im.paste(K.resize((256,128),Image.LANCZOS),(0,384)); im.save('/tmp/ads.png')
-save('ads',im)
+im.paste(st.resize((256,64),Image.LANCZOS),(0,256))
+# Grape Escape: the lettering of the picture, set straight, for a strip (row 5) and for the visor; and the whole picture in a texture of its own
+G=Image.open('tools/art/grape_ad.png').convert('RGB'); GB=G.resize((G.width*3,G.height*3),Image.LANCZOS); A_=-14.6; RT=GB.rotate(A_,resample=Image.BICUBIC,expand=True,fillcolor=(255,255,255))
+def rpt(x,y): c,s=math.cos(math.radians(A_)),math.sin(math.radians(A_)); x,y=x*3-GB.width/2,y*3-GB.height/2; return x*c+y*s+RT.width/2,-x*s+y*c+RT.height/2
+def cut(corners): # a straight box around a part of the picture, everything but the white ground
+    P=[rpt(*p) for p in corners]; b=RT.crop((int(min(p[0] for p in P)),int(min(p[1] for p in P)),int(max(p[0] for p in P)),int(max(p[1] for p in P)))); m=b.convert('RGB'); 
+    for q in ((0,0),(b.width-1,0),(0,b.height-1),(b.width-1,b.height-1)): ImageDraw.floodfill(m,q,(0,255,0),thresh=40)
+    t=np.array(m).astype(int); al=~((t[...,0]<30)&(t[...,1]>225)&(t[...,2]<30)); return Image.fromarray(np.dstack((np.array(b),al*255)).astype('uint8'),'RGBA')
+def clean(z): t=np.array(z).astype(int); bad=(t[...,2]<t[...,0]-10); t[...,3]=np.where(np.array(Image.fromarray((bad*255).astype('uint8')).filter(ImageFilter.MaxFilter(9)))>0,0,t[...,3]); z=Image.fromarray(t.astype('uint8'),'RGBA'); return z.crop(z.getbbox())
+word=clean(cut(((268,250),(822,96),(822,215),(292,330)))); # the face covers a corner of the G: it is drawn again underneath, with the colors of the rest
+pd=10; w2=Image.new('RGBA',(word.width+pd,word.height),(0,0,0,0)); ys,xs=np.mgrid[0:word.height,0:word.width+pd].astype(float); q=np.array(word);
+el=lambda rx,ry: np.clip((1-np.hypot((xs-112)/rx,(ys-136)/ry))*rx+.5,0,1)*(xs<118); g_=ys/word.height; fill=np.stack([np.interp(g_,(0,1),v) for v in ((212,172),(164,98),(232,208))],-1); o_=el(110,136); i_=el(95,120)[...,None]
+u_=np.array((156,58,192.))*(1-i_)+fill*i_; w2=Image.fromarray(np.dstack((u_,o_*255)).astype('uint8'),'RGBA'); w2.alpha_composite(word,(pd,0)); word=w2
+cool=cut(((340,150),(700,56),(700,118),(352,200))); word.save('/tmp/ga/word.png'); cool.save('/tmp/ga/cool.png')
+def halo(z,w,col=(255,255,255)): a_=Image.new('L',(z.width+4*w,z.height+4*w),0); a_.paste(z.getchannel('A'),(2*w,2*w)); a2=a_.filter(ImageFilter.MaxFilter(2*w+1)); o_=Image.new('RGBA',a_.size,col+(0,)); o_.putalpha(a2); o_.alpha_composite(z,(2*w,2*w)); return o_
+gs=Image.new('RGB',(1024,256),(255,255,255)); gd=ImageDraw.Draw(gs)
+for x in range(16):
+    for y in range(4):
+        if (x+y)%2: gd.rectangle((x*64,y*64,x*64+63,y*64+63),fill=(156,58,192))
+gd.polygon([(210,0),(1010,0),(960,256),(160,256)],fill=(255,255,255)); gs.paste(G.crop((40,12,352,302)).resize((275,256),Image.LANCZOS),(0,0)); gd.polygon([(274,0),(290,0),(290,256),(274,256)],fill=(255,255,255)); q=np.array(gs); z=q[185:,195:290].astype(int); z[(z[...,2]>z[...,1]+14)&(z[...,2]>=z[...,0]-4)]=255; q[185:,195:290]=z; gs=Image.fromarray(q); gd=ImageDraw.Draw(gs)
+z=word.resize((680,int(word.height*680/word.width)),Image.LANCZOS); gs.paste(z,(284,236-z.height),z); z=cool.resize((400,int(cool.height*400/cool.width)),Image.LANCZOS); gs.paste(z,(420,34),z)
+im.paste(gs.resize((256,64),Image.LANCZOS),(0,320))
+# Dragon Drool (tools/drool_ad.py): the same three things, strip in row 6
+DA=Image.open('tools/art/drool_ad.png').convert('RGB'); dw=Image.open('tools/art/drool_word.png').convert('RGBA'); dc=Image.open('tools/art/drool_cool.png').convert('RGBA')
+ds=Image.new('RGB',(1024,256),(255,255,255)); dd=ImageDraw.Draw(ds)
+for x in range(16):
+    for y in range(4):
+        if (x+y)%2: dd.rectangle((x*64,y*64,x*64+63,y*64+63),fill=(226,74,34))
+dd.polygon([(210,0),(1010,0),(960,256),(160,256)],fill=(255,255,255)); ds.paste(DA.crop((30,20,530,486)).resize((275,256),Image.LANCZOS),(0,0))
+z=dw.resize((690,int(dw.height*690/dw.width)),Image.LANCZOS); ds.paste(z,(286,240-z.height),z); z=dc.resize((430,int(dc.height*430/dc.width)),Image.LANCZOS); ds.paste(z,(420,34),z)
+im.paste(ds.resize((256,64),Image.LANCZOS),(0,384)); im.save('/tmp/ads.png'); save('ads',im)
+# posters and the two logos for the hats: 0 Grape Escape, 128 and 192 the logos, 256 Dragon Drool, 384 the Kernel
+gt=Image.new('RGBA',(256,512),(255,255,255,0))
+for P_,y in ((G,0),(DA,256),(K,384)): gt.paste(P_.resize((256,128),Image.LANCZOS),(0,y))
+for w_,y in ((word,160),(dw,224)):
+    z=halo(w_,14); f_=min(250/z.width,62/z.height); z=z.resize((int(z.width*f_),int(z.height*f_)),Image.LANCZOS); gt.alpha_composite(z,(128-z.width//2,y-z.height//2))
+gt.save('/tmp/ga/gt.png'); save('grape',gt)
 # net mesh with holes
 a=np.zeros((64,64,4),'uint8'); a[...,:3]=255; a[:,:,3]=0
 for k in range(0,64,8): a[k:k+2,:,3]=205; a[:,k:k+2,3]=205

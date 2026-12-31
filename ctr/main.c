@@ -74,12 +74,13 @@ static bool okm(const C3D_Mtx*m){u32 q[16];memcpy(q,m->m,64);for(int i=0;i<16;i+
 void gfx_draw(int b,int first,int n,int t,const M4*m,const float*tint,float u,float v,int fl){if(n<3)return; // nothing to draw freezes the real graphics chip (an emulator doesn't mind)
   C3D_Mtx M,R;conv(&M,m);Mtx_Multiply(&R,&pv,&M);if(!okm(&R)||t<0||t>=ntx||!tx[t].data)return;state(t,fl);Pack*q=&pk[b];int k=0;if(q->ix){while(k+1<q->nb&&first>=q->b[k*2+2])k++;src(b*16+k,vb[b]+q->b[k*2+1]);}else src(b*16,vb[b]);C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER,uM,&R);unis(tint,u,v);if(q->ix)C3D_DrawElements(GPU_TRIANGLES,n,C3D_UNSIGNED_SHORT,q->ix+first);else C3D_DrawArrays(GPU_TRIANGLES,first,n);}
 void gfx_dyn(const Vtx*v,int n,int t,const float*tint,int fl){if(dn+n>DYN||n<3||t<0||t>=ntx||!tx[t].data||!okm(two?&proj:&pv))return;Vtx*d=dyn[di]+dn;memcpy(d,v,n*sizeof(Vtx));GSPGPU_FlushDataCache(d,n*sizeof(Vtx));state(t,fl);src(200+di,dyn[di]);C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER,uM,two?&proj:&pv);unis(tint,0,0);C3D_DrawArrays(GPU_TRIANGLES,dn,n);dn+=n;}
-// ---- sound: channel 0 the game's music, 1 to 18 the effects, 20 the media player
+// ---- sound: channel 0 the game's music, 1 to 18 the effects, 19 the background, 20 the media player
 static ndspWaveBuf wb[24];static s16*pcm[S_COUNT];static int pl[S_COUNT];static bool snd;
 static void sound_init(void){snd=R_SUCCEEDED(ndspInit());if(!snd)return;ndspSetOutputMode(NDSP_OUTPUT_STEREO);for(int i=0;i<S_COUNT;i++){char b[40];int n;snprintf(b,40,"%s.pcm",SNDN[i]);void*d=plat_load(b,&n);pcm[i]=linearAlloc(n);if(pcm[i]){memcpy(pcm[i],d,n);DSP_FlushDataCache(pcm[i],n);pl[i]=n/2;}free(d);}}
 static void chan(int c,int s,float l,float r,float p,bool loop){float m[12]={0};m[0]=l;m[1]=r;ndspChnWaveBufClear(c);ndspChnReset(c);ndspChnSetInterp(c,NDSP_INTERP_LINEAR);ndspChnSetRate(c,22050*p);ndspChnSetFormat(c,NDSP_FORMAT_MONO_PCM16);ndspChnSetMix(c,m);memset(&wb[c],0,sizeof wb[c]);wb[c].data_vaddr=pcm[s];wb[c].nsamples=pl[s];wb[c].looping=loop;ndspChnWaveBufAdd(c,&wb[c]);}
 void plat_play(int s,float v,float pan,float p){if(!snd||!pcm[s])return;static int c;for(int k=0;k<18;k++){c=(c+1)%18;if(!ndspChnIsPlaying(c+1))break;}if(v>1)v=1;chan(c+1,s,v*(1-(pan>0?pan:0)),v*(1+(pan<0?pan:0)),p,false);}
-void plat_music(int w){static int cur;if(!snd||w==cur)return;cur=w;ndspChnWaveBufClear(0);int s=w==1?S_MUSIC:w==2?S_CLUB:w==4?S_SERENADE:S_CROWD;float v=w==3?.32f:w==4?.62f:.5f;if(w&&pcm[s])chan(0,s,v,v,1,true);}
+void plat_amb(int s,float v){static int cur=-1;static float cv;if(!snd)return;if(s!=cur){cur=s;cv=v;ndspChnWaveBufClear(19);if(s>=0&&pcm[s])chan(19,s,v,v,1,true);}else if(s>=0&&fabsf(v-cv)>.01f){cv=v;float m[12]={v,v};ndspChnSetMix(19,m);}}
+void plat_music(int w){static int cur;if(!snd||w==cur)return;cur=w;ndspChnWaveBufClear(0);int s=w==1?S_MUSIC:w==2?S_CLUB:w==4?S_SERENADE:S_DISCO;float v=w==6?.28f:w==4?.62f:.5f;if(w&&pcm[s])chan(0,s,v,v,1,true);}
 #define NB 24
 #define BF 2048
 #define MC 20
@@ -168,7 +169,8 @@ int main(void){
     if(s>0){C3D_RenderTargetClear(R,C3D_CLEAR_ALL,0x000000FF,0);C3D_FrameDrawOn(R);iod=s*.026f;app_top(1);}
     if(!low){C3D_RenderTargetClear(B,C3D_CLEAR_ALL,0x1A222EFF,0);C3D_FrameDrawOn(B);bottom=true;iod=0;app_bottom();}
 #ifdef TESTLOG
-    tg+=C3D_GetDrawingTime();tc+=C3D_GetProcessingTime();if(dn>tmx)tmx=dn;if(++tf==120){fprintf(tl_,"draw %.1f ms, program %.1f ms, moving vertices %.0f of %d, commands %.0f%%, fine %d slow %d, linear free %lu KB, other used %d KB, held %d KB\n",tg/120,tc/120,tmx,DYN,C3D_GetCmdBufUsage()*100,fine,slow,(unsigned long)linearSpaceFree()/1024,mallinfo().uordblks/1024,mallinfo().arena/1024);fflush(tl_);tf=0;tg=tc=tmx=0;}
+    extern int app_screen(void);
+    tg+=C3D_GetDrawingTime();tc+=C3D_GetProcessingTime();if(dn>tmx)tmx=dn;if(++tf==120){fprintf(tl_,"draw %.1f ms, program %.1f ms, moving vertices %.0f of %d, commands %.0f%%, fine %d slow %d, linear free %lu KB, other used %d KB, held %d KB, state %d\n",tg/120,tc/120,tmx,DYN,C3D_GetCmdBufUsage()*100,fine,slow,(unsigned long)linearSpaceFree()/1024,mallinfo().uordblks/1024,mallinfo().arena/1024,app_screen());fflush(tl_);tf=0;tg=tc=tmx=0;}
 #endif
     C3D_FrameEnd(0);}
   bootlog("ready");extern void media_exit(void);media_exit();if(y2r)y2rExit();if(snd)ndspExit();C3D_Fini();irrstExit();romfsExit();gfxExit();return 0;}

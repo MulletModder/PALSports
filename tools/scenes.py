@@ -1,7 +1,7 @@
 # The places: tennis court, ball park, bowling lanes, boxing ring, basketball hall and the club house. Output: scenes.bin
 import numpy as np, struct, sys, os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from bake import bake
-TX=dict(white=0,grass=1,dirt=2,court=3,canvas=4,concrete=5,lane=6,parquet=7,crowd=8,ads=9,camo=10,bball=11,net=18,logo=19,line=20)
+TX=dict(white=0,grass=1,dirt=2,court=3,canvas=4,concrete=5,lane=6,parquet=7,crowd=8,ads=9,camo=10,bball=11,net=18,logo=19,line=20,grape=25)
 CULL,BLEND,NOWR,NOTEST=16,1,2,4; SOLID=70; order=SOLID; auto=[0,None]; Ld=np.array((.3,.9,.35)); Ld/=np.linalg.norm(Ld); S=[]; cur=None
 def new(): global cur; cur={}; S.append(cur); auto[:]=[0,None]
 def put(t,P,U,c,n,lit=1,fl=CULL,shade=None):
@@ -166,7 +166,7 @@ def stand(p,q,depth,h0,h1,tint=(1,1,1),wall=(.20,.36,.70),ads=True,rows=None,far
     p,q=np.array(p,float),np.array(q,float); L=np.linalg.norm(q-p); d=(q-p)/L; back=np.array((d[1],-d[0])); bp=back if bp is None else bp; bq=back if bq is None else bq; f=lambda r,y:(r[0],y,r[1]); m=max(1,round(L/6)); wt=tuple(w*t for w,t in zip(wall,tint)); mul=lambda c,k:tuple(v*k for v in c)
     if board: quad(f(p,0),f(q,0),f(q,h0),f(p,h0),'white',board,lit=0,sub=(max(1,int(L/4)),1),shade=lambda P:.72+.34*P[1]/h0); w=min(L*.62,5.2); c=(p+q)/2-back*.02; h=w*86/512; y=h0/2; a,b=c-d*w/2,c+d*w/2; quad(f(a,y-h/2),f(b,y-h/2),f(b,y+h/2),f(a,y+h/2),'logo',(1,1,1,.95),((0,.334),(1,.334),(1,.002),(0,.002)),0,CULL|BLEND) if L>5 else None
     elif ads:
-        for i in range(m): a,b=p+d*L*i/m,p+d*L*(i+1)/m; k=int(i*3+round(p[0]*.37+p[1]*.21))%5; quad(f(a,0),f(b,0),f(b,h0),f(a,h0),'ads',tint,((0,(k+1)/8-.002),(1,(k+1)/8-.002),(1,k/8+.002),(0,k/8+.002)),0)
+        for i in range(m): a,b=p+d*L*i/m,p+d*L*(i+1)/m; k=(4,1,5,2,6,0,3)[int(i*5+round(p[0]*.37+p[1]*.21))%7]; quad(f(a,0),f(b,0),f(b,h0),f(a,h0),'ads',tint,((0,(k+1)/8-.002),(1,(k+1)/8-.002),(1,k/8+.002),(0,k/8+.002)),0)
     else: quad(f(p,0),f(q,0),f(q,h0),f(p,h0),'white',wall)
     quad(f(p,h0),f(q,h0),f(q+bq*.12,h0+.05),f(p+bp*.12,h0+.05),'white',(.95,.96,1) if ads or board else mul(wt,1.6))
     s=(1.45 if far else 1.)*big; n=rows or max(2,round(depth/(1.0*s))); dd=depth/n; dy=(h1-h0)/n; gap=(gap or (.95 if far else .80))*s; al=max(1,round(L/9)) if L>7 else 0
@@ -262,7 +262,7 @@ new(); floor(-7.2,0,7.2,8,0,'parquet',(.92,.86,.80),.5,(4,3)); lw=.53
 for i in range(-3,4):
     x=i*1.75; sh=lambda p:1.0 if p[2]>-15 else .92; floor(x-lw,-19.6,x+lw,0,0,'lane',(1.05,1.0,.94),.95,(1,8)); [floor(min(x+s*lw,x+s*(lw+.24)),-19.6,max(x+s*lw,x+s*(lw+.24)),0,-.07,'white',(.20,.21,.27),1,(1,4)) for s in (-1,1)]; [quad(*(P if s>0 else P[::-1]),'white',(.45,.36,.30)) for s in (1,-1) for P in [((x+s*lw,-.07,0),(x+s*lw,-.07,-19.6),(x+s*lw,0,-19.6),(x+s*lw,0,0))]]
     line(x-lw+.05,-.02,x+lw-.05,-.02,.006,.035,(.12,.12,.16)); [put('white',[np.array(p) for p in ((x+k*.14-.035,.006,-4.3+abs(k)*.32),(x+k*.14+.035,.006,-4.3+abs(k)*.32),(x+k*.14,.006,-4.62+abs(k)*.32))],((0,0),)*3,(.45,.20,.12),np.array((0,1.,0)),0) for k in range(-3,4)]
-    c=((.95,.35,.35),(.30,.55,.95),(.98,.75,.25),(.35,.80,.50))[i%4]; k=(i+3)%5; quad((x-.875,.62,-18.9),(x+.875,.62,-18.9),(x+.875,1.75,-18.9),(x-.875,1.75,-18.9),'white',c,lit=0); quad((x-.72,.80,-18.88),(x+.72,.80,-18.88),(x+.72,1.52,-18.88),(x-.72,1.52,-18.88),'ads',(1,1,1),((0,(k+1)/8-.002),(1,(k+1)/8-.002),(1,k/8+.002),(0,k/8+.002)),0)
+    c=((.95,.35,.35),(.30,.55,.95),(.98,.75,.25),(.35,.80,.50))[i%4]; k=(i+3)%7; quad((x-.875,.62,-18.9),(x+.875,.62,-18.9),(x+.875,1.75,-18.9),(x-.875,1.75,-18.9),'white',c,lit=0); quad((x-.72,.80,-18.88),(x+.72,.80,-18.88),(x+.72,1.52,-18.88),(x-.72,1.52,-18.88),'ads',(1,1,1),((0,(k+1)/8-.002),(1,(k+1)/8-.002),(1,k/8+.002),(0,k/8+.002)),0)
     box(x+.80,-.07,-19.9,x+.95,.62,-18.9,(.30,.32,.42)); floor(x+.77,-19.6,x+.98,0,.02,'white',(.42,.32,.26),1,(1,3))
 quad((-7.2,-.1,-20.4),(7.2,-.1,-20.4),(7.2,.7,-20.4),(-7.2,.7,-20.4),'white',(.05,.05,.08),lit=0); quad((-7.2,1.75,-18.9),(7.2,1.75,-18.9),(7.2,3.4,-18.9),(-7.2,3.4,-18.9),'white',(.20,.17,.34),lit=0)
 for s in (-1,1):
@@ -390,7 +390,10 @@ SC=[(-9,-3.4),(-9,1.6),(-9,5.6),(9,-3.4),(9,4.6),(9,6.6),(-9,10.5),(-9,13.5),(9,
 for x_,z_ in SC:
     a_,b_=(np.sign(x_)*8.90,z_) if abs(x_)==9 else (x_,np.sign(z_-5)*(abs(z_-5)-.10)+5); cyl(a_,b_,.075,2.02,2.30,(1,.95,.75),8,.12); cyl(a_,b_,.05,1.92,2.02,(.72,.56,.26),8)
 # the Kernel's advertisement on the wall by the bar
-box(8.90,1.42,.70,9.0,2.78,3.30,(.30,.18,.11)); quad((8.89,1.48,.76),(8.89,1.48,3.24),(8.89,2.72,3.24),(8.89,2.72,.76),'ads',(1,1,1),((.004,.998),(.996,.998),(.996,.752),(.004,.752)),0)
+box(8.90,1.42,.70,9.0,2.78,3.30,(.30,.18,.11)); quad((8.89,1.48,.76),(8.89,1.48,3.24),(8.89,2.72,3.24),(8.89,2.72,.76),'grape',(1,1,1),((.004,.998),(.996,.998),(.996,.752),(.004,.752)),0)
+# Grape Escape on the wall across, and Dragon Drool between the two lamps further down
+box(-9.0,1.42,2.30,-8.90,2.78,4.90,(.30,.18,.11)); quad((-8.89,1.48,4.84),(-8.89,1.48,2.36),(-8.89,2.72,2.36),(-8.89,2.72,4.84),'grape',(1,1,1),((.004,.248),(.996,.248),(.996,.002),(.004,.002)),0)
+box(8.90,1.62,4.78,9.0,2.54,6.42,(.30,.18,.11)); quad((8.89,1.67,4.83),(8.89,1.67,6.37),(8.89,2.49,6.37),(8.89,2.49,4.83),'grape',(1,1,1),((.004,.748),(.996,.748),(.996,.502),(.004,.502)),0)
 # light: the club house is dim, and bright under its lamps. The same list lights the PALs (src/lamps.h)
 for x_,z_ in ((-6.4,-5.4),(-6.2,9.4),(-3.6,9.4),(4.0,8.9),(-4.8,15.6),(4.8,15.6)): cyl(x_,z_,.012,3.05,3.8,(.1,.1,.1),5,cap=False); cyl(x_,z_,.20,2.86,3.05,(.80,.64,.30),12,.07) # small brass lamps
 def shaft(x,z,y1,r1,y0,r0,k,c=(1,.86,.58),n=12): # light that hangs in the air below a lamp

@@ -95,7 +95,7 @@ void burst(V3 p,int n,float v,const uint8_t*c){for(int i=0;i<n;i++)spawn(p,v3(rn
 void snd(int s,float v,float p){if(s==S_CHEER||s==S_CLAP)crowd_x=fmaxf(crowd_x,s==S_CHEER?1:.6f);if(!S.sfx&&!media_hush())plat_play(s,clampf(v,0,1),0,p);}
 void snd3(int s,V3 p,float v,float pitch){if(S.sfx||media_hush())return;V3 d=xf(&view,p);float l=len(d),k=v/(1+l*l*.0025f);if(k>.02f)plat_play(s,clampf(k,0,1),clampf(d.x/(l+1),-1,1)*.7f,pitch);}
 void tone(void){snd(S_MENU,.4f,1);}
-void core_init(void){static const char*N[TX_N]={"white","grass","dirt","court","canvas","concrete","lane","parquet","crowd","ads","camo","bball","faces","font","blob","iris","beard","jersey","net","logo","line","blades","suits","ach","letters"};for(int i=0;i<TX_N;i++)tex[i]=gfx_tex(N[i],i<TX_MIPS?1:i>=TX_NET?2:0);
+void core_init(void){static const char*N[TX_N]={"white","grass","dirt","court","canvas","concrete","lane","parquet","crowd","ads","camo","bball","faces","font","blob","iris","beard","jersey","net","logo","line","blades","suits","ach","letters","grape"};for(int i=0;i<TX_N;i++)tex[i]=gfx_tex(N[i],i<TX_MIPS?1:i>=TX_NET?2:0);
   int n;void*m;vbMod=gfx_vfile("models.bin",&m);mod=(int*)m+2;met=plat_load("font.met",&n);
   vbSc=gfx_vfile("scenes.bin",&m);int*q=m;for(int i=0;i<SC_N;i++){sc[i].n=*q++;sc[i].c=(Chunk*)q;q+=sc[i].n*10;}}
 #ifndef __3DS__

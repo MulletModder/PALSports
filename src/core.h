@@ -31,7 +31,7 @@ static inline float approach(float v,float to,float step){return v<to?fminf(v+st
 float rnd(void); float rnd2(void); int irnd(int n);                                 // 0..1, -1..1, 0..n-1
 M4 ident(void); M4 mm(M4 a,M4 b); M4 mt(float x,float y,float z); M4 ms(float x,float y,float z); M4 rx(float a); M4 ry(float a); M4 rz(float a); V3 xf(const M4*m,V3 p);
 // ---- textures
-enum { TX_WHITE,TX_GRASS,TX_DIRT,TX_COURT,TX_CANVAS,TX_CONCRETE,TX_LANE,TX_PARQUET,TX_CROWD,TX_ADS,TX_CAMO,TX_BBALL,TX_MIPS,TX_FACES=TX_MIPS,TX_FONT,TX_BLOB,TX_IRIS,TX_BEARD,TX_JERSEY,TX_NET,TX_LOGO,TX_LINE,TX_BLADES,TX_SUITS,TX_ACH,TX_LETTERS,TX_N };
+enum { TX_WHITE,TX_GRASS,TX_DIRT,TX_COURT,TX_CANVAS,TX_CONCRETE,TX_LANE,TX_PARQUET,TX_CROWD,TX_ADS,TX_CAMO,TX_BBALL,TX_MIPS,TX_FACES=TX_MIPS,TX_FONT,TX_BLOB,TX_IRIS,TX_BEARD,TX_JERSEY,TX_NET,TX_LOGO,TX_LINE,TX_BLADES,TX_SUITS,TX_ACH,TX_LETTERS,TX_GRAPE,TX_N };
 extern int tex[TX_N];
 // ---- 2D, in pixels
 void color(int r,int g,int b,int a); void col3(const uint8_t*c,int a); void rect(float x,float y,float w,float h); void tri2(float ax,float ay,float bx,float by,float cx,float cy);
@@ -56,7 +56,7 @@ extern const uint8_t SKYDAY[4][3],SKYEVE[4][3];
 // ---- PALs
 enum { O_TENNIS,O_BASEBALL,O_BOWLING,O_GOLF,O_BOXING,O_BASKET,O_CLUB,O_N };
 typedef struct { uint8_t style,c1,c2,shorts,shoes,hat; } Outfit;        // style: 0 the sport's first uniform, 1 its second, 2 plain, 3.. casual ones; hat: 0 off, 1 the uniform's
-#define NTOP 50
+#define NTOP 52
 #define NMOUTH 22 // 16 to 20 are lips, 21 crooked teeth
 #define NEYES 9 // 4: one blind eye with a scar
 #define NBEARD 10
@@ -72,7 +72,7 @@ extern const uint8_t LIPC[NLIP][3];
 #define NM_FLAGS 11 // last byte of a PAL's name: how it blinks: 0 a flat line, 1 never, 2 squeezed > <
 typedef struct { uint8_t skin,eyes,iris,brow,browh,nose,nsize,ny,nx,mouth,msize,my,mx,top,topcol,beard,beardcol,lines,glass,glasscol,mask,maskcol,height,build; char name[12]; Outfit out[O_N]; uint8_t hair,haircol,beads,lipcol; } Look; // top: a hat (HATID), hair: an index of HAIRID
 #define NHAIR 26
-#define NHAT 39
+#define NHAT 41
 extern const uint8_t HAIRID[NHAIR],HATID[NHAT]; void norm_look(Look*l); int hat_index(int top); int suit_hat(int style); void suit_color(Look*l,int outfit);
 enum { IT_NONE,IT_RACKET,IT_BAT,IT_CLUB,IT_IRON,IT_PUTTER,IT_BOWL,IT_BBALL,IT_GLOVES,IT_MITT,IT_PADDLE,IT_CUE,IT_DART,IT_PBALL,IT_CARDS,IT_MALLET };
 typedef struct { V3 pos; float yaw,walk,speed,crouch,lean,side,twist,hyaw,hpitch,air,scale; V3 hr,hl; int item; float ix,iy,iz; int outfit; bool nohands,bowtie,twohand,blink,asleep; int face; const uint8_t*ic; float squash; int eyes,mouth,brow; bool talk; int wear,bruise; float pitch; float kr,kl; bool fist; float gape; } Pose; // gape: a singing mouth, .05 nearly shut to 1 wide open
@@ -92,7 +92,7 @@ int cell_of(int sport,int style);                                               
 // ---- the cast: everybody who is not the player
 typedef struct { Look l; int skill; char line[8][72]; int nline; uint8_t sports,kind; bool mine,posed; int8_t pose[NPOSE]; } Npc;   // sports: bit per sport, bit 6 the club house
 #define MAXNPC 120
-enum{K_PHIL=8,K_HAZ,K_ITAL,K_HUG,K_GOLD,K_SKEL,K_ASTRO,K_HERO,K_BANANA,K_DISCO,K_KNIGHT,K_HOTDOG,K_CF,K_L2E,K_VIKING,K_COWBOY,K_PIRATE,K_WIZARD,K_NINJA,K_CHEF,K_DETECT,K_JESTER,K_SURFER,K_ANGEL,K_FARMER,K_FISHER,K_LORD,K_NERD,K_KERNEL,K_THREE,K_CONQ,K_MRX,NKIND}; // 0 to 5: the tempers of ordinary PALs (cast.c)
+enum{K_PHIL=8,K_HAZ,K_ITAL,K_HUG,K_GOLD,K_SKEL,K_ASTRO,K_HERO,K_BANANA,K_DISCO,K_KNIGHT,K_HOTDOG,K_CF,K_L2E,K_VIKING,K_COWBOY,K_PIRATE,K_WIZARD,K_NINJA,K_CHEF,K_DETECT,K_JESTER,K_SURFER,K_ANGEL,K_FARMER,K_FISHER,K_LORD,K_NERD,K_KERNEL,K_THREE,K_CONQ,K_MRX,K_GRAPE,K_DROOL,NKIND}; // 0 to 5: the tempers of ordinary PALs (cast.c)
 extern const char*const KINDN[NKIND]; void special_cast(void); int kind_of(int n); bool boss(int n); int special_pick(int sport,int slot,const int*no,int nn); void beat(int n); const uint8_t*npc_gear(int n);
 #define NPC_NET MAXNPC // the friend's PAL
 extern Npc npc[MAXNPC+1]; extern int nnpc; void cast_init(void); int npc_pick(int sport,int skill,const int*not_,int nn); void npc_scan(void);
@@ -108,7 +108,7 @@ int dlg_count(const char*key); const char*dlg_line(const char*key,int i); const 
 enum { C_TOKENS,C_PULLS,C_TALKS,C_WINROW,C_REPLAYS,C_SONGS,C_KO,C_HR,C_STRIKE,C_ACE,C_THREE,C_POT,C_STREAK,C_NET,C_NETW,C_PHIL,C_SPEC,C_KINDS,C_HAZ,C_ITAL,C_HUG,C_SOLD,C_BOSS,C_STAKE,C_N=24 }; // counters
 // lines: 0 the PALs talk, 1 now and then, 2 only when you talk to them
 extern int bub_force; bool hush(void);
-typedef struct { int magic; Look pals[NPALS]; int npals,cur,music,bot3,gyro,vol,sfx,replays; uint8_t medal[16]; int wins[16],plays[16],best[16]; int skill,len[16],chips,champ,tokens; uint8_t own[32],skin[16],seen; int cnt[C_N]; uint32_t ach[2]; uint32_t uid,pts[16]; int share; uint8_t enter,say[7],gset[5],lines,ball,knows,hush,fill,spare[14]; char mine[7][72]; } Save; extern Save S; void save_now(void);
+typedef struct { int magic; Look pals[NPALS]; int npals,cur,music,bot3,gyro,vol,sfx,replays; uint8_t medal[16]; int wins[16],plays[16],best[16]; int skill,len[16],chips,champ,tokens; uint8_t own[32],skin[16],seen; int cnt[C_N]; uint32_t ach[2]; uint32_t uid,pts[16]; int share; uint8_t enter,say[7],gset[5],lines,ball,knows,hush,fill,noamb,novoice,spare[12]; char mine[7][72]; } Save; extern Save S; void save_now(void);
 extern Look*ME;
 // ---- the match that is on
 // ---- officials, the film crew and the replays (crew.c)
@@ -156,10 +156,10 @@ enum { HUB_GACHA=1,HUB_MIRROR,HUB_MEDIA,HUB_TROPHY,HUB_BOARD,HUB_SING,HUB_MENU,H
 extern const char*SKINN[NSKINS],*EQN[13]; const uint8_t*eqc(int game,const uint8_t*def); extern const uint8_t*pskin[2]; const uint8_t*eqp(int w,int game,const uint8_t*def); // equipment skins by player: 0 is ME, 1 the opponent
  const uint8_t*skin_col(int k); bool owned(int prize); bool has_skin(int game,int k); bool hat_locked(int top),style_locked(int style); int owned_count(int*h,int*s,int*k); void token(int n); void tokens_begin(void); void token_icon(float x,float y,float r); void token_toast(float dt);
 int hub_update(const Pad*p,float dt); void hub_top(void),hub_map(void),hub_reset(void),hub_goto(int spot); bool hub_there(int spot); int hub_spots(void); int walker(int i); bool crowd_at(int i,V3*p,int*n); extern int intro_page; bool intro_update(const Pad*p); void intro_draw(void);
-#define NACH 55
+#define NACH 57
 bool ach_got(int i); void ach_tick(float dt); void ach_toast(void); void ach_icon(int i,float x,float y,float s,bool got); void ach_top(void),ach_bottom(void),board_top(void),board_bottom(void); void gacha_open(void); bool gacha_update(const Pad*p,float dt); void gacha_top(void),gacha_bottom(void); void sing(bool on); bool is_singing(void); void singer_draw(void); void gfx_glass(int id,const M4*m); void chess_table(void); void sicon(int i,float x,float y,float k); void club_crowd(int busy); void tv_screen(void);
 // ---- media
-void media_init(void); void media_exit(void); void media_tick(float dt); void media_panel(void); void media_touch(const Pad*p); bool media_playing(void); bool media_picture(int*texid,float*u,float*v,float*aspect); void media_toggle(void); void media_next(int d); const char*media_title(void); void media_keys(const Pad*p); float media_level(int i); extern bool media_full,media_big; bool media_wide(void); void media_big_draw(void); bool media_hush(void); float media_loud(void); // full: the picture fills the top screen, big: the bottom one; loud: 0 to 1, how loud the voice part is right now
+void media_init(void); void media_exit(void); void media_tick(float dt); void media_panel(void); void media_touch(const Pad*p); bool media_playing(void); bool media_picture(int*texid,float*u,float*v,float*aspect); void media_toggle(void); void media_next(int d); const char*media_title(void); void media_keys(const Pad*p); float media_level(int i); extern bool media_full,media_big; bool media_wide(void); void media_big_draw(void); bool media_hush(void); extern int talker; void wah(const char*s,int who,const V3*at); float media_loud(void); // full: the picture fills the top screen, big: the bottom one; loud: 0 to 1, how loud the voice part is right now
 static inline bool in_box(const Pad*p,float x,float y,float w,float h){return p->tx>=x&&p->tx<x+w&&p->ty>=y&&p->ty<y+h;}
 static inline bool hit(const Pad*p,float x,float y,float w,float h){return p->touchDown&&in_box(p,x,y,w,h);}
 static inline int wrapi(int v,int n){return ((v%n)+n)%n;}

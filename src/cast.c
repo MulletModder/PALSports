@@ -1,7 +1,7 @@
 // The special characters: who they are, what they look like, when they turn up, and what beating them does.
 // How each kind talks is in tools/dialogue.txt, in the sections that begin with the kind's name.
 #include "core.h"
-const char*const KINDN[NKIND]={"cheerful","grumpy","shy","braggy","dreamy","brainy","","","philtrumite","silent","italian","headhugger","tycoon","skeleton","astronaut","hero","banana","disco","knight","hotdog","counterforce","left2extract","viking","cowboy","pirate","wizard","ninja","chef","detective","jester","surfer","angel","farmer","fisher","lord","nerd","kernel","threeman","conqueror","mrx"};
+const char*const KINDN[NKIND]={"cheerful","grumpy","shy","braggy","dreamy","brainy","","","philtrumite","silent","italian","headhugger","tycoon","skeleton","astronaut","hero","banana","disco","knight","hotdog","counterforce","left2extract","viking","cowboy","pirate","wizard","ninja","chef","detective","jester","surfer","angel","farmer","fisher","lord","nerd","kernel","threeman","conqueror","mrx","grape","drool"};
 #define SU(k) (NPLAIN+(k))
 typedef struct{const char*n;uint8_t kind,skill,style,c1,c2,c3,sh,top,tc,skin,eyes,iris,brow,mouth,beard,hair,hc,glass,gc,mask,mc,height,build,gear;}Row_;
 enum{GN=0,GX=SK_SPEC,GC=SK_CROW}; // what they play with: nothing special, the special pieces, the crowbar, or a skin color
@@ -63,6 +63,8 @@ static const Row_ TB[]={
  {"Prof Quark",K_NERD,    2,FROBE+3,  12, 0, 6,15,  0, 0, 3, 1, 0, 2, 0, 1, 1, 6, 2, 5, 0, 0, 4, 2,0},
  {"Mr X",     K_MRX,      2,FROBE+2,   7,12,15,15,  0, 0, 0, 5, 4, 3, 6, 0,25, 1, 0, 0, 0, 0, 5, 0,0},
  {"Dr. Keliver",K_NERD,   2,FROBE+3,  12, 0, 6,15,  0, 0, 1, 3, 0, 5, 1, 0, 0, 6, 2, 0, 0, 0, 3, 1,0}, // bald, glasses, and very proud of his tie
+ {"Vina",     K_GRAPE,    2,1,       8,12,12,12, 18, 8, 0, 0, 0, 0,18, 0,20, 2, 4, 0, 0, 0, 3, 1,0}, // the face of Grape Escape soda: purple visor, round shades
+ {"Blaze",    K_DROOL,    2,1,       0, 2, 0,15, 17, 0, 0, 0, 3, 2,30, 8, 5, 3, 0, 0, 0, 0, 4, 2,0}, // the face of Dragon Drool hot sauce: ginger spikes, a big beard, red headband
 };
 #define NTB ((int)(sizeof TB/sizeof*TB))
 static uint8_t gears[MAXNPC][16];
@@ -73,6 +75,8 @@ void special_cast(void){nspecial=NTB;for(int i=0;i<NTB&&nnpc<MAXNPC-20;i++){cons
   bool suit=(r->style>=NPLAIN&&r->style!=FROBE)||r->kind==K_KERNEL;for(int k=0;k<O_N;k++){if(suit)l->out[k]=(Outfit){r->style,r->c1,r->c2,r->c3,r->sh,0};else{l->out[k]=(Outfit){k==O_CLUB?r->style:l->out[k].style%2,r->c1,r->c2,k==O_TENNIS||k==O_BASKET||k==O_BOXING?r->c2:r->c3,r->sh,0};}}
   if(r->kind==K_KERNEL){for(int k=0;k<O_CLUB;k++)l->out[k].style=4;l->nose=1;l->browh=4;l->name[NM_FLAGS]=8;}
   if(r->kind==K_THREE){l->glasscol=0;l->browh=1;l->nose=3;l->my=2;l->lines=2;}
+  if(r->kind==K_DROOL){for(int k=0;k<O_N;k++)l->out[k].style=0;l->nose=2;l->mouth=23;l->msize=3;l->my=4;}
+  if(r->kind==K_GRAPE){for(int k=0;k<O_N;k++)l->out[k].style=0;l->beads=8;l->glasscol=0;l->nose=3;l->msize=1;l->lipcol=0;}
   if(r->kind==K_MRX){l->lines=2;l->nose=3;l->browh=2;}
   snprintf(l->name,12,"%s",r->n);l->name[NM_FLAGS]=r->kind==K_PHIL||r->kind==K_HAZ||r->kind==K_THREE||r->kind==K_MRX?4:r->kind==K_KERNEL?8:r->kind==K_CONQ?(char)(4|FIST_):0;n->skill=r->skill;n->sports=127;n->kind=r->kind;
   for(int g=0;g<13;g++)gears[id][g]=r->gear==GC?((1|2|8|128|256|1024)>>g&1?SK_CROW:g==4||g==2||g==11||g==9?NSKIN+8:0):r->gear;}}
@@ -82,10 +86,10 @@ int kind_of(int n){const Npc*q=&npc[n];if(q->kind)return q->kind;const Look*l=&q
 bool boss(int n){int k=npc[n].kind;return k==K_KERNEL||k==K_THREE||k==K_CONQ;}
 static int nth(int from,int to,const int*no,int nn){int c[MAXNPC],m=0;for(int i=0;i<nnpc;i++){int k=npc[i].kind;if(k<from||k>to)continue;bool bad=false;for(int j=0;j<nn;j++)bad|=no[j]==i;if(!bad)c[m++]=i;}return m?c[irnd(m)]:-1;}
 // a chance for a special rival; -1: an ordinary one. The Kernel comes once in about 120 matches, the Conqueror as often but only in boxing, Threeman once in 60, Mr X once in 48
-int special_pick(int sport,int slot,const int*no,int nn){if(!slot){int r=irnd(240);if(r<2)return nth(K_KERNEL,K_KERNEL,no,nn);if(r<6)return nth(K_THREE,K_THREE,no,nn);if(r<8&&sport==4)return nth(K_CONQ,K_CONQ,no,nn);if(r>=8&&r<13)return nth(K_MRX,K_MRX,no,nn);}int r=irnd(100);if(r<15)return S.skill<2&&!demo?-1:nth(K_PHIL,K_PHIL,no,nn);if(r<45)return nth(K_PHIL+1,K_KERNEL-1,no,nn);return -1;}
+int special_pick(int sport,int slot,const int*no,int nn){if(!slot){int r=irnd(240);if(r<2)return nth(K_KERNEL,K_KERNEL,no,nn);if(r<6)return nth(K_THREE,K_THREE,no,nn);if(r<8&&sport==4)return nth(K_CONQ,K_CONQ,no,nn);if(r>=8&&r<13)return nth(K_MRX,K_MRX,no,nn);if(r>=13&&r<18)return nth(K_GRAPE,K_GRAPE,no,nn);if(r>=18&&r<23)return nth(K_DROOL,K_DROOL,no,nn);}int r=irnd(100);if(r<15)return S.skill<2&&!demo?-1:nth(K_PHIL,K_PHIL,no,nn);if(r<45)return nth(K_PHIL+1,K_KERNEL-1,no,nn);return -1;}
 // how good a rival plays: philtrumites play on Ultra Hard, a level of their own where nobody else turns up, with less mistakes (edge), faster and stronger (fast)
 int force_rival=-1; // tests
 int phil_pick(int sport,const int*no,int nn){return sport==4&&!nn&&irnd(12)==0?nth(K_CONQ,K_CONQ,no,nn):nth(K_PHIL,K_PHIL,no,nn);}
 void rival_level(int n){int k=n>=0&&n<nnpc?npc[n].kind:0;M.skill=S.skill>2?2:S.skill;M.edge=M.fast=1;if(demo&&force_rival<0&&S.skill<3)return;if(k==K_PHIL||S.skill>2)M.skill=2,M.edge=.40f,M.fast=1.22f;if(boss(n))M.skill=2,M.edge=.40f,M.fast=k==K_CONQ?1.34f:1.22f;}
 // after a match that you won against the 3DS
-void beat(int n){int k=npc[n].kind;if(!k)return;S.cnt[C_SPEC]++;if(k<K_KERNEL)S.cnt[C_KINDS]|=1<<(k-K_PHIL);switch(k){case K_PHIL:S.cnt[C_PHIL]++;break;case K_HAZ:S.cnt[C_HAZ]++;break;case K_ITAL:S.cnt[C_ITAL]++;break;case K_HUG:S.cnt[C_HUG]++;break;case K_CF:case K_L2E:S.cnt[C_SOLD]++;break;case K_KERNEL:S.cnt[C_BOSS]|=1;give(P_HEN);break;case K_THREE:S.cnt[C_BOSS]|=2;give(12+8);give(P_CROW);break;case K_CONQ:S.cnt[C_BOSS]|=4;S.cnt[C_PHIL]++;if(!owned(P_CONQ)&&!S.skin[4])S.skin[4]=SK_CROW;give(P_CONQ);break;}if(S.cnt[C_PHIL]>=50)give(12+10);}
+void beat(int n){int k=npc[n].kind;if(!k)return;S.cnt[C_SPEC]++;if(k<K_KERNEL)S.cnt[C_KINDS]|=1<<(k-K_PHIL);switch(k){case K_PHIL:S.cnt[C_PHIL]++;break;case K_HAZ:S.cnt[C_HAZ]++;break;case K_ITAL:S.cnt[C_ITAL]++;break;case K_HUG:S.cnt[C_HUG]++;break;case K_CF:case K_L2E:S.cnt[C_SOLD]++;break;case K_KERNEL:S.cnt[C_BOSS]|=1;give(P_HEN);break;case K_THREE:S.cnt[C_BOSS]|=2;give(12+8);give(P_CROW);break;case K_CONQ:S.cnt[C_BOSS]|=4;S.cnt[C_PHIL]++;if(!owned(P_CONQ)&&!S.skin[4])S.skin[4]=SK_CROW;give(P_CONQ);break;case K_GRAPE:S.cnt[C_BOSS]|=8;S.knows|=4;break;case K_DROOL:S.cnt[C_BOSS]|=16;S.knows|=8;break;}if(S.cnt[C_PHIL]>=50)give(12+10);}

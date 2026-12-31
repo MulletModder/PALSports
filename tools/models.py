@@ -1019,6 +1019,35 @@ new('NERD2'); tie_(0); ball(.034,(.004,.912,-.186),(1.15,.90,.72),(1.08,1.08,1.0
 new('NERD3'); tie_(1)
 new('NERD4'); [(lathe([(0,.70),(.0075,.70),(.0075,.785),(.004,.800),(0,.802)],6,(x,0,bz(x,.745,1.075)),(1,1,1),c),onb((x-.003,x+.003,.715),(x-.003,x+.003,.768),(.92,.92,.95),1.10,1,1)) for x,c in ((.090,(.20,.36,.86)),(.108,(.86,.18,.20)),(.126,(.16,.17,.22)))]
 ringb(.318,.352,(.30,.20,.14),1.055); onb((-.034,.034,.312),(-.034,.034,.358),(.90,.76,.36),1.085,1,2); onb((-.020,.020,.323),(-.020,.020,.347),(.34,.24,.18),1.095,1,2)
+# ================================================= the Grape Escape visor: a raised front on the sun visor, and the logo on it
+def gpt(t,y,o=0): r=.336-.10*max(0,y-1.43)+o; return np.array((-r*np.sin(t),y,-r*np.cos(t)))
+new('GVIS')
+for i in range(16):
+    a,b=-1.30+2.6*i/16,-1.30+2.6*(i+1)/16; hi=lambda t:1.435+.125*max(0,np.cos(t/1.30*np.pi/2))**.55; P=[gpt(a,1.42),gpt(b,1.42),gpt(b,hi(b)),gpt(a,hi(a))]
+    for q in ((0,1,2),(0,2,3)):
+        e=np.cross(P[q[1]]-P[q[0]],P[q[2]]-P[q[0]]); m=sum(P[j] for j in q)/3*np.array((1,0,1)); m/=np.linalg.norm(m)
+        if np.linalg.norm(e)<1e-9: continue
+        q=q if np.dot(e,m)>0 else q[::-1]; tri([P[j] for j in q],[m]*3,((0,0),)*3,(1,1,1)); tri([P[j]-m*.004 for j in q[::-1]],[-m]*3,((0,0),)*3,(.7,.7,.7))
+new('GLOGO')
+for i in range(10):
+    a,b=-.80+1.6*i/10,-.80+1.6*(i+1)/10; P=[gpt(a,1.428,.004),gpt(b,1.428,.004),gpt(b,1.548,.004),gpt(a,1.548,.004)]; U=[(i/10,.375),((i+1)/10,.375),((i+1)/10,.25),(i/10,.25)]
+    for q in ((0,1,2),(0,2,3)):
+        e=np.cross(P[q[1]]-P[q[0]],P[q[2]]-P[q[0]]); m=sum(P[j] for j in q)/3*np.array((1,0,1)); q=q if np.dot(e,m)>0 else q[::-1]; tri([P[j] for j in q],[np.array((0,.6,-.8))]*3,[U[j] for j in q],(1.1,)*3)
+# the flaming headband: a broad front with the logo, and a flame that the game moves
+new('DBAND')
+def dpt(t,y,o=0): r=.352+o; return np.array((-r*np.sin(t),y,-r*np.cos(t)))
+def face(P,m,U=((0,0),)*4,c=(1,1,1),back=False):
+    for q in ((0,1,2),(0,2,3)):
+        e=np.cross(P[q[1]]-P[q[0]],P[q[2]]-P[q[0]])
+        if np.linalg.norm(e)<1e-9: continue
+        q=q if np.dot(e,m)>0 else q[::-1]; tri([P[j] for j in q],[m]*3,[U[j] for j in q],c)
+        if back: tri([P[j]-m*.004 for j in q[::-1]],[-m]*3,((0,0),)*3,(.7,.7,.7))
+for i in range(14):
+    a,b=-1.1+2.2*i/14,-1.1+2.2*(i+1)/14; hi=lambda t:1.46+.10*max(0,np.cos(t/1.1*np.pi/2))**.5; m=np.array((-np.sin((a+b)/2),0,-np.cos((a+b)/2))); face([dpt(a,1.39),dpt(b,1.39),dpt(b,hi(b)),dpt(a,hi(a))],m,back=True)
+new('DLOGO')
+for i in range(10):
+    a,b=-.78+1.56*i/10,-.78+1.56*(i+1)/10; m=np.array((-np.sin((a+b)/2),0,-np.cos((a+b)/2))); face([dpt(a,1.405,.004),dpt(b,1.405,.004),dpt(b,1.525,.004),dpt(a,1.525,.004)],m,[(i/10,.5),((i+1)/10,.5),((i+1)/10,.375),(i/10,.375)],(1.1,)*3)
+new('FLAME'); lathe([(0,-.03),(.050,-.015),(.078,.03),(.070,.075),(.040,.13),(.018,.18),(0,.215)],9,(0,0,0),(1,1,.55))
 vb=b''; tab=b''; n=0
 for name,v in M: tab+=struct.pack('<ii',n,len(v)); n+=len(v); vb+=b''.join(struct.pack('<5f4B',*x) for x in v)
 open(sys.argv[1]+'/models.bin','wb').write(struct.pack('<ii',len(M),n)+tab+vb)

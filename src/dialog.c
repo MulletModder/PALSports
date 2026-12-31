@@ -21,6 +21,6 @@ bool mute(int n){int k=kind_of(n);return k==K_HAZ||k==K_THREE;}
 const char*voice(int n,const char*key){int k=kind_of(n);char b[64];const char*s="",*m=mood_of(key);if(mute(n))return "";if(k==K_NERD&&!strncmp(npc[n].l.name,"Dr. Keliver",11)){snprintf(b,64,"keliver.%s",m);if(*(s=dlg(b)))return s;}if(k<K_PHIL&&(crnd(2)||!strcmp(m,"arrive")))return dlg(key);
   snprintf(b,64,"%s.%s",KINDN[k],key);if(!*(s=dlg(b))){snprintf(b,64,"%s.%s",KINDN[k],m);s=dlg(b);}if(!*s&&!strcmp(m,"greet")){snprintf(b,64,"%s.idle",KINDN[k]);s=dlg(b);}if(!*s){snprintf(b,64,"%s.any",KINDN[k]);s=dlg(b);}return !*s&&k<K_PHIL?dlg(key):s;}
 const char*own_line(int n,const char*key){const Npc*q=&npc[n];return !mute(n)&&q->mine&&q->nline&&crnd(3)==0?q->line[crnd(q->nline)]:voice(n,key);}
-bool chat_as(int slot,int n,V3 at,const char*key,float t){if(NET)return false;const char*s=own_line(n,key);if(!*s)return false;bubble(slot&3,at,s,t);return true;}
+bool chat_as(int slot,int n,V3 at,const char*key,float t){if(NET)return false;const char*s=own_line(n,key);if(!*s)return false;talker=n;bubble(slot&3,at,s,t);return true;}
 bool chat(int slot,V3 at,const char*key,float t){if(!NET)me_hear(mood_of(key));return chat_as(slot,M.rival[slot&3],at,key,t);}
 void call_(const char*key,float t,int r,int g,int b){const char*s=dlg(key);if(*s)sayc(s,t,r,g,b);}
