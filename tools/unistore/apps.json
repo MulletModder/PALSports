@@ -1,5 +1,5 @@
 {
- "revision": 4,
+ "revision": 5,
  "apps": [
   {
    "title": "PAL Sports",
@@ -53,7 +53,7 @@
    "file": "CounterForce.cia",
    "url": "https://raw.githubusercontent.com/MulletModder/CF/install/CounterForce.cia",
    "repo": "CF",
-   "version": "0.6",
+   "version": "0.7",
    "author": "MulletModder",
    "category": [
     "game"
@@ -62,8 +62,12 @@
    "uid": 1006187,
    "license": "",
    "description": "Round-based team shooter, 5 on 5. One team plants the bomb, the other stops it, with bots or with friends online.",
-   "notes": "v0.6: the PAL maker, wardrobe, PAL codes and special PALs from PAL Sports. New map Aurora. Crates with skins, hats and suits. 8 knives and 7 knife skins. Callout wheel on the D-pad. Look at your gun or knife. List of open rooms. Online needs v0.6 on every 3DS.",
+   "notes": "v0.7: browse games in the game, with quick join. Join while a match is running. Up to 8 players over the internet. Online needs v0.7 on every 3DS.",
    "shots": [
+    [
+     "Browse games",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-games.png"
+    ],
     [
      "Aurora",
      "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-aurora.png"
@@ -101,7 +105,7 @@
      "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-team.png"
     ]
    ],
-   "updated": "2026-12-31 at 23:21"
+   "updated": "2026-12-31 at 23:55"
   },
   {
    "title": "Left2Extract",

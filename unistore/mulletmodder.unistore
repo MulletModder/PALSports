@@ -4,7 +4,7 @@
   "author": "MulletModder",
   "description": "PAL Sports, Counter Force and more homebrew for the Nintendo 3DS.",
   "version": 3,
-  "revision": 4,
+  "revision": 5,
   "file": "mulletmodder.unistore",
   "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/mulletmodder.unistore",
   "infoURL": "https://github.com/MulletModder/PALSports",
@@ -108,7 +108,7 @@
     "color": "#5a5d61",
     "icon_index": 1,
     "sheet_index": 0,
-    "version": "0.6",
+    "version": "0.7",
     "title_ids": [
      1006187
     ],
@@ -116,10 +116,14 @@
     "license": "",
     "llm_generation": "yes",
     "stars": 0,
-    "last_updated": "2026-12-31 at 23:21 (UTC)",
+    "last_updated": "2026-12-31 at 23:55 (UTC)",
     "preinstall_message": "",
-    "releasenotes": "v0.6: the PAL maker, wardrobe, PAL codes and special PALs from PAL Sports. New map Aurora. Crates with skins, hats and suits. 8 knives and 7 knife skins. Callout wheel on the D-pad. Look at your gun or knife. List of open rooms. Online needs v0.6 on every 3DS.",
+    "releasenotes": "v0.7: browse games in the game, with quick join. Join while a match is running. Up to 8 players over the internet. Online needs v0.7 on every 3DS.",
     "screenshots": [
+     {
+      "description": "Browse games",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-games.png"
+     },
      {
       "description": "Aurora",
       "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-aurora.png"
