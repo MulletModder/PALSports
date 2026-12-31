@@ -15,7 +15,7 @@ M4 rx(float a){M4 r=ident();r.m[1][1]=r.m[2][2]=cosf(a);r.m[2][1]=sinf(a);r.m[1]
 M4 rz(float a){M4 r=ident();r.m[0][0]=r.m[1][1]=cosf(a);r.m[1][0]=sinf(a);r.m[0][1]=-r.m[1][0];return r;}
 V3 xf(const M4*m,V3 p){return v3(m->m[0][0]*p.x+m->m[0][1]*p.y+m->m[0][2]*p.z+m->m[0][3],m->m[1][0]*p.x+m->m[1][1]*p.y+m->m[1][2]*p.z+m->m[1][3],m->m[2][0]*p.x+m->m[2][1]*p.y+m->m[2][2]*p.z+m->m[2][3]);}
 // ------------------------------------------------------------------ 2D
-typedef struct{uint16_t x,y,w,h;float adv;}Met;static Met*met;static Vtx q2[6000];static int nq;static uint8_t col[4]={255,255,255,255};
+typedef struct{uint16_t x,y,w,h;float adv;}Met;static Met*met;static Vtx q2[6000];static int nq;uint8_t col[4]={255,255,255,255};
 void flush2(void){if(nq)gfx_dyn(q2,nq,tex[TX_FONT],0,F_BLEND|F_NOTEST|F_NOWRITE);nq=0;}
 void color(int r,int g,int b,int a){col[0]=clampf(r,0,255);col[1]=clampf(g,0,255);col[2]=clampf(b,0,255);col[3]=clampf(a,0,255);}
 void col3(const uint8_t*c,int a){color(c[0],c[1],c[2],a);}

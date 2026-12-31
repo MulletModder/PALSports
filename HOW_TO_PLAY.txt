@@ -1,4 +1,4 @@
-PAL SPORTS v0.5.1 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.5.2 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -13,7 +13,20 @@ At Texas hold'em one of the PALs puts a prize on the table. Win all the chips an
 SPECIAL PALS
 Philtrumites, vikings, cowboys, soldiers and many more turn up as rivals and in the club house, each with their own way of talking. Three of them are very rare and very hard to beat: the Kernel, the Threeman, and the Conqueror, who only boxes. Beat the Conqueror to get his bronze gauntlet (under Boxing gloves on the boxing page), his way of arriving and his scarred eye. Beating special PALs unlocks achievements and prizes.
 The nerds wear a white shirt with a silly striped tie. Mr X is rare as well, and nobody knows who sent him.
+Dr. Keliver is a bald scientist with glasses who mostly talks about his ridiculous tie.
 Can't wait for the Conqueror? Options, Cheat code: lonely
+
+CHOOSE YOUR RIVAL
+On a game's setup page, press A on Rival (or touch it) for pages of faces. Two of them are locked at first. Lord Lip and Dr. Keliver walk around near the front door of the club house:
+  Ask Lord Lip about his plans (X) and you can pick the Conqueror, in boxing only.
+  Talk to Dr. Keliver (A) and you can pick Threeman in every game, on Easy to Hard.
+
+BOXING
+Philtrumites, the Conqueror, the Kernel and Threeman don't get dizzy when they miss. Slip, land one clean hit, and get away. They slip punches too. A star punch still shakes them.
+Mash A and B when you're down: the faster you get up, the more health you get. Mash in the break between rounds to heal as well.
+
+CAN'T SEE THE BALL?
+Options, Highlight the ball: a ring, or a ring and an arrow. It works in every game with a ball or a puck.
 
 LEVELS
 Easy, Normal, Hard and Ultra Hard. On Ultra Hard you only meet philtrumites, who are faster and stronger than anybody else. Wins there earn more tokens and points. In boxing the Conqueror turns up there more often, about once in 12 fights.
@@ -33,7 +46,7 @@ YOUR OWN PALS AND LINES
 Make a PAL on the online maker and enter its code under PALs and wardrobe. A saved PAL file goes in /3ds/PALSports/npcs and walks around as an extra character. Your own dialogue.txt goes in /3ds/PALSports.
 
 PLAY WITH A FRIEND
-Menu, Play with a friend. One makes a room and picks the game, the other types the 6-letter code. It works on the same Wi-Fi or over the internet, for all 13 games. Both need v0.5: it does not play with older versions. The internet match goes encrypted through public message relays, so nobody sees the other's internet address. Expect a short delay on the buttons.
+Menu, Play with a friend. One makes a room and picks the game, the other types the 6-letter code. It works on the same Wi-Fi or over the internet, for all 13 games. Both need v0.5.2: it does not play with older versions. The internet match goes encrypted through public message relays, so nobody sees the other's internet address. Expect a short delay on the buttons.
 
 LEADERBOARD
 Menu, Online leaderboard. It asks before it shows you to anyone. If you say yes, your PAL, its name and your points are public. You can leave at any time. Your entry is updated when you open the board. There is no protection against cheating.
@@ -49,4 +62,4 @@ GRAPHICS AND SPEED (Options)
   Show the speed puts pictures per second on the top screen, with the time for
   the graphics chip and the game. Under 16.7 ms each means a full 60.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.1.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.2.zip.

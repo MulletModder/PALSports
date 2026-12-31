@@ -116,6 +116,30 @@ I'll wait. I brought a book.
 [boxing.up] Boxing | The rival gets up again | rival
 I was looking for a contact lens.
 The floor and I had a meeting.
+[boxing.break] Boxing | The break between rounds | rival
+Resting? I was hoping you'd say goodbye.
+My corner gave me soup. What did yours give you?
+You breathe loudly. I could hear it from here.
+Two of my teeth would like a word with you.
+Next round I use the other hand. It's worse.
+I'm not tired. I'm just sitting on this ring floor by choice.
+[boxing.corner] Boxing | The break: your coach | coach
+Watch the shoulders, {you}. The shoulders always tell.
+Slip first, punch second. Never the other way round.
+Hooks go over your head if you duck. Physics, kid!
+Jab when they wind up big. That's where the stars are.
+You're doing fine. Drink something. Not that, that's the bucket.
+[boxing.corner.low] Boxing | The break: your coach, when you look bad | coach
+How many fingers? Wrong, but I like the confidence.
+Mash those buttons, {you}! Your face needs the time!
+Hands up in there! Your nose isn't a shield.
+[boxing.corner.pro] Boxing | The break: your coach, against a philtrumite or a boss | coach
+This one never gets dizzy. Slip, one clean hit, get out.
+They dodge like you do. Hit them right after their miss.
+Save a star. It's the only thing that shakes them.
+[boxing.secret] Boxing | The break: the secret snack | coach
+Psst. Secret sandwich. The referee saw nothing.
+Grandma's soup. Don't ask what's in it.
 [boxing.call.knock] Boxing | Call: the rival goes down | announcer
 Down goes the rival!
 [boxing.call.star] Boxing | Call: you earn a star | announcer
@@ -346,6 +370,16 @@ I've been standing here since the update.
 Try the pool table. It only leans a little.
 The singer takes requests. The requests are ignored.
 Win a round, get a token. That's the whole economy.
+[club.plans] Clubhouse | You ask Lord Lip about his plans (all lines, in this order) | Lord Lip
+My plans? Lean in, {you}. Not that close.
+We small lips only clear the way. For him.
+He has no name. Only a title: the Conqueror.
+You want to face him? Then pick him. In the ring, nowhere else.
+[club.threeman] Clubhouse | Your first talk with Dr. Keliver (all lines, in this order) | Dr. Keliver
+Ah, {you}! Yes, yes, it's a tie. We'll get to the tie.
+Have you seen a silent man in a hazard suit? Threeman.
+Ten years in my lab, and not one word about my tie!
+I put him on your list of rivals. Do ask him what he thinks of it.
 [club.singer] Clubhouse | The singer, between songs | singer
 Thank you! You've been standing!
 This next one is about a missed putt.

@@ -108,7 +108,7 @@ int dlg_count(const char*key); const char*dlg_line(const char*key,int i); const 
 enum { C_TOKENS,C_PULLS,C_TALKS,C_WINROW,C_REPLAYS,C_SONGS,C_KO,C_HR,C_STRIKE,C_ACE,C_THREE,C_POT,C_STREAK,C_NET,C_NETW,C_PHIL,C_SPEC,C_KINDS,C_HAZ,C_ITAL,C_HUG,C_SOLD,C_BOSS,C_STAKE,C_N=24 }; // counters
 // lines: 0 the PALs talk, 1 now and then, 2 only when you talk to them
 extern int bub_force; bool hush(void);
-typedef struct { int magic; Look pals[NPALS]; int npals,cur,music,bot3,gyro,vol,sfx,replays; uint8_t medal[16]; int wins[16],plays[16],best[16]; int skill,len[16],chips,champ,tokens; uint8_t own[32],skin[16],seen; int cnt[C_N]; uint32_t ach[2]; uint32_t uid,pts[16]; int share; uint8_t enter,say[7],gset[5],lines,spare[18]; char mine[7][72]; } Save; extern Save S; void save_now(void);
+typedef struct { int magic; Look pals[NPALS]; int npals,cur,music,bot3,gyro,vol,sfx,replays; uint8_t medal[16]; int wins[16],plays[16],best[16]; int skill,len[16],chips,champ,tokens; uint8_t own[32],skin[16],seen; int cnt[C_N]; uint32_t ach[2]; uint32_t uid,pts[16]; int share; uint8_t enter,say[7],gset[5],lines,ball,knows,spare[16]; char mine[7][72]; } Save; extern Save S; void save_now(void);
 extern Look*ME;
 // ---- the match that is on
 // ---- officials, the film crew and the replays (crew.c)
@@ -173,7 +173,9 @@ int wraprows(const char*s,float w); void hint(const char*s);                    
 void names2(const char*a,const char*b,const char*sa,const char*sb,int turn);        // small score plates on the top screen
 void bigscore(const char*a,const char*b,int sa,int sb,const char*sub);              // Scores tab
 // score plates and pictures over the match (hud.c). x of things with al: 0 left, 1 middle, 2 right
-extern int head_bruise; extern int hud_mood[2],hud_bruise[2]; void para(float x,float y,float w,float h,float s,const uint8_t*c,int a); void led(float x,float y,float h,const char*s,const uint8_t*c,int al); void hud_head(const Look*l,float x,float y,float r,float turn,int mood); void portrait(const Look*l,int team,float x,float y,float r,int mood); void hang(float w,float h);
+extern int head_bruise; extern int hud_mood[2],hud_bruise[2]; void para(float x,float y,float w,float h,float s,const uint8_t*c,int a); void led(float x,float y,float h,const char*s,const uint8_t*c,int al); void hud_head(const Look*l,float x,float y,float r,float turn,int mood); int app_state(void); void nface(const Look*l,int team,float x,float y,float r); // a small face beside a name
+float ntext(const Look*l,int team,float x,float y,const char*s,float k,int al,float wmax); const Look*named(const char*s,int*team); extern uint8_t col[4]; void ball_mark(V3 p,float r); int walker(int i); bool boxing_rest(void); int dlg_count(const char*key); const char*dlg_line(const char*key,int k),*dlg_fill(const char*r); // S.ball: 0 off, 1 a ring, 2 a ring and an arrow. S.knows: 1 the Conqueror, 2 Threeman can be chosen
+ void portrait(const Look*l,int team,float x,float y,float r,int mood); void hang(float w,float h);
 void bell2(float x,float y,float s,float ring); void star2(float x,float y,float r,const uint8_t*c,int a); void pow2(float x,float y,float r,const char*s,const uint8_t*c,float k); void edges(const uint8_t*c,float k); void flashes(float hx,float hz,float depth,float y0,float y1,float rate); void tag(float x,float y,const char*s,int al,const uint8_t*c); void say_draw(const char*s,float t,float age,const uint8_t*c);
 void meter2(float x,float y,float w,float h,float k,float lo,float hi);              // power bar with a good zone
 void pdot(float x,float y,float r,const uint8_t*c,const char*s);

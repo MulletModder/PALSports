@@ -116,6 +116,30 @@ I'll wait. I brought a book.
 [boxing.up] Boxing | The rival gets up again | rival
 I was looking for a contact lens.
 The floor and I had a meeting.
+[boxing.break] Boxing | The break between rounds | rival
+Resting? I was hoping you'd say goodbye.
+My corner gave me soup. What did yours give you?
+You breathe loudly. I could hear it from here.
+Two of my teeth would like a word with you.
+Next round I use the other hand. It's worse.
+I'm not tired. I'm just sitting on this ring floor by choice.
+[boxing.corner] Boxing | The break: your coach | coach
+Watch the shoulders, {you}. The shoulders always tell.
+Slip first, punch second. Never the other way round.
+Hooks go over your head if you duck. Physics, kid!
+Jab when they wind up big. That's where the stars are.
+You're doing fine. Drink something. Not that, that's the bucket.
+[boxing.corner.low] Boxing | The break: your coach, when you look bad | coach
+How many fingers? Wrong, but I like the confidence.
+Mash those buttons, {you}! Your face needs the time!
+Hands up in there! Your nose isn't a shield.
+[boxing.corner.pro] Boxing | The break: your coach, against a philtrumite or a boss | coach
+This one never gets dizzy. Slip, one clean hit, get out.
+They dodge like you do. Hit them right after their miss.
+Save a star. It's the only thing that shakes them.
+[boxing.secret] Boxing | The break: the secret snack | coach
+Psst. Secret sandwich. The referee saw nothing.
+Grandma's soup. Don't ask what's in it.
 [boxing.call.knock] Boxing | Call: the rival goes down | announcer
 Down goes the rival!
 [boxing.call.star] Boxing | Call: you earn a star | announcer
@@ -346,6 +370,16 @@ I've been standing here since the update.
 Try the pool table. It only leans a little.
 The singer takes requests. The requests are ignored.
 Win a round, get a token. That's the whole economy.
+[club.plans] Clubhouse | You ask Lord Lip about his plans (all lines, in this order) | Lord Lip
+My plans? Lean in, {you}. Not that close.
+We small lips only clear the way. For him.
+He has no name. Only a title: the Conqueror.
+You want to face him? Then pick him. In the ring, nowhere else.
+[club.threeman] Clubhouse | Your first talk with Dr. Keliver (all lines, in this order) | Dr. Keliver
+Ah, {you}! Yes, yes, it's a tie. We'll get to the tie.
+Have you seen a silent man in a hazard suit? Threeman.
+Ten years in my lab, and not one word about my tie!
+I put him on your list of rivals. Do ask him what he thinks of it.
 [club.singer] Clubhouse | The singer, between songs | singer
 Thank you! You've been standing!
 This next one is about a missed putt.
@@ -431,9 +465,10 @@ Hello, friend I haven't beaten yet.
 # What each kind of PAL says. A special PAL always uses its own lines, an everyday PAL about half of the time.
 # Hazard suits and Threeman never speak.
 [philtrumite.arrive] Philtrumites | When they arrive at a match | Philtrumites
-Stand ready for my arrival.
-Stand ready for my arrival.
 Kneel, or at least look up.
+Look up, human. Higher.
+The sky was in my way.
+You may stop trembling. Or not.
 [philtrumite.start] Philtrumites | Before the match | Philtrumites
 Your planet calls this a sport? Adorable.
 I was sent to conquer. This is my warm-up.
@@ -1490,6 +1525,53 @@ Hi, {you}! Your name is worth 14 points in my notebook.
 Careful, I'm holding a very sharp pencil.
 Would you like to hear about bismuth? You have two hours, right?
 We're starting a club. So far it's me and the chair.
+[keliver.arrive] Dr. Keliver | When they arrive at a match | Dr. Keliver
+Make way! The tie comes through first.
+Dr. Keliver. And this is my tie. You may say hello to both.
+Sorry I'm late, the knot took forty minutes.
+[keliver.start] Dr. Keliver | Before the match | Dr. Keliver
+I call this tie the Loud One. It has never lost.
+Eleven stripes. One for each complaint I've had.
+Before we begin, does the tie distract you? Good.
+My colleagues asked me to choose, the job or the tie. I run the lab now.
+Mind the tie. It once jammed a particle accelerator.
+[keliver.good] Dr. Keliver | Something goes well for them | Dr. Keliver
+The tie gets half the credit!
+Did you see it flutter? Textbook tie work!
+Red stripe, blue stripe, point for me!
+My hypothesis holds, and so does my knot.
+Aerodynamic! I told them it was aerodynamic!
+[keliver.bad] Dr. Keliver | Something goes badly for them | Dr. Keliver
+The tie got in my eyes. Again.
+Something is off. Is it crooked? Tell me honestly.
+Drat. I should have worn the one with the ducks.
+That was my fault. The tie did everything right.
+No, no. Subject lost focus. Subject is me.
+[keliver.idle] Dr. Keliver | Small talk and thinking | Dr. Keliver
+People ask if I lost a bet. No. I bought it. Twice.
+My head is bald so nothing competes with the tie.
+I polish my head on Mondays and iron the tie daily.
+It was a gift from my mother. She laughed for an hour.
+The stripes are red and blue. The regret is invisible.
+I tried a plain tie once. Nobody could find me.
+In the dark it glows a little. I'd rather not say why.
+Without my glasses I can't see it. I can still hear it.
+It's a clip-on. Tell no one.
+Security has asked me to declare the tie. Every day.
+I have a paper on this tie. Rejected nine times.
+[keliver.win] Dr. Keliver | They win | Dr. Keliver
+Science wins! The tie also wins!
+I shall have this tie framed. After laundry.
+Write it down: ridiculous tie, one. Doubters, nil.
+[keliver.lose] Dr. Keliver | They lose | Dr. Keliver
+Well played. You may touch the tie. Briefly.
+Beaten! At least I'm the best dressed.
+I'll need a new theory. And a louder tie.
+[keliver.greet] Dr. Keliver | You talk to them in the club house | Dr. Keliver
+You're looking at the tie. Everybody looks at the tie.
+Hello, {you}! Be honest. Is it too much? Splendid.
+Dr. Keliver, science and neckwear.
+Would you like to know how it's tied? Sit down. It's a long story.
 [mrx.arrive] Mr X | When they arrive at a match | Mr X
 I was already here.
 You are on time. I had you down as late.

@@ -39,6 +39,10 @@ Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/instal
 
 <img src="docs/special_pals.png" width="640" alt="Philtrumites, vikings, cowboys, soldiers and more">
 
+**New in v0.5.2: pick your rival by face, talk to Lord Lip and Dr. Keliver, and a break between boxing rounds**
+
+<img src="docs/rivals_and_talks.png" width="640" alt="The page of rivals, two talks in the club house, and the break between boxing rounds">
+
 **The nerds, Mr X, the coat and the suits**
 
 <img src="docs/nerds_and_mr_x.png" width="640" alt="PALs in white shirts with striped ties, and PALs in suits">

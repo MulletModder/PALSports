@@ -2,7 +2,7 @@
 // everything that a match draws with pal() and part(), and draws it again, slower and from other places.
 #include "core.h"
 typedef struct{V3 p;float ty;int kind;}Spot;                                          // kind: 0 camera on a tripod, 1 camera on the shoulder, 2 microphone on a pole
-static const Spot SP[3][3]={{{{6.35f,0,-4.6f},.9f,0},{{-7.1f,0,-9.4f},.9f,0},{{7.35f,0,-3.7f},.9f,2}},{{{2.55f,0,-3.52f},1,1},{{-1.75f,0,-3.52f},1,1},{{-2.75f,0,-3.50f},1,2}},{{{4.7f,0,1.5f},.9f,0},{{-4.4f,0,2.3f},.9f,0},{{5.7f,0,2.2f},.9f,2}}};
+static const Spot SP[3][3]={{{{6.80f,0,-5.0f},.9f,0},{{-7.55f,0,-10.3f},.9f,0},{{7.85f,0,-4.0f},.9f,2}},{{{2.55f,0,-3.52f},1,1},{{-1.75f,0,-3.52f},1,1},{{-2.75f,0,-3.50f},1,2}},{{{4.7f,0,1.5f},.9f,0},{{-4.4f,0,2.3f},.9f,0},{{5.7f,0,2.2f},.9f,2}}};
 static int si(int sc){return sc==SC_TENNIS?0:sc==SC_BOXING?1:sc==SC_BASEBALL?2:-1;}
 static V3 watch;                                                  // what the crew looks at
 static const Look*crewlook(int i){static Look l[3];static bool ok;if(!ok){ok=true;static const Look b[3]={{.skin=1,.brow=1,.nose=3,.nsize=2,.ny=3,.nx=2,.mouth=2,.msize=2,.my=3,.mx=2,.top=8,.topcol=2,.beard=6,.beardcol=2,.height=4,.build=1},{.skin=4,.eyes=1,.brow=0,.nose=1,.nsize=2,.ny=3,.nx=2,.mouth=4,.msize=2,.my=3,.mx=2,.top=8,.topcol=1,.glass=2,.glasscol=0,.height=3,.build=0},{.skin=3,.eyes=2,.brow=2,.nose=5,.nsize=2,.ny=3,.nx=2,.mouth=6,.msize=2,.my=3,.mx=2,.top=9,.topcol=0,.height=5,.build=2}};
@@ -14,8 +14,8 @@ void crew_draw(int sc,int skip){int s=si(sc);if(s<0)return;bool r=rec_on;rec_on=
     else{blob(v3(c->p.x,.03f,c->p.z),.42f,120);Pose q=pose0(c->p,y,O_CLUB);q.wear=3;q.hr=v3(.24f,1.36f,-.24f);q.hl=v3(-.16f,1.44f,.02f);q.lean=-.03f;q.hpitch=.12f;pal(l,&q);V3 a=pal_hand(&q,l,false,v3(0,.02f,0));M4 b=mm(mt(a.x,a.y,a.z),mm(ry(y+.12f*sinf(T*.6f)),rx(.10f)));part(M_BOOM,&b,WHT,1.1f,W,0,0,0);}}
   blobs_draw();rec_on=r;}
 void umpire_draw(V3 at,bool talk){static Look l;static bool ok;if(!ok){ok=true;l=(Look){.skin=1,.brow=2,.nose=2,.nsize=3,.ny=3,.nx=2,.mouth=6,.msize=2,.my=3,.mx=2,.top=9,.topcol=6,.beard=2,.beardcol=6,.glass=1,.glasscol=2,.height=3,.build=1};strcpy(l.name,"Umpire");default_outfits(&l);l.out[O_CLUB]=(Outfit){2,7,12,11,12,0};}
-  static float hy;float y=-PI/2;hy=mixf(hy,clampf(angdiff(yaw_to(at.x+5.38f,at.z),y),-1.25f,1.25f),.12f);Pose q=pose0(v3(-5.36f,1.40f,0),y,O_CLUB);q.crouch=.42f;q.wear=2;q.hyaw=hy;q.hpitch=-.18f;q.hr=v3(.27f,.62f,-.30f);q.hl=v3(-.27f,.62f,-.30f);if(talk){q.talk=true;q.hr=v3(.62f,1.18f,-.10f);}pal(&l,&q);}
-void crew_things(int sc){if(sc!=SC_TENNIS)return;int W=tex[TX_WHITE];static const float B_[4][4]={{-5.25f,.0f,-3.35f,.45f},{-5.25f,.0f,3.9f,-.35f},{-5.86f,.40f,-3.75f,0},{-5.86f,.40f,3.0f,1}};for(int i=0;i<4;i++){M4 m=mm(mt(B_[i][0],B_[i][1],B_[i][2]),ry(B_[i][3]));if(i<2){blob(v3(B_[i][0],.03f,B_[i][2]),.42f,120);part(M_DUFFEL,&m,WHT,1.1f,W,0,0,0);}else part(M_WBOTTLE,&m,WHT,1.1f,W,0,0,F_CULL);}blobs_draw();}
+  static float hy;float y=-PI/2;hy=mixf(hy,clampf(angdiff(yaw_to(at.x+5.83f,at.z),y),-1.25f,1.25f),.12f);Pose q=pose0(v3(-5.81f,1.40f,0),y,O_CLUB);q.crouch=.42f;q.wear=2;q.hyaw=hy;q.hpitch=-.18f;q.hr=v3(.27f,.62f,-.30f);q.hl=v3(-.27f,.62f,-.30f);if(talk){q.talk=true;q.hr=v3(.62f,1.18f,-.10f);}pal(&l,&q);}
+void crew_things(int sc){if(sc!=SC_TENNIS)return;int W=tex[TX_WHITE];static const float B_[4][4]={{-5.70f,.0f,-3.35f,.45f},{-5.70f,.0f,3.9f,-.35f},{-6.31f,.40f,-3.75f,0},{-6.31f,.40f,3.0f,1}};for(int i=0;i<4;i++){M4 m=mm(mt(B_[i][0],B_[i][1],B_[i][2]),ry(B_[i][3]));if(i<2){blob(v3(B_[i][0],.03f,B_[i][2]),.42f,120);part(M_DUFFEL,&m,WHT,1.1f,W,0,0,0);}else part(M_WBOTTLE,&m,WHT,1.1f,W,0,0,F_CULL);}blobs_draw();}
 // ------------------------------------------------------------------ recording
 #define NF 150
 #define NI 34

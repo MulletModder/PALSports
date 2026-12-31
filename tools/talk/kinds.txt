@@ -1,5 +1,5 @@
 @philtrumite Philtrumites
-arrive|Stand ready for my arrival.|Stand ready for my arrival.|Kneel, or at least look up.
+arrive|Kneel, or at least look up.|Look up, human. Higher.|The sky was in my way.|You may stop trembling. Or not.
 start|Your planet calls this a sport? Adorable.|I was sent to conquer. This is my warm-up.|Humans. So small. So clean-lipped.|My mustache has beaten stronger than you.|Hold still, human. This will be brief.
 good|Predictable, human.|Weak. Like your upper lip.|On my world, infants do that.|You bleed effort and nothing else.|Was that resistance? I felt nothing.|Your whole species just sighed.
 bad|A rounding error.|You will not speak of this.|Luck. The weapon of humans.|I allowed that. For research.|Impossible. I shall report this planet.|My mustache... twitched.
@@ -283,6 +283,15 @@ idle|The red stripes are for speed. The blue ones are also for speed.|I named my
 win|The nerds shall inherit the scoreboard!|I'd like to thank gravity, for being so consistent.|I'm putting this in my science fair project.|Is this what sweat is? Fascinating.
 lose|I demand a peer review!|Good game. May I have your data?|Back to the laboratory. It's also my bedroom.|A negative result is still a result. *sniff*
 greet|Oh! A person! Do you want to see my rock collection?|Hi, {you}! Your name is worth 14 points in my notebook.|Careful, I'm holding a very sharp pencil.|Would you like to hear about bismuth? You have two hours, right?|We're starting a club. So far it's me and the chair.
+@keliver Dr. Keliver
+arrive|Make way! The tie comes through first.|Dr. Keliver. And this is my tie. You may say hello to both.|Sorry I'm late, the knot took forty minutes.
+start|I call this tie the Loud One. It has never lost.|Eleven stripes. One for each complaint I've had.|Before we begin, does the tie distract you? Good.|My colleagues asked me to choose, the job or the tie. I run the lab now.|Mind the tie. It once jammed a particle accelerator.
+good|The tie gets half the credit!|Did you see it flutter? Textbook tie work!|Red stripe, blue stripe, point for me!|My hypothesis holds, and so does my knot.|Aerodynamic! I told them it was aerodynamic!
+bad|The tie got in my eyes. Again.|Something is off. Is it crooked? Tell me honestly.|Drat. I should have worn the one with the ducks.|That was my fault. The tie did everything right.|No, no. Subject lost focus. Subject is me.
+idle|People ask if I lost a bet. No. I bought it. Twice.|My head is bald so nothing competes with the tie.|I polish my head on Mondays and iron the tie daily.|It was a gift from my mother. She laughed for an hour.|The stripes are red and blue. The regret is invisible.|I tried a plain tie once. Nobody could find me.|In the dark it glows a little. I'd rather not say why.|Without my glasses I can't see it. I can still hear it.|It's a clip-on. Tell no one.|Security has asked me to declare the tie. Every day.|I have a paper on this tie. Rejected nine times.
+win|Science wins! The tie also wins!|I shall have this tie framed. After laundry.|Write it down: ridiculous tie, one. Doubters, nil.
+lose|Well played. You may touch the tie. Briefly.|Beaten! At least I'm the best dressed.|I'll need a new theory. And a louder tie.
+greet|You're looking at the tie. Everybody looks at the tie.|Hello, {you}! Be honest. Is it too much? Splendid.|Dr. Keliver, science and neckwear.|Would you like to know how it's tied? Sit down. It's a long story.
 @mrx Mr X
 arrive|I was already here.|You are on time. I had you down as late.|Do not look at the door. I did not use it.
 start|This match was arranged some while ago.|You will find that everything is in order, {you}.|I do not play. I attend.|Somebody is very interested in your next move.|Straighten up. This is being written down.

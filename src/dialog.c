@@ -18,7 +18,7 @@ static const char*mood_of(const char*key){static const char*const M_[][2]={{"sta
   const char*d=strrchr(key,'.');d=d?d+1:key;if(!strcmp(key,"holdem.win"))return "good";if(!strcmp(key,"holdem.lose"))return "bad";if(!strcmp(key,"chess.check"))return "good";for(unsigned i=0;i<sizeof M_/sizeof*M_;i++)if(!strcmp(d,M_[i][0]))return M_[i][1];return "idle";}
 bool mute(int n){int k=kind_of(n);return k==K_HAZ||k==K_THREE;}
 // the words of PAL n: hazard suits and Threeman say nothing, special PALs have lines of their own, everybody else mixes the game's lines with those of their temper
-const char*voice(int n,const char*key){int k=kind_of(n);char b[64];const char*s="",*m=mood_of(key);if(mute(n))return "";if(k<K_PHIL&&(crnd(2)||!strcmp(m,"arrive")))return dlg(key);
+const char*voice(int n,const char*key){int k=kind_of(n);char b[64];const char*s="",*m=mood_of(key);if(mute(n))return "";if(k==K_NERD&&!strncmp(npc[n].l.name,"Dr. Keliver",11)){snprintf(b,64,"keliver.%s",m);if(*(s=dlg(b)))return s;}if(k<K_PHIL&&(crnd(2)||!strcmp(m,"arrive")))return dlg(key);
   snprintf(b,64,"%s.%s",KINDN[k],key);if(!*(s=dlg(b))){snprintf(b,64,"%s.%s",KINDN[k],m);s=dlg(b);}if(!*s&&!strcmp(m,"greet")){snprintf(b,64,"%s.idle",KINDN[k]);s=dlg(b);}if(!*s){snprintf(b,64,"%s.any",KINDN[k]);s=dlg(b);}return !*s&&k<K_PHIL?dlg(key):s;}
 const char*own_line(int n,const char*key){const Npc*q=&npc[n];return !mute(n)&&q->mine&&q->nline&&crnd(3)==0?q->line[crnd(q->nline)]:voice(n,key);}
 bool chat_as(int slot,int n,V3 at,const char*key,float t){if(NET)return false;const char*s=own_line(n,key);if(!*s)return false;bubble(slot&3,at,s,t);return true;}

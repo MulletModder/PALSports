@@ -62,6 +62,7 @@ static const Row_ TB[]={
  {"Poindex",  K_NERD,     0,FROBE+3,  12, 0, 6,10,  0, 0, 1, 6, 0, 4, 7, 0, 3, 1, 1, 1, 0, 0, 5, 0,0},
  {"Prof Quark",K_NERD,    2,FROBE+3,  12, 0, 6,15,  0, 0, 3, 1, 0, 2, 0, 1, 1, 6, 2, 5, 0, 0, 4, 2,0},
  {"Mr X",     K_MRX,      2,FROBE+2,   7,12,15,15,  0, 0, 0, 5, 4, 3, 6, 0,25, 1, 0, 0, 0, 0, 5, 0,0},
+ {"Dr. Keliver",K_NERD,   2,FROBE+3,  12, 0, 6,15,  0, 0, 1, 3, 0, 5, 1, 0, 0, 6, 2, 0, 0, 0, 3, 1,0}, // bald, glasses, and very proud of his tie
 };
 #define NTB ((int)(sizeof TB/sizeof*TB))
 static uint8_t gears[MAXNPC][16];
@@ -73,7 +74,7 @@ void special_cast(void){nspecial=NTB;for(int i=0;i<NTB&&nnpc<MAXNPC-20;i++){cons
   if(r->kind==K_KERNEL){for(int k=0;k<O_CLUB;k++)l->out[k].style=4;l->nose=1;l->browh=4;l->name[NM_FLAGS]=8;}
   if(r->kind==K_THREE){l->glasscol=0;l->browh=1;l->nose=3;l->my=2;l->lines=2;}
   if(r->kind==K_MRX){l->lines=2;l->nose=3;l->browh=2;}
-  snprintf(l->name,11,"%s",r->n);l->name[NM_FLAGS]=r->kind==K_PHIL||r->kind==K_HAZ||r->kind==K_THREE||r->kind==K_MRX?4:r->kind==K_KERNEL?8:r->kind==K_CONQ?(char)(4|FIST_):0;n->skill=r->skill;n->sports=127;n->kind=r->kind;
+  snprintf(l->name,12,"%s",r->n);l->name[NM_FLAGS]=r->kind==K_PHIL||r->kind==K_HAZ||r->kind==K_THREE||r->kind==K_MRX?4:r->kind==K_KERNEL?8:r->kind==K_CONQ?(char)(4|FIST_):0;n->skill=r->skill;n->sports=127;n->kind=r->kind;
   for(int g=0;g<13;g++)gears[id][g]=r->gear==GC?((1|2|8|128|256|1024)>>g&1?SK_CROW:g==4||g==2||g==11||g==9?NSKIN+8:0):r->gear;}}
 // which kind somebody is: the special ones know, your own PALs and everybody else go by what they wear
 int kind_of(int n){const Npc*q=&npc[n];if(q->kind)return q->kind;const Look*l=&q->l;if(l->top==40)return K_HUG;int s=l->out[O_CLUB].style-NPLAIN;if(s==NSUIT+3)return K_NERD;static const uint8_t K[NSUIT]={K_GOLD,K_SKEL,K_ASTRO,K_HERO,K_BANANA,K_DISCO,K_KNIGHT,K_HOTDOG,K_HAZ,0,K_PHIL,K_ITAL,K_VIKING,K_COWBOY,K_PIRATE,K_WIZARD,K_NINJA,K_CHEF};
@@ -85,6 +86,6 @@ int special_pick(int sport,int slot,const int*no,int nn){if(!slot){int r=irnd(24
 // how good a rival plays: philtrumites play on Ultra Hard, a level of their own where nobody else turns up, with less mistakes (edge), faster and stronger (fast)
 int force_rival=-1; // tests
 int phil_pick(int sport,const int*no,int nn){return sport==4&&!nn&&irnd(12)==0?nth(K_CONQ,K_CONQ,no,nn):nth(K_PHIL,K_PHIL,no,nn);}
-void rival_level(int n){int k=n>=0&&n<nnpc?npc[n].kind:0;M.skill=S.skill>2?2:S.skill;M.edge=M.fast=1;if(demo&&force_rival<0&&S.skill<3)return;if(k==K_PHIL||S.skill>2)M.skill=2,M.edge=.55f,M.fast=1.18f;if(boss(n))M.skill=2,M.edge=.55f,M.fast=k==K_CONQ?1.32f:1;}
+void rival_level(int n){int k=n>=0&&n<nnpc?npc[n].kind:0;M.skill=S.skill>2?2:S.skill;M.edge=M.fast=1;if(demo&&force_rival<0&&S.skill<3)return;if(k==K_PHIL||S.skill>2)M.skill=2,M.edge=.40f,M.fast=1.22f;if(boss(n))M.skill=2,M.edge=.40f,M.fast=k==K_CONQ?1.34f:1.22f;}
 // after a match that you won against the 3DS
 void beat(int n){int k=npc[n].kind;if(!k)return;S.cnt[C_SPEC]++;if(k<K_KERNEL)S.cnt[C_KINDS]|=1<<(k-K_PHIL);switch(k){case K_PHIL:S.cnt[C_PHIL]++;break;case K_HAZ:S.cnt[C_HAZ]++;break;case K_ITAL:S.cnt[C_ITAL]++;break;case K_HUG:S.cnt[C_HUG]++;break;case K_CF:case K_L2E:S.cnt[C_SOLD]++;break;case K_KERNEL:S.cnt[C_BOSS]|=1;give(P_HEN);break;case K_THREE:S.cnt[C_BOSS]|=2;give(12+8);give(P_CROW);break;case K_CONQ:S.cnt[C_BOSS]|=4;S.cnt[C_PHIL]++;if(!owned(P_CONQ)&&!S.skin[4])S.skin[4]=SK_CROW;give(P_CONQ);break;}if(S.cnt[C_PHIL]>=50)give(12+10);}
