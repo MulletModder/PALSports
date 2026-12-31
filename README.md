@@ -25,6 +25,8 @@ Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/instal
 
 <img src="docs/universal-updater-qr.png" width="240" alt="QR code that adds the MulletModder store to Universal-Updater">
 
+**Open rooms:** [mulletmodder.github.io/PALSports](https://mulletmodder.github.io/PALSports/) shows the room codes of players who are waiting for somebody. Press Y in your room to show yours.
+
 [How to play](HOW_TO_PLAY.txt)
 
 ## Screenshots

@@ -72,12 +72,12 @@ static void bsend(Broker*b,const uint8_t*p,int n){if(b->s<0||b->nt+n>(int)sizeof
 // one packet to a player behind the broker. When the line is jammed the packet is dropped, like UDP would: newer ones follow
 static void relay(const Buf*p,const Addr*a){static uint8_t o[SEALMAX+100],in[SEALMAX];char t[48];int tl=topic(t,net_mode==NET_HOST?a->sin_addr.s_addr:0);if(p->n+4>SEALMAX)return;memcpy(in,&myid,4);memcpy(in+4,p->b,p->n);int n=p->n+4+16,rl=2+tl+n,k=0;o[k++]=0x30;if(rl>127){o[k++]=(rl&127)|128;o[k++]=rl>>7;}else o[k++]=rl;o[k++]=0;o[k++]=tl;memcpy(o+k,t,tl);k+=tl;seal(in,p->n+4,o+k);k+=n;
   int only=a->sin_zero[0];for(int i=0;i<NB;i++)if(br[i].st==3&&(!only||only==i+1)&&br[i].nt<2500)bsend(&br[i],o,k);}
-static void arrive(const uint8_t*m,int n,int via);
+static void arrive(const uint8_t*m,int n,int via);static int ltopic(char*o){return sprintf(o,"palsportlobby/1/%08x",(unsigned)myid);}
 static void brun(Broker*b){
   if(!b->ip)return;if(b->st<=0){if(b->st<0&&now-b->t<4)return;b->s=socket(AF_INET,SOCK_STREAM,0);if(b->s<0){b->err=errno;b->step=0;b->st=-1;b->t=now;return;}nonblock(b->s);int one=1;setsockopt(b->s,IPPROTO_TCP,TCP_NODELAY,&one,sizeof one);Addr a=mkaddr(b->ip,htons(b->port));int r=connect(b->s,(struct sockaddr*)&a,sizeof a);if(r<0&&errno!=EINPROGRESS&&errno!=EWOULDBLOCK&&errno!=EALREADY){b->err=errno;bdrop(b);return;}b->st=1;b->err=0;b->t=b->again=now;b->n=0;return;}
   if(b->st==1){ // the 3DS's poll() can report a hang-up while it is still connecting, so only the greeting itself decides
     if(now-b->again<.1f)return;b->again=now;struct pollfd p={b->s,POLLOUT,0};poll(&p,1,0);b->fl=p.revents;{
-      uint8_t o[48]={0x10,0,0,4,'M','Q','T','T',4,2,0,60,0,0};uint8_t r[8];plat_random(r,8);int k=14;o[k++]='p';o[k++]='s';for(int i=0;i<8;i++){static const char*X="0123456789abcdef";o[k++]=X[r[i]>>4];o[k++]=X[r[i]&15];}o[13]=k-14;o[1]=k-2;b->nt=0;errno=0;int w=send(b->s,o,k,0),e=errno;if(w==k){b->st=2;b->t=now;b->zero=0;return;}
+      uint8_t o[96]={0x10,0,0,4,'M','Q','T','T',4,2,0,60,0,0};uint8_t r[8];plat_random(r,8);int k=14;o[k++]='p';o[k++]='s';for(int i=0;i<8;i++){static const char*X="0123456789abcdef";o[k++]=X[r[i]>>4];o[k++]=X[r[i]&15];}o[13]=k-14;if(net_mode==NET_HOST){char t[48];int tl=ltopic(t);o[9]=0x26;o[k++]=0;o[k++]=tl;memcpy(o+k,t,tl);k+=tl;o[k++]=0;o[k++]=0;} /* the broker itself takes a public room off the list when the line to its host breaks */ o[1]=k-2;b->nt=0;errno=0;int w=send(b->s,o,k,0),e=errno;if(w==k){b->st=2;b->t=now;b->zero=0;return;}
       if(w<0&&(e==ENOTCONN||e==EAGAIN||e==EWOULDBLOCK||e==EINPROGRESS||e==EALREADY)&&now-b->t<8)return;
       int q=0;socklen_t l=sizeof q;if(!getsockopt(b->s,SOL_SOCKET,SO_ERROR,&q,&l)&&q)e=q;b->err=e?e:-1;bdrop(b);}return;}
   if(b->st==2&&now-b->t>8){b->err=-2;bdrop(b);return;}
@@ -100,12 +100,17 @@ static const Addr*other(void){return net_mode==NET_HOST?&pe.a:&srv;}
 static void clean(Look*l){{char t[128];Look q;if((l->name[11]&15)>8||(l->name[11]>>4)>6)l->name[11]=0;if(pal_encode(l,t,sizeof t)&&pal_decode(t,&q))*l=q;}l->name[10]=0;for(char*c=l->name;*c;c++)if(*c<32||*c>126)*c='?';if(!l->name[0])strcpy(l->name,"Friend");norm_look(l);l->skin%=10;l->iris%=8;l->brow%=8;l->topcol%=16;l->haircol%=12;l->beardcol%=12;l->glasscol%=16;l->maskcol%=16;l->height%=7;l->lipcol%=NLIP;l->beads%=NBEAD;l->hair%=NHAIR;for(int i=0;i<O_N;i++){Outfit*o=&l->out[i];o->style%=NSTYLE;o->c1%=16;o->c2%=16;o->shorts%=16;o->shoes%=16;}}
 static void wme(Buf*b){Look l=S.pals[S.cur];wn(b,&l,sizeof l);wn(b,S.skin,13);}static void rthem(Buf*b,int i){Look l;uint8_t s[16]={0};rn(b,&l,sizeof l);rn(b,s,13);if(b->bad)return;clean(&l);for(int k=0;k<13;k++)if(s[k]>=NSKALL)s[k]=0;net_look[i]=l;memcpy(net_skin[i],s,16);}
 static void fail(const char*why){net_close(why);net_state=NS_FAIL;}
+// ---- public rooms: only when the host switches it on. The code, the game and the PAL's name then lie open at the brokers, and the website (docs/index.html) shows them
+bool net_pub;static char lobwas[80];static float lobt;static int lobr;
+static void lobsend(const char*m){char t[48];uint8_t o[128];int tl=ltopic(t),n=strlen(m),k=0;o[k++]=0x31;o[k++]=2+tl+n;o[k++]=0;o[k++]=tl;memcpy(o+k,t,tl);k+=tl;memcpy(o+k,m,n);k+=n;for(int i=0;i<NB;i++)if(br[i].st==3)bsend(&br[i],o,k);}
+static void lobby(void){char m[80]="";int r=0;for(int i=0;i<NB;i++)r|=(br[i].st==3)<<i;if(net_pub&&net_state==NS_LOBBY&&!pe.on&&!playing)snprintf(m,sizeof m,"1|%d|%s|%d|%d|%d|%.10s",VERSION,net_code,net_setup.sport,net_setup.len,net_setup.mode,net_look[0].name);
+  if(!strcmp(m,lobwas)&&(!*m||(r==lobr&&now>=lobt&&now-lobt<20)))return;strcpy(lobwas,m);lobt=now;lobr=r;lobsend(m);}
 static void bye(void){Buf b=pk('Q');if(net_mode==NET_HOST?pe.on:joined)for(int k=0;k<3;k++)out(&b,other());
 #ifdef NETSIM
   now+=9;simpump();
 #endif
 }
-void net_close(const char*why){if(us>=0){bye();close(us);us=-1;}for(int i=0;i<NB;i++)if(br[i].s>=0){close(br[i].s);br[i].s=-1;}if(net_mode)plat_net(false);net_mode=NET_OFF;net_state=NS_IDLE;playing=joined=net_friend=false;memset(&pe,0,sizeof pe);snprintf(net_msg,sizeof net_msg,"%s",why?why:"");}
+void net_close(const char*why){if(*lobwas){lobsend("");*lobwas=0;}net_pub=false;if(us>=0){bye();close(us);us=-1;}for(int i=0;i<NB;i++)if(br[i].s>=0){close(br[i].s);br[i].s=-1;}if(net_mode)plat_net(false);net_mode=NET_OFF;net_state=NS_IDLE;playing=joined=net_friend=false;memset(&pe,0,sizeof pe);snprintf(net_msg,sizeof net_msg,"%s",why?why:"");}
 static void begin(int mode){net_close(0);net_mode=mode;net_state=NS_START;stateT=now;plat_random((uint8_t*)&myid,4);myid|=1;resolving=-1;pseq=0;net_mid=rmid=0;sendT=0;rtt=.1f;theirT=-1;int i=mode==NET_GUEST;net_look[i]=S.pals[S.cur];clean(&net_look[i]);memset(net_skin,0,sizeof net_skin);memcpy(net_skin[i],S.skin,13);}
 static void setcode(void){uint8_t b[40]="palsport room ";memcpy(b+14,net_code,6);net_sha(b,20,K);for(int i=0;i<20000;i++)net_sha(K,32,K);uint8_t h[32];derive("udp",h);memcpy(ntag,h,4);} // slow on purpose, so that codes are hard to guess in bulk
 static const char*AB="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -173,7 +178,7 @@ void net_poll(float dt){now+=dt;
     if(resolving==-1){resolving=0;return;}if(resolving==0){if(!opensock())return;if(net_mode==NET_BOARD)net_sha((const uint8_t*)"pal sports board",16,K);else setcode();servers();resolving=1;return;}
     int i=resolving-1;if(i<NB&&br[i].host[0])br[i].ip=lookup(br[i].host);resolving++;if(resolving>NB){net_state=net_mode==NET_GUEST?NS_WAIT:NS_LOBBY;stateT=now;}return;}
   static float retry;static int which;if(now<retry)retry=0;if(!playing&&!joined&&!pe.on&&!net_meeting()&&now-retry>5){retry=now;which=(which+1)%NB;if(br[which].host[0]&&!br[which].ip)br[which].ip=lookup(br[which].host);}
-  for(int i=0;i<NB&&us>=0;i++)brun(&br[i]);if(us<0||net_mode==NET_BOARD)return;
+  for(int i=0;i<NB&&us>=0;i++)brun(&br[i]);if(us<0||net_mode==NET_BOARD)return;if(net_mode==NET_HOST)lobby();
   for(int k=0;k<200&&us>=0;k++){static Buf b;Addr a;socklen_t l=sizeof a;int n=recvfrom(us,b.b,sizeof b.b,0,(struct sockaddr*)&a,&l);if(n<=0)break;b.n=n;b.r=0;b.bad=false;
 #ifdef NETSIM
     if(!a.sin_port)continue;

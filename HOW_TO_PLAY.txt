@@ -1,4 +1,4 @@
-PAL SPORTS v0.6.1 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.6.2 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -71,6 +71,7 @@ Make a PAL on the online maker and enter its code under PALs and wardrobe. A sav
 
 PLAY WITH A FRIEND
 Menu, Play with a friend. One makes a room and picks the game, the other types the 6-letter code. It works on the same Wi-Fi or over the internet, for all 13 games. Both need v0.6 or newer. The internet match goes encrypted through public message relays, so nobody sees the other's internet address. Expect a short delay on the buttons.
+PUBLIC ROOMS: a room is private unless you press Y on the Your room screen (Show on the website). Then https://mulletmodder.github.io/PALSports shows its code, the game and your PAL's name, and anyone can join. It leaves the site when somebody joins or you close the room.
 
 LEADERBOARD
 Menu, Online leaderboard. It asks before it shows you to anyone. If you say yes, your PAL, its name and your points are public. You can leave at any time. Your entry is updated when you open the board. There is no protection against cheating.
@@ -86,4 +87,4 @@ GRAPHICS AND SPEED (Options)
   Show the speed puts pictures per second on the top screen, with the time for
   the graphics chip and the game. Under 16.7 ms each means a full 60.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.6.1.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.6.2.zip.
