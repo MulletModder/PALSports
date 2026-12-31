@@ -2,7 +2,7 @@
 arrive|Kneel, or at least look up.|Look up, human. Higher.|The sky was in my way.|You may stop trembling. Or not.
 start|Your planet calls this a sport? Adorable.|I was sent to conquer. This is my warm-up.|Humans. So small. So clean-lipped.|My mustache has beaten stronger than you.|Hold still, human. This will be brief.
 good|Predictable, human.|Weak. Like your upper lip.|On my world, infants do that.|You bleed effort and nothing else.|Was that resistance? I felt nothing.|Your whole species just sighed.
-bad|A rounding error.|You will not speak of this.|Luck. The weapon of humans.|I allowed that. For research.|Impossible. I shall report this planet.|My mustache... twitched.
+bad|A rounding error.|You will not speak of this.|Luck. The weapon of humans.|I allowed that. For research.|Impossible. I shall report this planet.|My mustache, twitched.
 idle|The empire counts on this game. It counts higher than you.|Your moon is in my way.|A bare lip is a white flag.|I have crossed stars with better manners than yours.|Do humans always smell of snacks?|We do not smile. We conquer.
 win|As it was written, on my lip.|Your planet is now a parking lot.|Tell the others. If you are allowed to speak.
 lose|The empire will hear a different story.|You fight well, for something so soft.|This leaves a mark. We will return.
@@ -131,15 +131,15 @@ lose|Marooned again.|Ye've earned yer grog, matey.
 arrive|Poof! It never gets old.|I meant to appear exactly there.
 start|I foresaw this match. It was longer.|Pick a card. No, wrong evening.|Prepare to be mildly enchanted!
 good|Abracadabra!|Behold! Physics, but rude!|The stars told me. So did you.|It's not a trick if you practice!
-bad|My wand is on backwards.|Who touched my potion?|Hocus... oh, no.|I turned the wrong thing into a frog.
+bad|My wand is on backwards.|Who touched my potion?|Hocus, oh, no.|I turned the wrong thing into a frog.
 idle|My beard is mostly for storage.|The frog in my pocket used to be my landlord.|I read minds. Yours is humming.|A wizard's staff is his least lazy friend.
 win|As the prophecy vaguely said!|And for my next trick, dinner!
 lose|I'll vanish now. Look over there!|Magic is having a day off.
 @ninja Ninjas
 arrive|You didn't see that.|I've been here for an hour.
-start|...|The wind says you'll lose.|Listen. That's me being quiet.
+start|Hm.|The wind says you'll lose.|Listen. That's me being quiet.
 good|Silent. Swift. Smug.|You blinked.|Like smoke.|The shadow scores.
-bad|...ow.|A leaf distracted me.|My sensei must not hear of this.|I meant to be seen.
+bad|Ow. Quietly.|A leaf distracted me.|My sensei must not hear of this.|I meant to be seen.
 idle|I can't find my own shoes. That's how good I am.|I nap on ceilings.|Everyone notices the outfit. That's the flaw.|Sneaking and snacking are one art.
 win|It was over before it began.|(bows, vanishes, comes back for the hat)
 lose|You have learned well.|I was never here.
@@ -161,7 +161,7 @@ win|And that's how I solved you.|The culprit was talent. Mine.
 lose|You were the winner all along!|I'll need to question my knees.
 @jester Jesters
 arrive|Honk honk! Make way for nonsense!|I jingle, therefore I am!
-start|Shall I lose funny or win funny?|Two fools walk onto a court...|Your move, your majesty!
+start|Shall I lose funny or win funny?|Two fools walk onto a court.|Your move, your majesty!
 good|Jingle all the way!|Ta-daaa!|Laugh now, please!|I slipped. Upward!
 bad|Boo! Oh, that's for me.|The bells jinxed it!|I meant to do that. Poorly.|Tough crowd!
 idle|I got fired by a king for a pun. Worth it.|These shoes curl by themselves.|I juggle bills now. Electric, mostly.|My hat has a hat.
@@ -235,7 +235,7 @@ lose|Figures.|Happy? Somebody should be.
 greet|What.|You again.
 @shy Shy PALs
 start|Um. Hi. Is this okay?|Please don't look while I play.
-good|Oh! Sorry! I mean, yay?|Was that... me?|Eep.
+good|Oh! Sorry! I mean, yay?|Was that, me?|Eep.
 bad|That's fine. I'm fine. It's fine.|I'll just stand here.|Sorry. Was that my fault?
 idle|I practiced saying hello today. Hello.|I like the corner. It's a good corner.|You don't have to talk. It's nice like this.
 win|I won? Can we not tell anyone?|Oh wow. Oh no. Everyone's looking.
@@ -277,7 +277,7 @@ greet|You came over here? On purpose?|Conqueror. No first name. No last name. On
 @nerd Nerds
 arrive|Sorry I'm late. The bus ignored my timetable.|Is this the gym? I followed the smell of rubber.|Hello! I brought a clipboard and a spare clipboard.|*sniff* Let the experiment begin.
 start|My tie has more stripes than you have chances.|I've simulated this 4,000 times. I tripped in most of them.|Please hold still, I'm measuring the wind.|Mom said I have to be home by nine.|Don't touch the tie. It's load-bearing.|I stretched! Two fingers and an eyebrow.
-good|Eureka! Write that down!|Physics works! It works outdoors, too!|Take that, gym class!|Carry the one... and yes, I'm amazing.|Force equals mass times ME!|Did somebody film that? For science?|That was a perfect parabola. I might cry.
+good|Eureka! Write that down!|Physics works! It works outdoors, too!|Take that, gym class!|Carry the one, and yes, I'm amazing.|Force equals mass times ME!|Did somebody film that? For science?|That was a perfect parabola. I might cry.
 bad|My glasses! Oh. They're on my face.|I forgot about air resistance again.|Error between chair and floor.|Ow. My funny bone is not funny. It's the ulnar nerve.|The formula was right. The arm was wrong.|Quick, somebody undo that!|My inhaler and I need a moment.
 idle|The red stripes are for speed. The blue ones are also for speed.|I named my calculator. She's called Tangent.|I know pi to 60 places. I'm not invited to many places.|My pocket protector has its own pocket protector.|I once stayed up until 9:40. Wild night.|I built a robot to do my homework. It asked for a day off.|There are 118 elements, and I have a favorite. It's bismuth.|I ironed this shirt with a warm textbook.|I've got a slide rule and I'm not afraid to slide it.|My chess club and my friends are the same two people.|Is anyone else's sock wet? Just mine? Noted.|A tomato is a fruit. Ketchup is a philosophical problem.
 win|The nerds shall inherit the scoreboard!|I'd like to thank gravity, for being so consistent.|I'm putting this in my science fair project.|Is this what sweat is? Fascinating.
@@ -293,14 +293,14 @@ win|Science wins! The tie also wins!|I shall have this tie framed. After laundry
 lose|Well played. You may touch the tie. Briefly.|Beaten! At least I'm the best dressed.|I'll need a new theory. And a louder tie.
 greet|You're looking at the tie. Everybody looks at the tie.|Hello, {you}! Be honest. Is it too much? Splendid.|Dr. Keliver, science and neckwear.|Would you like to know how it's tied? Sit down. It's a long story.
 @mrx Mr X
-arrive|I was already here.|You are on time. I had you down as late.|Do not look at the door. I did not use it.
-start|This match was arranged some while ago.|You will find that everything is in order, {you}.|I do not play. I attend.|Somebody is very interested in your next move.|Straighten up. This is being written down.
-good|That was on page nine.|Precisely as filed.|You seemed surprised. I was not.|Noted. Stamped. Closed.|Please do not take it personally. Nobody here has a person.
-bad|That page was supposed to be blank.|Hm. Someone has moved a decimal.|I shall have to make a call. To no one.|Interesting. You were not told you could do that.|I will allow it. Someone else may not.
-idle|The X is not short for anything. It marks something.|I have only the one suit. It has never been washed. Or worn.|Count the chairs. Now count them again.|I knew this building when it was a promise.|Three people watch you play. You have met two.|My briefcase is empty. That is what makes it so heavy.|Blink whenever you like. I have stopped.|There is no Mr W. Not any more.|You have a kind face. It is in the folder.|I am told that the coffee here is hot. I am told many things.
-win|That concludes our business. For today.|You played well. It will be left out of the report.|We thank you for your cooperation.
-lose|Good. Then it was the right one of you.|Congratulations. You will not remember who said so.|How unlikely. I shall tell them it rained.
-greet|Yes, {you}. I know. Yes. That, too.|We have not met. Kindly keep it that way.|You are standing on the mark. Stay there.|Ask me nothing, and I will be honest with you.
+arrive|I had... already ar-rived.|You are... punctual. How very... un-necessary.|The door was, shall we say... a formality.
+start|This en-gagement was arranged... some time a-go.|You believe you chose... to play. A comforting... as-sumption.|Let us... proceed. My em-ployers dislike... an empty hour.|Your partici-pation, {you}, has been... noted.|I am not... at liberty to discuss... the score.
+good|As... fore-seen.|An adjust-ment. Nothing... personal.|You were given... every op-portunity.|The matter is... con-cluded. This part of it.|Regret-table. For... one of us.
+bad|An ir-regularity. How... novel.|That was not... in the terms.|I shall have to... ac-count for that.|You have been... under-estimated. By others.|Hm. Someone has been... gen-erous with you.
+idle|There are, at present... three doors to this room. You know of... two.|The right card, in the... wrong hand. It happens... more than you think.|I do not gamble. I merely... al-locate.|One hears the word luck. I pre-fer... sched-uling.|My brief-case? A few... un-spent evenings.|You keep looking... at the clock. It is... looking back.|I repre-sent certain... interests. They are... fond of card games.|A name is a... privilege. A letter is... suf-ficient.|Take your time. I took... some of it... earlier.|Other-wise engaged people do so... envy you, {you}.
+win|Our business is... con-cluded. For the... moment.|Do not think of it as losing. Think of it as... com-pliance.|You per-formed... within ex-pectations.
+lose|Well, well. An... un-scheduled victory.|Con-gratulations. There will be... a small... obli-gation.|I shall re-port this... favorably. Mostly.
+greet|Ah... {you}. We were just... con-cluding a discussion of you.|I would not wish to... de-tain you. Not... yet.|You have questions. I have... another ap-pointment.|Some offers are made... only once. This is not... that one.
 @grape Vina, the face of Grape Escape
 arrive|Vina's here! Somebody get the ice.|You know me from the poster. Yes, that poster.|I brought a cooler. It's all grape.
 start|Shaken, not stirred. Wait, never shake it.|First sip, then serve. House rule.|Hope you're thirsty, {you}!|Loser buys the next can. Grape only.|These shades aren't for the sun. They're for the shine.
@@ -309,7 +309,7 @@ bad|Well, that went flat.|Brain freeze. Give me a second.|Somebody shook my can.
 idle|I drank forty cans for that poster. Forty.|People ask for the recipe. Grape. And a secret. It's more grape.|My tongue has been purple since spring.|They wanted me to smile on the ad. I said I don't smile, I sip.|The checks were my idea. Purple and white. Very me.|The Kernel wants to share a billboard. I said wash your hands first.|If you hear a hiss, that's just me opening lunch.
 win|Grape Escape wins again! Somebody call the poster people.|Ice cold! Better luck next can.|That's how you stay cool.
 lose|You popped my winning streak! Here, take a visor.|Beaten and still thirsty. Good game, {you}.|All fizz and no finish today. That's on me.
-greet|Hi, {you}! Cool off with... you know the rest.|Want a sip? Kidding. Get your own.|Careful, the visor is limited edition.|You look warm. I know just the thing.
+greet|Hi, {you}! Cool off with, you know the rest.|Want a sip? Kidding. Get your own.|Careful, the visor is limited edition.|You look warm. I know just the thing.
 @drool Blaze, the face of Dragon Drool
 arrive|Who ordered it HOT?|Stand back! I had breakfast sauce.|I smell smoke. Oh wait, that's me.
 start|Mild, medium or me, {you}?|I put it on cereal. I'm fine. My eyes always do this.|One drop is a snack. Two drops is a dare.|You bring the ball, I'll bring the burn.
@@ -318,4 +318,4 @@ bad|Aw, somebody opened a window.|Water! No wait. Water makes it worse!|That bur
 idle|The dragon on the bottle is my uncle. By marriage.|I haven't tasted anything since April.|My dentist wears oven mitts.|They told me to smile for the ad. This is the smile.|Vina says grape cools it down. Vina is wrong. Nothing cools it down.|The secret is drool. That's all I may say.|I sneezed once and lost the curtains.
 win|Too hot! Too hot! Somebody call the hose!|And that was the mild one.|Burned to a crisp! Good game!
 lose|You took the heat! The headband is yours. Mind the flame.|Out cold. Me! Who would have thought.|Fine. You can have the last drop.
-greet|Hey {you}! High five? Careful, still warm.|Want a taste? Sign here first.|Turn up the heat with... yeah, you saw the poster.|You're looking at my hair. It was flat before the sauce.
+greet|Hey {you}! High five? Careful, still warm.|Want a taste? Sign here first.|Turn up the heat with, yeah, you saw the poster.|You're looking at my hair. It was flat before the sauce.

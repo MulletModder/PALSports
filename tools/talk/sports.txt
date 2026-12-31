@@ -375,6 +375,38 @@ My plans? Lean in, {you}. Not that close.
 We small lips only clear the way. For him.
 He has no name. Only a title: the Conqueror.
 You want to face him? Then pick him. In the ring, nowhere else.
+[mrx.hello] Clubhouse | Mr X greets you at the bar | Mr X
+Good eve-ning, {you}. It is always... evening... at a bar.
+You were looking for the bar-tender. He has been... re-assigned.
+I do not pour. I... pro-vide.
+Do sit. The stool has been... ex-pecting you.
+[mrx.deal] Clubhouse | You pay Mr X for three things | Mr X
+Three items. The terms are... not up for discussion.
+Kindly look at the lamp... not at my hands.
+From under the counter. It goes... further down than you'd think.
+Your tokens have found... other em-ployment.
+[mrx.done] Clubhouse | The three things lie on the bar | Mr X
+Take them. We were never... this close to each other.
+All in order. Or so... the paper-work will say.
+There is nothing to sign. You al-ready... have.
+Wear them well. Some-one is... keeping count.
+[mrx.rare] Clubhouse | A very rare thing is among the three | Mr X
+Hm. That one was not... on the mani-fest.
+That drawer was... locked. How... curious.
+Its former owner... lost a dis-agreement over that.
+[mrx.broke] Clubhouse | You don't have enough tokens for Mr X | Mr X
+Twenty-five tokens. I can wait. I am... rather good at it.
+Your pockets are... lighter than your file.
+Win something, {you}. Then we may... re-sume.
+[mrx.talk] Clubhouse | Just talking with Mr X at the bar | Mr X
+This glass has been clean for... eleven years. One must... main-tain appearances.
+The Kernel orders the same thing every night. A... nap-kin.
+Dr. Keliver ex-plained the tie to me. I have... never felt time so clearly.
+A large gentleman asked me... for a name. I had only... titles in stock.
+I have seen... your next match. I would... stretch.
+The juke-box knows a song about me. It is... in-strumental.
+You imagine that you walked over here... by your-self.
+They asked me to smile for the photo-graph. There is... no photo-graph.
 [club.threeman] Clubhouse | Your first talk with Dr. Keliver (all lines, in this order) | Dr. Keliver
 Ah, {you}! Yes, yes, it's a tie. We'll get to the tie.
 Have you seen a silent man in a hazard suit? Threeman.

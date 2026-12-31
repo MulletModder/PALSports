@@ -335,9 +335,13 @@ for x in (-1.27,0,1.27):
     for s in (-1,1): cyl(px+x,pz+s*(.62 if x else .655),.085 if x else .078,.60,.7235,(.03,.03,.04),12)
 gx,gz=5.2,-1.2; legs(gx,gz,.62,1.1,.6,(.3,.32,.38)); box(gx-.76,.60,gz-1.37,gx+.76,.66,gz+1.37,(.14,.34,.66)); [line(gx+x,gz-1.37,gx+x,gz+1.37,.664,.012) for x in (-.745,.745,0)]; [line(gx-.76,gz+z,gx+.76,gz+z,.664,.012) for z in (-1.355,1.355)]
 quad((gx-.86,.66,gz),(gx+.86,.66,gz),(gx+.86,.80,gz),(gx-.86,.80,gz),'net',(1,1,1),((0,.55),(6,.55),(6,0),(0,0)),0,BLEND); box(gx-.86,.795,gz-.006,gx+.86,.81,gz+.006,(1,1,1))
-hx,hz=5.2,4.2; box(hx-.52,0,hz-.95,hx+.52,.5,hz+.95,(.16,.18,.34)); box(hx-.66,.5,hz-1.16,hx+.66,.655,hz+1.16,(.90,.24,.28)); floor(hx-.56,hz-1.06,hx+.56,hz+1.06,.66,'court',(.93,.97,1.0),.5); line(hx-.56,hz,hx+.56,hz,.663,.010,(.9,.2,.25)); arc(hx,hz,.2,0,2*np.pi,.663,.008,(.2,.4,.9),18); [arc(hx,hz+s*1.06,.26,(0 if s>0 else np.pi)-np.pi/2,(0 if s>0 else np.pi)+np.pi/2,.663,.008,(.9,.2,.25),12) for s in (-1,1)]
+hx,hz=5.2,4.2; box(hx-.52,0,hz-.95,hx+.52,.5,hz+.95,(.16,.18,.34)); box(hx-.66,.5,hz-1.16,hx+.66,.655,hz+1.16,(.90,.24,.28)); floor(hx-.56,hz-1.06,hx+.56,hz+1.06,.66,'court',(.84,.90,.98),.5); line(hx-.56,hz,hx+.56,hz,.663,.010,(.9,.2,.25)); arc(hx,hz,.2,0,2*np.pi,.663,.008,(.2,.4,.9),18); [arc(hx,hz+s*1.06,.26,(0 if s>0 else np.pi)-np.pi/2,(0 if s>0 else np.pi)+np.pi/2,.663,.008,(.9,.2,.25),12) for s in (-1,1)]
 for s in (-1,1): box(min(hx+s*.56,hx+s*.66),.5,hz-1.16,max(hx+s*.56,hx+s*.66),.72,hz+1.16,(.90,.24,.28)); [box(min(hx+q*.20,hx+q*.66),.5,min(hz+s*1.06,hz+s*1.16),max(hx+q*.20,hx+q*.66),.72,max(hz+s*1.06,hz+s*1.16),(.90,.24,.28)) for q in (-1,1)]
-bx,bz=-5.2,3.9; legs(bx,bz,.32,1.05,.6,(.6,.62,.68)); box(bx-.42,.60,bz-1.22,bx+.42,.66,bz+1.22,(.22,.46,.80)); [line(bx+x,bz-1.2,bx+x,bz+1.2,.664,.010) for x in (-.40,0,.40)]
+bx,bz=-5.2,3.9; legs(bx,bz,.32,1.05,.6,(.6,.62,.68)); box(bx-.46,.56,bz-1.26,bx+.46,.645,bz+1.26,(.20,.12,.09)); floor(bx-.43,bz-1.23,bx+.43,bz+1.23,.66,'parquet',(.86,.58,.40),1.1,(4,10)) # the party table: planks, a blue and a red end with a mat for the cups, neon edges
+for s,c,k in ((1,(.10,.14,.34),(.45,.75,1.25)),(-1,(.34,.10,.14),(1.25,.45,.45))):
+    z0,z1=sorted((bz+s*.56,bz+s*1.23)); floor(bx-.43,z0,bx+.43,z1,.662,'court',c,.5,(3,3)); line(bx-.42,bz+s*.56,bx+.42,bz+s*.56,.6645,.012,(1,1,1))
+    [quad((bx+q*.462,.60,bz if (q*s>0) else bz+s*1.26),(bx+q*.462,.60,bz+s*1.26 if (q*s>0) else bz),(bx+q*.462,.63,bz+s*1.26 if (q*s>0) else bz),(bx+q*.462,.63,bz if (q*s>0) else bz+s*1.26),'white',k,lit=0,fl=1) for q in (-1,1)]; quad((bx-.46,.60,bz+s*1.262),(bx+.46,.60,bz+s*1.262),(bx+.46,.63,bz+s*1.262),(bx-.46,.63,bz+s*1.262),'white',k,lit=0,fl=1)
+with ground('logo',0) as f_: quad((bx-.40,.664,bz+.135),(bx+.40,.664,bz+.135),(bx+.40,.664,bz-.135),(bx-.40,.664,bz-.135),'logo',(1,1,1),((0,86/256),(1,86/256),(1,0),(0,0)),0,f_|BLEND)
 # darts on the back wall, TV, jukebox, bar, lamps, posters
 dx,dy=-6.4,1.25; box(dx-.42,dy-.42,-7,dx+.42,dy+.42,-6.95,(.22,.13,.09)); SEG=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5]
 for i in range(20):
@@ -413,7 +417,7 @@ NEON=((.95,.35,.65),(.30,.85,.95),(.98,.80,.30)); EM=[(1,1,.92),(1,.96,.86),(1,.
 def court(P): d=np.hypot(np.maximum(0,abs(P[:,0])-7),np.maximum(0,abs(P[:,2])-12)); return (.44+.62*np.exp(-(d/4.2)**2-np.maximum(0,P[:,1]-1.2)*.10))[:,None]*np.array((1,.97,.98))
 def ringside(P): d=np.maximum(abs(P[:,0]),abs(P[:,2])); return (.66+.62*np.exp(-((d-5.2)/2.2)**2))[:,None]*np.array((.98,.96,1.08))
 def shade_(P): return np.where((P[:,1]>4.4)[:,None],np.array((.80,.86,.98)),np.array((1.04,1.02,.97)))
-OPT=[dict(longest=9,short=1.1,tol=.14,depth=3,crowd=shade_),dict(longest=30,short=3.0,tol=.16,depth=3),dict(longest=1.6,short=.5,tol=.07,depth=5,glow=EM+list(NEON),part=(9,)),dict(longest=5,short=.9,tol=.10,depth=3,glow=EM,part=(9,),crowd=ringside),dict(longest=3.5,short=.9,tol=.07,depth=3,glow=EM,part=(9,),crowd=court),dict(longest=2.8,short=.5,tol=.11,depth=3,glow=EM+[(1,.82,.30),(1,.86,.45)],part=())]
+OPT=[dict(longest=9,short=1.1,tol=.14,depth=3,crowd=shade_),dict(longest=30,short=3.0,tol=.16,depth=3),dict(longest=1.6,short=.5,tol=.07,depth=5,glow=EM+list(NEON),part=(9,)),dict(longest=5,short=.9,tol=.10,depth=3,glow=EM,part=(9,),crowd=ringside),dict(longest=3.5,short=.9,tol=.07,depth=3,glow=EM,part=(9,),crowd=court),dict(longest=2.8,short=.5,tol=.11,depth=3,glow=EM+[(1,.82,.30),(1,.86,.45),(.84,.90,.98)],part=())]
 REF=[None,None,((0,0,-8),1.04),((0,0,0),1.06),((0,0,0),1.05),((0,.63,3.6),1.12)] # as bright as this in the middle
 for l,r in zip(LT,REF):
     if not r: continue

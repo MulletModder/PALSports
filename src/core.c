@@ -43,13 +43,23 @@ void panel_title(const char*s){color(255,226,130,255);text(160,PY,s,1,.62f,1);}
 // ------------------------------------------------------------------ 3D
 static bool fin(float x){uint32_t u;memcpy(&u,&x,4);return (u&0x7f800000)<0x49800000;} // looks at the bits, because fast math believes that broken numbers don't exist
 void setcam(V3 e,float yaw,float pitch,float f){if(!fin(e.x)||!fin(e.y)||!fin(e.z)||!fin(yaw)||!fin(pitch))e=v3(0,3,9),yaw=pitch=0;if(!fin(f)||f<.05f||f>2.9f)f=50*PI/180;eye=e;fov=f;view=mm(mm(rx(-pitch),ry(-yaw)),mt(-e.x,-e.y,-e.z));gfx_camera(&view,f);}
-static void lights_off(void);void look(V3 e,V3 at,float f){lights_off();V3 d=sub(at,e);setcam(e,yaw_to(d.x,d.z),atan2f(d.y,hypotf(d.x,d.z)),f);}
+#ifdef HOSTCAM
+bool film_on,film_hud=true;V3 film_e,film_a,film_ball,film_star;float film_f; // the promo video's own camera (host/promo.h), not in the game
+#endif
+static void lights_off(void);void look(V3 e,V3 at,float f){
+#ifdef HOSTCAM
+  if(film_on)e=film_e,at=film_a,f=film_f;
+#endif
+  lights_off();V3 d=sub(at,e);setcam(e,yaw_to(d.x,d.z),atan2f(d.y,hypotf(d.x,d.z)),f);}
 void cam_to(Cam*c,V3 e,V3 a,float f,float rate,float dt){if(!c->set||rate<=0){c->e=e;c->a=a;c->f=f;c->set=true;return;}float k=1-expf(-rate*dt);c->e=mix3(c->e,e,k);c->a=mix3(c->a,a,k);c->f=mixf(c->f,f,k);}
+static float jolt_,jolt_t;void jolt(float k){if(T-jolt_t>.32f||T<jolt_t||k>jolt_)jolt_=k,jolt_t=T;}
+int face_cam;
+void cam_face(Cam*c,V3 p,float yaw,float side,float back,float dt){if(face_cam<2)c->set=false;face_cam=3;float f=back*1.0f,sx=cosf(yaw),sz=-sinf(yaw),dx=-sinf(yaw),dz=-cosf(yaw);cam_to(c,v3(p.x+dx*f+sx*side,1.42f,p.z+dz*f+sz*side),v3(p.x,1.16f,p.z),46*PI/180,2,dt);}
 void cam_use(const Cam*c){
 #ifdef HOSTCAM
   const char*q=getenv("CAM");float v[6];if(q&&sscanf(q,"%f,%f,%f,%f,%f,%f",v,v+1,v+2,v+3,v+4,v+5)==6){look(v3(v[0],v[1],v[2]),v3(v[3],v[4],v[5]),40*PI/180);return;}
 #endif
-  look(c->e,c->a,c->f);}
+  float k=jolt_*(1-(T-jolt_t)/.32f);if(k>0&&T>=jolt_t){V3 o=v3(sinf(T*97)*k,sinf(T*83+1)*k,sinf(T*71+2)*k*.5f);look(add(c->e,o),add(c->a,mul(o,.6f)),c->f);return;}look(c->e,c->a,c->f);}
 bool visible(V3 p,float r){V3 v=xf(&view,p);float th=tanf(fov/2),tx=th*400/240*1.08f,d=-v.z;return d>-r&&d<gfx_far+r&&fabsf(v.x)-d*tx<r*2&&fabsf(v.y)-d*th<r*1.6f;}
 bool project(V3 p,float*x,float*y){V3 v=xf(&view,p);if(v.z>-.1f)return false;float k=120/tanf(fov/2)/-v.z;*x=200+v.x*k;*y=120-v.y*k;return true;}
 static int vbMod,vbSc,*mod;typedef struct{int tex,first,n,flags;float c[3],h[3];}Chunk;static struct{int n;Chunk*c;}sc[SC_N];
@@ -86,11 +96,18 @@ void poly3(const V3*p,int n,const uint8_t*c,int a){for(int i=1;i+1<n;i++){if(np3
 void polys_draw(int fl){if(np3)gfx_dyn(pv3,np3,tex[TX_WHITE],0,fl);np3=0;}
 typedef struct{V3 p,v;float t,life,size;uint8_t c[3];int kind;}Part;static Part pt[180];static int pn;
 void spawn(V3 p,V3 v,float life,float size,const uint8_t*c,int kind){pt[pn++%180]=(Part){p,v,0,life,size,{c[0],c[1],c[2]},kind};}
-void parts_clear(void){memset(pt,0,sizeof pt);}
+static struct{V3 p;float t,s;uint8_t c[3];bool flat,on;}wave[8];static int wn_;
+void shock(V3 p,float s,const uint8_t*c,bool flat){int i=wn_++&7;wave[i].p=p;wave[i].t=T;wave[i].s=s;memcpy(wave[i].c,c,3);wave[i].flat=flat;wave[i].on=true;}
+static void waves_draw(void){bool any=false;for(int i=0;i<8;i++)if(wave[i].on){float k=(T-wave[i].t)/.34f;if(k<0||k>=1){wave[i].on=false;continue;}any=true;float e=1-(1-k)*(1-k),r1=wave[i].s*(.25f+.75f*e),r0=r1-wave[i].s*.26f*(1-k);if(r0<0)r0=0;V3 u=wave[i].flat?v3(1,0,0):v3(view.m[0][0],view.m[0][1],view.m[0][2]),v=wave[i].flat?v3(0,0,-1):v3(view.m[1][0],view.m[1][1],view.m[1][2]);
+    for(int j=0;j<18;j++){float a=j*2*PI/18,b=a+2*PI/18;
+#define WP_(a_,r_) add(wave[i].p,add(mul(u,cosf(a_)*(r_)),mul(v,sinf(a_)*(r_))))
+      V3 q[4]={WP_(a,r0),WP_(a,r1),WP_(b,r1),WP_(b,r0)};poly3(q,4,wave[i].c,235*(1-k));}}if(any)polys_draw(F_BLEND|F_NOWRITE);}
+void parts_clear(void){memset(wave,0,sizeof wave);jolt_=0;memset(pt,0,sizeof pt);}
 void parts_step(float dt){crowd_x=approach(crowd_x,0,dt*.30f);for(int i=0;i<180;i++){Part*q=&pt[i];if(q->life<=0)continue;q->t+=dt;if(q->t>=q->life){q->life=0;continue;}if(!q->kind)q->v.y-=9*dt;if(q->kind==2){q->v=mul(q->v,1-2.0f*dt);q->v.y-=2.2f*dt;}q->p=add(q->p,mul(q->v,dt));}}
-void parts_draw(void){for(int i=0;i<180;i++)if(pt[i].life>0){float k=pt[i].t/pt[i].life;billboard(pt[i].p,pt[i].size*(pt[i].kind==1?1+k*1.6f:pt[i].kind==2?.75f+.25f*sinf(T*14+i):1-k*.5f),pt[i].c,255*(pt[i].kind==2?clampf((1-k)*4,0,1):1-k)*(pt[i].kind==1?.7f:1));}bills_draw(false);}
+void parts_draw(void){waves_draw();for(int i=0;i<180;i++)if(pt[i].life>0){float k=pt[i].t/pt[i].life;billboard(pt[i].p,pt[i].size*(pt[i].kind==1?1+k*1.6f:pt[i].kind==2?.75f+.25f*sinf(T*14+i):1-k*.5f),pt[i].c,255*(pt[i].kind==2?clampf((1-k)*4,0,1):1-k)*(pt[i].kind==1?.7f:1));}bills_draw(false);}
 static const uint8_t PARTY[6][3]={{255,84,84},{255,206,58},{74,196,255},{104,220,120},{224,120,255},{255,255,255}};
 void confetti(V3 p,int n){for(int i=0;i<n;i++)spawn(add(p,v3(rnd2()*.8f,rnd()*.4f,rnd2()*.8f)),v3(rnd2()*2.6f,2.4f+rnd()*3.2f,rnd2()*2.6f),2.4f+rnd(),.07f,PARTY[irnd(6)],2);}
+void fireworks(V3 p,float w){static float t;if(T<t)t=0;if(T-t<.34f)return;t=T;V3 c=add(p,v3((crnd(200)*.01f-1)*w,(crnd(200)*.01f-1)*w*.28f,0));const uint8_t*k=PARTY[crnd(6)];for(int i=0;i<20;i++){float a=i*2*PI/20,e=(i&1?1:.6f)*w*.42f;spawn(c,v3(cosf(a)*e,sinf(a)*e,(crnd(100)*.01f-.5f)*e),.9f,w*.055f,i&1?k:WHT,2);}snd(S_HOOK,.35f,.5f);snd(S_STAR,.25f,1.3f);}
 void burst(V3 p,int n,float v,const uint8_t*c){for(int i=0;i<n;i++)spawn(p,v3(rnd2()*v,rnd()*v,rnd2()*v),.45f+rnd()*.2f,.06f,c,0);}
 void snd(int s,float v,float p){if(s==S_CHEER||s==S_CLAP)crowd_x=fmaxf(crowd_x,s==S_CHEER?1:.6f);if(!S.sfx&&!media_hush())plat_play(s,clampf(v,0,1),0,p);}
 void snd3(int s,V3 p,float v,float pitch){if(S.sfx||media_hush())return;V3 d=xf(&view,p);float l=len(d),k=v/(1+l*l*.0025f);if(k>.02f)plat_play(s,clampf(k,0,1),clampf(d.x/(l+1),-1,1)*.7f,pitch);}

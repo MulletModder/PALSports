@@ -375,6 +375,38 @@ My plans? Lean in, {you}. Not that close.
 We small lips only clear the way. For him.
 He has no name. Only a title: the Conqueror.
 You want to face him? Then pick him. In the ring, nowhere else.
+[mrx.hello] Clubhouse | Mr X greets you at the bar | Mr X
+Good eve-ning, {you}. It is always... evening... at a bar.
+You were looking for the bar-tender. He has been... re-assigned.
+I do not pour. I... pro-vide.
+Do sit. The stool has been... ex-pecting you.
+[mrx.deal] Clubhouse | You pay Mr X for three things | Mr X
+Three items. The terms are... not up for discussion.
+Kindly look at the lamp... not at my hands.
+From under the counter. It goes... further down than you'd think.
+Your tokens have found... other em-ployment.
+[mrx.done] Clubhouse | The three things lie on the bar | Mr X
+Take them. We were never... this close to each other.
+All in order. Or so... the paper-work will say.
+There is nothing to sign. You al-ready... have.
+Wear them well. Some-one is... keeping count.
+[mrx.rare] Clubhouse | A very rare thing is among the three | Mr X
+Hm. That one was not... on the mani-fest.
+That drawer was... locked. How... curious.
+Its former owner... lost a dis-agreement over that.
+[mrx.broke] Clubhouse | You don't have enough tokens for Mr X | Mr X
+Twenty-five tokens. I can wait. I am... rather good at it.
+Your pockets are... lighter than your file.
+Win something, {you}. Then we may... re-sume.
+[mrx.talk] Clubhouse | Just talking with Mr X at the bar | Mr X
+This glass has been clean for... eleven years. One must... main-tain appearances.
+The Kernel orders the same thing every night. A... nap-kin.
+Dr. Keliver ex-plained the tie to me. I have... never felt time so clearly.
+A large gentleman asked me... for a name. I had only... titles in stock.
+I have seen... your next match. I would... stretch.
+The juke-box knows a song about me. It is... in-strumental.
+You imagine that you walked over here... by your-self.
+They asked me to smile for the photo-graph. There is... no photo-graph.
 [club.threeman] Clubhouse | Your first talk with Dr. Keliver (all lines, in this order) | Dr. Keliver
 Ah, {you}! Yes, yes, it's a tie. We'll get to the tie.
 Have you seen a silent man in a hazard suit? Threeman.
@@ -488,7 +520,7 @@ You will not speak of this.
 Luck. The weapon of humans.
 I allowed that. For research.
 Impossible. I shall report this planet.
-My mustache... twitched.
+My mustache, twitched.
 [philtrumite.idle] Philtrumites | Small talk and thinking | Philtrumites
 The empire counts on this game. It counts higher than you.
 Your moon is in my way.
@@ -970,7 +1002,7 @@ It's not a trick if you practice!
 [wizard.bad] Wizards | Something goes badly for them | Wizards
 My wand is on backwards.
 Who touched my potion?
-Hocus... oh, no.
+Hocus, oh, no.
 I turned the wrong thing into a frog.
 [wizard.idle] Wizards | Small talk and thinking | Wizards
 My beard is mostly for storage.
@@ -987,7 +1019,7 @@ Magic is having a day off.
 You didn't see that.
 I've been here for an hour.
 [ninja.start] Ninjas | Before the match | Ninjas
-...
+Hm.
 The wind says you'll lose.
 Listen. That's me being quiet.
 [ninja.good] Ninjas | Something goes well for them | Ninjas
@@ -996,7 +1028,7 @@ You blinked.
 Like smoke.
 The shadow scores.
 [ninja.bad] Ninjas | Something goes badly for them | Ninjas
-...ow.
+Ow. Quietly.
 A leaf distracted me.
 My sensei must not hear of this.
 I meant to be seen.
@@ -1072,7 +1104,7 @@ Honk honk! Make way for nonsense!
 I jingle, therefore I am!
 [jester.start] Jesters | Before the match | Jesters
 Shall I lose funny or win funny?
-Two fools walk onto a court...
+Two fools walk onto a court.
 Your move, your majesty!
 [jester.good] Jesters | Something goes well for them | Jesters
 Jingle all the way!
@@ -1329,7 +1361,7 @@ Um. Hi. Is this okay?
 Please don't look while I play.
 [shy.good] Shy PALs | Something goes well for them | Shy PALs
 Oh! Sorry! I mean, yay?
-Was that... me?
+Was that, me?
 Eep.
 [shy.bad] Shy PALs | Something goes badly for them | Shy PALs
 That's fine. I'm fine. It's fine.
@@ -1484,7 +1516,7 @@ I stretched! Two fingers and an eyebrow.
 Eureka! Write that down!
 Physics works! It works outdoors, too!
 Take that, gym class!
-Carry the one... and yes, I'm amazing.
+Carry the one, and yes, I'm amazing.
 Force equals mass times ME!
 Did somebody film that? For science?
 That was a perfect parabola. I might cry.
@@ -1573,51 +1605,51 @@ Hello, {you}! Be honest. Is it too much? Splendid.
 Dr. Keliver, science and neckwear.
 Would you like to know how it's tied? Sit down. It's a long story.
 [mrx.arrive] Mr X | When they arrive at a match | Mr X
-I was already here.
-You are on time. I had you down as late.
-Do not look at the door. I did not use it.
+I had... already ar-rived.
+You are... punctual. How very... un-necessary.
+The door was, shall we say... a formality.
 [mrx.start] Mr X | Before the match | Mr X
-This match was arranged some while ago.
-You will find that everything is in order, {you}.
-I do not play. I attend.
-Somebody is very interested in your next move.
-Straighten up. This is being written down.
+This en-gagement was arranged... some time a-go.
+You believe you chose... to play. A comforting... as-sumption.
+Let us... proceed. My em-ployers dislike... an empty hour.
+Your partici-pation, {you}, has been... noted.
+I am not... at liberty to discuss... the score.
 [mrx.good] Mr X | Something goes well for them | Mr X
-That was on page nine.
-Precisely as filed.
-You seemed surprised. I was not.
-Noted. Stamped. Closed.
-Please do not take it personally. Nobody here has a person.
+As... fore-seen.
+An adjust-ment. Nothing... personal.
+You were given... every op-portunity.
+The matter is... con-cluded. This part of it.
+Regret-table. For... one of us.
 [mrx.bad] Mr X | Something goes badly for them | Mr X
-That page was supposed to be blank.
-Hm. Someone has moved a decimal.
-I shall have to make a call. To no one.
-Interesting. You were not told you could do that.
-I will allow it. Someone else may not.
+An ir-regularity. How... novel.
+That was not... in the terms.
+I shall have to... ac-count for that.
+You have been... under-estimated. By others.
+Hm. Someone has been... gen-erous with you.
 [mrx.idle] Mr X | Small talk and thinking | Mr X
-The X is not short for anything. It marks something.
-I have only the one suit. It has never been washed. Or worn.
-Count the chairs. Now count them again.
-I knew this building when it was a promise.
-Three people watch you play. You have met two.
-My briefcase is empty. That is what makes it so heavy.
-Blink whenever you like. I have stopped.
-There is no Mr W. Not any more.
-You have a kind face. It is in the folder.
-I am told that the coffee here is hot. I am told many things.
+There are, at present... three doors to this room. You know of... two.
+The right card, in the... wrong hand. It happens... more than you think.
+I do not gamble. I merely... al-locate.
+One hears the word luck. I pre-fer... sched-uling.
+My brief-case? A few... un-spent evenings.
+You keep looking... at the clock. It is... looking back.
+I repre-sent certain... interests. They are... fond of card games.
+A name is a... privilege. A letter is... suf-ficient.
+Take your time. I took... some of it... earlier.
+Other-wise engaged people do so... envy you, {you}.
 [mrx.win] Mr X | They win | Mr X
-That concludes our business. For today.
-You played well. It will be left out of the report.
-We thank you for your cooperation.
+Our business is... con-cluded. For the... moment.
+Do not think of it as losing. Think of it as... com-pliance.
+You per-formed... within ex-pectations.
 [mrx.lose] Mr X | They lose | Mr X
-Good. Then it was the right one of you.
-Congratulations. You will not remember who said so.
-How unlikely. I shall tell them it rained.
+Well, well. An... un-scheduled victory.
+Con-gratulations. There will be... a small... obli-gation.
+I shall re-port this... favorably. Mostly.
 [mrx.greet] Mr X | You talk to them in the club house | Mr X
-Yes, {you}. I know. Yes. That, too.
-We have not met. Kindly keep it that way.
-You are standing on the mark. Stay there.
-Ask me nothing, and I will be honest with you.
+Ah... {you}. We were just... con-cluding a discussion of you.
+I would not wish to... de-tain you. Not... yet.
+You have questions. I have... another ap-pointment.
+Some offers are made... only once. This is not... that one.
 [grape.arrive] Vina, the face of Grape Escape | When they arrive at a match | Vina, the face of Grape Escape
 Vina's here! Somebody get the ice.
 You know me from the poster. Yes, that poster.
@@ -1657,7 +1689,7 @@ You popped my winning streak! Here, take a visor.
 Beaten and still thirsty. Good game, {you}.
 All fizz and no finish today. That's on me.
 [grape.greet] Vina, the face of Grape Escape | You talk to them in the club house | Vina, the face of Grape Escape
-Hi, {you}! Cool off with... you know the rest.
+Hi, {you}! Cool off with, you know the rest.
 Want a sip? Kidding. Get your own.
 Careful, the visor is limited edition.
 You look warm. I know just the thing.
@@ -1700,5 +1732,694 @@ Fine. You can have the last drop.
 [drool.greet] Blaze, the face of Dragon Drool | You talk to them in the club house | Blaze, the face of Dragon Drool
 Hey {you}! High five? Careful, still warm.
 Want a taste? Sign here first.
-Turn up the heat with... yeah, you saw the poster.
+Turn up the heat with, yeah, you saw the poster.
 You're looking at my hair. It was flat before the sauce.
+# Poker: what one kind of PAL says to another. Each line: who it is for: the line | the answer
+[pair.pal] Texas hold'em | Everyday PALs talk to the others (for whom: line, then the answer) | two rivals
+pal: Do you come here often? | I live here now. Nobody has noticed.
+philtrumite: Nice mustache. Is it real? | It is more real than your chances, human.
+italian: Can you fix my sink? | For you? Tomorrow. Tonight we eat and play cards!
+tycoon: How rich are you, exactly? | I forgot. I pay someone to remember.
+skeleton: You look thin. Are you eating? | I eat. It just doesn't stay.
+astronaut: What do you do up there all day? | Mostly I look for my pen.
+hero: Could you save me from this hand? | I only do burning buildings, citizen.
+banana: I had one of you for breakfast. | Then you know I'm full of surprises.
+disco: Is the glitter permanent? | Baby, the glitter was here before me.
+knight: Doesn't that armor get hot? | Only in summer. And winter. And now.
+hotdog: Do you prefer mustard or ketchup? | That is a very personal question.
+counterforce: Do you ever relax? | This is relaxed. My eyes are only half scanning.
+left2extract: Sleep well last night? | I slept against a door. So, yes!
+viking: Do you really row everywhere? | Even here! I parked by the bins.
+cowboy: Where's your horse? | Out front, tellin' folks he won.
+pirate: Is there treasure in your pocket? | Lint, matey. The finest lint of the seven seas.
+wizard: Can you make me lucky? | I can make you a newt. Lucky costs extra.
+ninja: How long have you been sitting there? | Since Tuesday.
+chef: What's for dinner? | Whatever you left on the snack plate. Again.
+detective: Am I a suspect? | Everybody who ate the last nacho is a suspect.
+jester: Tell me a joke! | I would, but you're already holding one. Two cards long.
+surfer: Isn't the sea a long way off? | The sea's a feeling, friend. Also, yes, four hours.
+angel: Are you watching over me? | I looked away once. You bought those shoes.
+farmer: What do you grow? | Tired, mostly. And turnips.
+fisher: Catch anything today? | A cold. And one boot, but a good one!
+lord: Should I bow? | One might, but do mind the drinks.
+nerd: What are my odds? | Do you want the number, or do you want to be happy?
+kernel: What's in the secret recipe? | Eleven herbs, one spice, and a very good lawyer.
+conqueror: Is that seat taken? | No. It has never been taken. Please, stay.
+mrx: Do I know you? | You did... once. That appointment has been... re-scheduled.
+grape: Got anything besides grape? | I've got purple. That's a different grape.
+drool: How hot is that sauce? | My last taster still hums when he breathes!
+keliver: That's quite a tie! | Thank you! I chose to hear that as praise!
+silent: Quiet one, aren't you? | 
+threeman: I feel like I should be hunting you. | 
+headhugger: There's something on your face. | Hhhrrnnn?
+[pair.philtrumite] Texas hold'em | Philtrumites talk to the others (for whom: line, then the answer) | two rivals
+philtrumite: Your mustache has grown. | Yours has not. We will not discuss it.
+italian: You. Small mustache. Explain yourself. | Small? Is a classic! My mamma cries when I trim it!
+tycoon: Your gold will be the empire's gold. | Splendid. I'll have the empire send me a receipt.
+skeleton: You have no lip at all. Disgraceful. | You have no idea how often I hear that.
+astronaut: You need a suit to visit space? Weak. | You need a scarf. I saw you shiver.
+hero: A cape. I fly without laundry. | It's not for flying. It's for corners!
+banana: I have eaten planets softer than you. | Then mind the peel, big guy.
+disco: Stop dancing in my presence. | Can't stop a groove with a mustache, baby.
+knight: Your metal shell would last one punch. | Then thou shalt have to pay for two!
+hotdog: What are you? | Lunch, your lordship. But I bite back.
+counterforce: I would clear your bomb site by walking in. | Everybody says that. Then they meet the crates.
+left2extract: You ran from slow people? Pathetic. | There were nine thousand of them. You'd jog, too.
+viking: Finally, facial hair with ambition. | HA! Finally, a visitor with eyes!
+cowboy: Bow before me, hat man. | Reckon I'll just tip it, mister. Once.
+pirate: Your ship floats on water. How quaint. | And yours floats on yer own hot air, arr!
+wizard: Magic is what the weak call strength. | And bald is what I call you by Thursday.
+ninja: I heard you breathe. | You heard the one I let you hear.
+chef: Bring me your strongest dish. | That's the garlic. It has beaten taller men.
+detective: You stare at me, human. | There's soup in the mustache. Tomato. Yesterday.
+jester: Amuse me, or perish. | You floated in here in white tights, and I'm the clown?
+surfer: I could drain your ocean. | Whoa. Then where would you rinse all that attitude?
+angel: I also hover. Without feathers. | And without being asked. We've noticed.
+farmer: Your fields will feed my empire. | Then your empire better like turnips.
+fisher: I once caught a moon. | Sure. And it was this big, right?
+lord: You call yourself nobility? | One was born to it, sir. You merely landed on it.
+nerd: Calculate my greatness. | I did. There was a remainder.
+kernel: You fight with poultry. | Son, I fight with gravy. Pick your weapon.
+conqueror: Title. Why do you sit with humans? | They pulled out a chair. You never did.
+mrx: I do not know your face. I know every face. | Then someone has been... most thorough. With your memory.
+grape: Purple is the color of the empire. | Great, I'll put you down for nine thousand cans!
+drool: Heat does not touch us. | That's what the last guy said. He cried in Philtrumese.
+keliver: Remove that cloth from your neck. | I tried in 1998. It put up a fight.
+silent: You refuse to answer the empire? | 
+threeman: I have been told about you. Unimpressive. | 
+headhugger: Something sits on your lip. Wrongly. | Grrrnnh!
+[pair.italian] Texas hold'em | Overalls talk to the others (for whom: line, then the answer) | two rivals
+italian: My cap, your cap, same letter! | Mamma mia. Then whose coat did I take?
+tycoon: Your golden tap, she drips! | Let it. It's only champagne.
+skeleton: You need pasta. Three plates, at least! | It'll fall right through, but I love you for it.
+astronaut: In space, how do you strain the spaghetti? | You don't. It strains you.
+hero: You have pipes in your secret base? | I have one leak and too much pride to call.
+banana: I slipped on your cousin last week! | He told everyone. He's very proud.
+disco: You dance like my washing machine! | She must be a beautiful machine, baby.
+knight: I can oil your knees, yes? | Bless thee! I have squeaked since Easter!
+hotdog: Sausage in bread, no sauce? Is a crime! | Don't look at my sides. I'm underdressed.
+counterforce: I fix the pipes at your base, very loud pipes! | Those weren't pipes. Glad you made it out.
+left2extract: You hide in the drains? I know the drains! | Then you know why I don't sleep.
+viking: Your boat, she leaks! | SHE DRINKS! LET HER DRINK!
+cowboy: You eat beans from the can? Madonna! | Tin adds flavor, partner.
+pirate: Your ship needs a plumber, no? | Arr, she needs a priest and a mop.
+wizard: You make the leak vanish? | I moved it. It's in your house now.
+ninja: You came out of my pipe yesterday! | I was never there. Also, it's clogged.
+chef: Who puts cream in the carbonara? | Out! Out of my kitchen before I confess!
+detective: Somebody stole my good wrench! | It's in your other pocket. I'm sorry you had to hear that.
+jester: I also jump for a living! | But you get coins for it! I get tomatoes!
+surfer: Water in the pipe, that I know! | Whoa, you ride the pipe too? Respect, brother.
+angel: You look like you never ate lasagna! | We have it up there. The corners are saved for nonnas.
+farmer: Your tomatoes, they are good? | They won a ribbon. Then I ate the ribbon.
+fisher: You bring the fish, I bring the lemon! | I'll bring a story about a fish. It's bigger.
+lord: Your castle, she has the wrong princess! | My dear fellow, that is my aunt.
+nerd: How much water in a pipe, professor? | Pi! It's always pi! Nobody ever asks me that!
+kernel: Chicken without a tomato? | Without apology, too, sir.
+conqueror: Big man! You eat alone? Never! Sit! | You set two plates. I do not know what to say.
+mrx: You I never saw in the pipes. | No. But the pipes have... mentioned you.
+grape: Grapes, we make the wine, no? | We make the fizz, big guy! Nobody stomps on my cans!
+drool: I put one drop in my sauce. One! | And you're still here? Marry me, plumber!
+keliver: This tie, you wipe the hands on it? | Never! Well. Once. It got louder.
+silent: You have a leak in the suit? I fix! | 
+threeman: The orange man! You never call me back! | 
+headhugger: Eh, your hat is moving! | Mrrrgh.
+[pair.tycoon] Texas hold'em | Tycoon talk to the others (for whom: line, then the answer) | two rivals
+tycoon: You're in my seat. I own the row. | Darling, I own the word seat.
+skeleton: I'll buy your left arm. It's for a lamp. | Make it a chandelier and we'll talk ribs.
+astronaut: I own the moon, you know. | Then you owe me for the parking.
+hero: What do you charge per rescue? | Justice is free! Capes are not.
+banana: I had one like you gold-plated. | And you wonder why nobody hugs you.
+disco: I bought the floor you're dancing on. | Then baby, I'm the interest!
+knight: What does a castle go for these days? | Two goats and thy word of honor.
+hotdog: I've never eaten anything under a hundred. | Nine-fifty. And I come with a napkin.
+counterforce: I'll buy your whole squad new boots. | Make it armor. We always forget the armor.
+left2extract: I had a bunker built. Marble floors. | Marble's loud. They'd love you.
+viking: How much for the helmet? | ONE FIGHT! OR TWO COWS!
+cowboy: I just bought your ranch. | Well now. You bought the mortgage, friend.
+pirate: My yacht has a smaller yacht inside it. | Arr! Where, roughly, would ye say it's parked?
+wizard: Turn this to gold, and I'll double it. | Your drink? Done. Do enjoy chewing.
+ninja: I pay eight ninjas to guard me. | Seven.
+chef: I'll take one of everything on the menu. | You're holding the fire exit plan.
+detective: Someone has robbed me of a million! | It's in the other sofa, sir. Under the first million.
+jester: You there! How much for a laugh? | Look in a mirror, sir. It's free!
+surfer: I tried to buy a wave once. | Did it at least wave back?
+angel: I'd like to reserve a cloud. Corner unit. | There's a form. It asks about the waiters.
+farmer: I own four hundred tractors. What are they for? | I'll draw you a picture. Bring one over.
+fisher: I bought a lake. It came with a frog. | That frog owes me a hat.
+lord: Old money, I presume? | So old it has a cough, dear boy.
+nerd: Work for me. Name a figure. | Dodecahedron! Oh. You meant money.
+kernel: I'll buy the recipe. Name your price. | Son, my own wallet doesn't know it.
+conqueror: I collect rare things. What are you worth? | No one has ever asked. Is there a number?
+mrx: My people can't find who you work for. | Your people... were given a different... de-partment.
+grape: I'll buy the company. Then the grapes. | Can you buy a personality? Asking for a friend.
+drool: I put your sauce on a diamond once. | And? Did it sweat?
+keliver: Burn that tie. I'll buy you ten. | Ten? I'd need ten necks! Go on, I'm listening!
+silent: I respect a man who can't be quoted. | 
+threeman: Name your fee. Or blink. Blink is fine. | 
+headhugger: Is that hat for sale? | Hrrrk!
+[pair.skeleton] Texas hold'em | Skeleton talk to the others (for whom: line, then the answer) | two rivals
+skeleton: I'd know those cheekbones anywhere! | Cousin! You haven't aged a day!
+astronaut: What's it like without gravity? | Freeing. You'd be a lovely wind chime.
+hero: X-ray eyes? Then we're even. | I see your point. All of them.
+banana: You peel. I envy that. | You've already done yours, pal.
+disco: Can you feel the beat? | In your ribs! I can play it on them, baby!
+knight: We could share that armor. | Alas, there already rattles one within!
+hotdog: You're all meat. I'm all bone. | Together we'd be a very bad steak.
+counterforce: No heart to hit, soldier. | That's cheating. I'm telling the referee.
+left2extract: Relax, I'm the friendly kind. | That's what bones would say. Hands where I can count them.
+viking: I sailed with your grandfather. | HE SAID YOU WERE FATTER!
+cowboy: This town big enough for both of us? | You take up hardly any of it, slim.
+pirate: You have my flag. I mean my face. | Arr, it be a good likeness!
+wizard: Did you wake me up in March? | Wrong number. I wanted the kettle.
+ninja: I heard nothing. I have no ears. | Then I can finally hum.
+chef: I make a good soup, I'm told. | Put the leg down. This is a clean kitchen.
+detective: You'll never find my motive. | I can see right through you. There's a chair.
+jester: I've got no body to laugh with! | I wrote that one! In the year nine hundred!
+surfer: I sink like a drawer of spoons. | Lie flat, bro. You're basically a raft.
+angel: Did we meet at the gate? | You said you forgot something. That was in 1702.
+farmer: I'm planted for a long time already. | Something came up, I see.
+fisher: Is that my finger on your hook? | Fish seem to like it. Want it back?
+lord: I was a duke once. Ask my hat. | Then sit up straight, Your Rattleness.
+nerd: Two hundred and six. Go on, count. | Two hundred and five. Check your sock.
+kernel: You leave the bones? Rude. | I leave them as references, son.
+conqueror: Nobody visits me either. | I could bring a chair. And you, the jokes.
+mrx: I remember you from before. | Un-likely. You were... no longer listening.
+grape: It pours straight out of me. | Free refills forever! You're my dream customer!
+drool: I've got no tongue. Do your worst. | Finally! A test pilot!
+keliver: A tie on ribs, how would it look? | Stripes on stripes! You'd be un-ignorable!
+silent: We'd be a quiet pair, if I could stop rattling. | 
+threeman: You also got up again after dying, didn't you? | 
+headhugger: There's no brain up here, friend. | Uuuugh.
+[pair.astronaut] Texas hold'em | Astronaut talk to the others (for whom: line, then the answer) | two rivals
+astronaut: Did you lock the hatch? | I thought you had the keys. Act natural.
+hero: I've seen you fly past my window. | You wave so slowly! I love it!
+banana: We had dried banana for eight months. | You had my uncle Gary.
+disco: There's a planet that spins like you. | Tell her I'm single, baby!
+knight: We both dress for a small explosion. | And both need help with the zipper!
+hotdog: On the station you'd come in a tube. | I'd like to speak to my lawyer.
+counterforce: From up there your maps look tiny. | Can you see who's camping by the crates?
+left2extract: I can see the safe zone from orbit. | Where? WHERE? Draw it on the napkin!
+viking: We navigate by the same stars. | I PUNCHED ONE ONCE! IT WAS A LANTERN!
+cowboy: Space is a lot like the prairie. | Fewer cows, I'd wager.
+pirate: No wind, no water, no rum. | Then why in blazes did ye go?
+wizard: I went up there with science. | Broom. Twelve minutes. Had a sandwich.
+ninja: In space no one hears you. | I have found the same in bathrooms.
+chef: I eat dinner from a pouch. | Hand me your phone. I'm calling someone.
+detective: The moon rock is missing. | You're sitting on it, commander.
+jester: Weightless juggling never ends! | Horrible! How would they know when to clap?
+surfer: I rode the re-entry on my back. | Duuude. That's the biggest drop there is!
+angel: I looked for you up there. | We ducked. You had a camera.
+farmer: I grew one lettuce in orbit. | One's a start. Did you name it?
+fisher: No fish in space. I checked. | Wrong bait, my friend.
+lord: I planted a flag, my lord. | How forward. One usually sends a card first.
+nerd: Ask me anything about orbits. | I've got 212 questions. Sorted by color.
+kernel: I miss real chicken up there. | I'll send you a bucket. You sort out the postage.
+conqueror: I may have flown past your home. | Was there a light on? There never is.
+mrx: Mission control had no record of you. | They had... three. It was... a tidy fire.
+grape: Fizz in zero gravity. Bad idea. | Best commercial we never got to air!
+drool: My visor fogged up from the smell. | That's the lid, honey. It's still closed.
+keliver: Your stripes line up with my antenna. | Do you get the weather? I get the weather.
+silent: Pressure suit? Mine's white. Goes with nothing. | 
+threeman: Nice suit. Does yours beep when you fall? | 
+headhugger: We have rules about bringing those aboard. | Mrrrrgh.
+[pair.hero] Texas hold'em | Superhero talk to the others (for whom: line, then the answer) | two rivals
+hero: Up, up and hello there! | Citizen! Wait. We match.
+banana: Every hero needs a sidekick! | Every sidekick needs dental.
+disco: Your shine blinded a getaway driver! | Crime never could dance, baby.
+knight: A fellow defender of the weak! | I defend, thou takest the interviews!
+hotdog: I'll guard you from all hungry villains! | You've been staring at my bun for an hour.
+counterforce: I could have caught that bomb! | You'd have missed the round. We start on time.
+left2extract: Why didn't you signal me? | We painted HELP on nine roofs, pal.
+viking: I stopped a longboat with one finger! | THAT WAS PARKED!
+cowboy: I ride the wind, partner! | My horse says the wind's overrated.
+pirate: Your crimes end today, buccaneer! | Today? I had a thing at four.
+wizard: My powers came from a comet! | Mine came from reading. Try it.
+ninja: I strike from the light! | That explains why you miss.
+chef: I can heat soup with my eyes! | You scorched the rim. Again.
+detective: I caught him! Case closed! | You caught a postman.
+jester: Evil never laughs last! | No, I do. It's in the contract.
+surfer: I once pushed a tidal wave back! | That was you? Bro. That was my birthday.
+angel: I also descend from the heavens! | We come down softly. You owe us a roof.
+farmer: I rescued your cow from a tree! | She climbed it to get away from you.
+fisher: I can talk to fish! | Ask the big one what he wants from me.
+lord: Your manor is safe, my lord! | You landed in the conservatory. On the conservatory.
+nerd: I lift a train like a feather! | Feathers don't have a timetable. I was on that train.
+kernel: You and I both guard a secret! | Yours has your glasses on, son.
+conqueror: Halt, villain! State your name! | I would. If you find one, bring it to me.
+mrx: I sense evil in this room! | Then I would... advise you to look... away from me.
+grape: A hero never drinks on duty! | It's juice with ambition. Live a little!
+drool: I am fireproof, madam! | Outside, maybe. Open wide, handsome!
+keliver: Is that tie part of your costume? | It IS the costume! The rest is cardigan!
+silent: A mysterious ally! I shall do the talking! | 
+threeman: You also save the world? Do you ever say so? | 
+headhugger: Unhand that head, creature! | Nnnngh!
+[pair.banana] Texas hold'em | Banana talk to the others (for whom: line, then the answer) | two rivals
+banana: You're looking ripe. | Is that a spot? Tell me it isn't a spot.
+disco: Peel me off that floor sometime. | You slipped me your number already, sunshine!
+knight: Who polishes you? | My squire. Who bruises thee?
+hotdog: Fruit salad doesn't want you either? | We could open a very bad truck together.
+counterforce: I took down a whole squad once. By lying there. | I remember. We put it in the report as a trap.
+left2extract: Zombies never touch me. | You're a genius. I'm sleeping in a fruit costume tonight.
+viking: I bend but never break! | GOOD! I NEED A NEW BOW!
+cowboy: This peel is loaded, cowboy. | Easy now. Point that at the floor.
+pirate: I keep scurvy away, you know. | That be the lemon, ye yellow fraud!
+wizard: I used to be a prince. | You used to be a plum. I have the paperwork.
+ninja: I also go down without a sound. | You go squish. I have heard it.
+chef: Don't you dare say split. | Vanilla or chocolate?
+detective: I've got nothing to hide. I'm peeled. | Then whose skin is this on the stairs?
+jester: I'm the oldest joke in the world! | And still nobody falls for me like that!
+surfer: Hang ten? I hang in bunches. | Tropical wisdom, little yellow dude.
+angel: Do bananas go to heaven? | Smoothies do.
+farmer: You never call, farmer. | You're not from my field. I grow honest vegetables.
+fisher: Bananas on a boat are bad luck! | You're the reason I came home with a boot!
+lord: One eats me with a fork, I hear. | One does nothing of the sort before noon.
+nerd: I'm a berry. Look it up. | Finally, someone who reads!
+kernel: Ever tried a side of banana? | Son, some doors stay closed.
+conqueror: You look like you need potassium. | You offer me your arm? No one gives me an arm.
+mrx: What do you see in my future? | Brown... spots. We all have... a date.
+grape: Fruit's got to stick together! | I left the bowl, banana. I'm carbonated now.
+drool: Don't. I burn at room temperature. | Banana flambe! You read my mind!
+keliver: My yellow clashes with that tie. | Everything clashes with it! That's the point!
+silent: Knock knock. Fine, I'll do both parts. | 
+threeman: I left a peel in your vent. As a gift. | 
+headhugger: That's not how you wear a fruit hat. | Blurrrgh.
+[pair.disco] Texas hold'em | Disco talk to the others (for whom: line, then the answer) | two rivals
+disco: Your collar or mine, baby? | There's no room for both on one dance floor!
+knight: Shake that chainmail, tin man! | It shaketh by itself. I fear I am loose.
+hotdog: You're the hottest thing in here! | It's the grill lamp. But thank you.
+counterforce: Boots off, soldier. This floor is parquet. | Negative. We never take the boots off.
+left2extract: Bad news, baby, they move to my beat. | Slow, arms out, groaning? I've seen your shows.
+viking: Swing those braids! | THE BRAIDS SWING ME!
+cowboy: We both live for the boots, baby. | Mine have dirt on 'em. Yours have a mirror.
+pirate: That's a groovy parrot stand. | It be my shoulder. The bird quit.
+wizard: You've got the robe, I've got the moves. | I had moves once. I traded them for a hat.
+ninja: I dance in the spotlight. | I dance too. You'll never prove it.
+chef: Shake it, don't bake it! | I do both. The souffle disagrees.
+detective: You're too stiff, gumshoe. | I dropped a hip in '72. Still open, that case.
+jester: Bells on your hat, rhythm in your heart! | Every step a solo, every solo a complaint!
+surfer: You ride waves, I ride grooves! | Same thing, brother. Mine's just wetter.
+angel: Loan me that halo, I need a mirror ball. | It's a light, not a loan. All right, one song.
+farmer: Come on, do the tractor! | That's just walking slow with a cap on.
+fisher: Do the fishing move, that's a classic! | What move? I've got a cramp.
+lord: Loosen that cravat, Your Funkiness. | One did, in 1977. It was in the papers.
+nerd: One, two, three, four! Feel it! | Technically that's counting. I AM feeling it!
+kernel: White suit, black tie. I see you, baby. | You stole that suit from me, son.
+conqueror: Nobody dances alone in my house! | I do not know how. Will you count for me?
+mrx: You've got no rhythm in those shoes. | I hear it, disco man... I simply... de-cline.
+grape: Purple is a dance, baby. | One for you! Shake first. No! Don't shake!
+drool: Burn, baby, burn! | That's literally on our label!
+keliver: That tie is louder than my band! | And it never misses a beat, my sparkling friend!
+silent: You and me, the robot dance. You start. | 
+threeman: Even your crowbar's got more swing than you. | 
+headhugger: Ooh, a hat that holds you tight! | Uhhhnn.
+[pair.knight] Texas hold'em | Knight talk to the others (for whom: line, then the answer) | two rivals
+knight: I challenge thee to a duel! | We are already playing cards, Sir Impatient.
+hotdog: A sausage in armor of bread! | At least I can bend, tin can.
+counterforce: Where is thy shield, soldier? | Out of my budget. I bought a grenade.
+left2extract: I would hold thy barricade! | You clank. They come for clanking.
+viking: Thy people burned my village! | WHICH ONE? WE SAID SORRY TO SOME!
+cowboy: Thou ridest without a lance? | Rope, sir. It comes back.
+pirate: Honor before treasure! | Aye, and dinner before honor.
+wizard: Merlin owed me a sword. | He owes everyone a sword. Join the queue.
+ninja: Fight me by daylight, coward! | I did. At lunch. You were buttering bread.
+chef: A roast boar for the round table! | It's a round table. It'll have crisps.
+detective: My quest is for the holy cup. | Third shelf, behind the bar. You're welcome.
+jester: Fool, thou servest my king! | I served him right, that's why I'm here!
+surfer: I would sink in thy sea. | Like, instantly, bro. It'd be beautiful.
+angel: I kneel before thee, bright one! | Do get up. We both know about the knee.
+farmer: Peasant! I mean, good farmer. | Smooth. Turnips just went up.
+fisher: Hast thou seen the lady of the lake? | She took my bait and left me a sword. No use to me.
+lord: My sword is yours, my lord! | Lovely. The umbrella stand is over there.
+nerd: A scholar! Read me this map! | That's the menu. The dragon is a burger.
+kernel: I salute thee, Kernel! | At ease, son. Wing or thigh?
+conqueror: Thou fightest with honor, giant. | You bowed first. No one has bowed first.
+mrx: Reveal thy banner, stranger! | My banner... has been folded. In-definitely.
+grape: I drink only from goblets, my lady. | It's a can, Lancelot. Pull the ring.
+drool: I have faced dragon fire! | This is dragon DROOL, hon. It's worse.
+keliver: Whose colors are those stripes? | My own house! Motto: sorry about the tie!
+silent: A brother in sealed armor! Well met! | 
+threeman: Thy lance is bent at the top, sir. | 
+headhugger: Thy visor hath legs! | Hrrrngh!
+[pair.hotdog] Texas hold'em | Hot dog talk to the others (for whom: line, then the answer) | two rivals
+hotdog: Foot-long, huh? Show-off. | Jealousy gives you wrinkles, cocktail size.
+counterforce: I'd survive a week in your backpack. | You'd survive nine minutes. I know my squad.
+left2extract: Find any food out there? | A can of beans. Stop sweating, I won't.
+viking: Please stop sniffing me. | YOU SMELL LIKE VICTORY AND ONIONS!
+cowboy: Keep me away from that campfire. | Then quit lookin' like supper.
+pirate: Ship's biscuit? I'm softer. | And ye'd last longer than the crew, too.
+wizard: Turn me into a steak! | You must learn to love the bun first.
+ninja: You smell of nothing. Suspicious. | You smell of everything. Also suspicious.
+chef: Say I'm real food. | You're food. Let's not get emotional.
+detective: Somebody bit my bun! | Small teeth. Left-handed. It was you.
+jester: What do you call a cold hot dog? | A dog! Ha! I'm wasted here!
+surfer: Does sand stick to mustard? | Everything sticks to mustard, dude. It's a lesson.
+angel: Will I be judged for my ingredients? | We stopped reading at the third one.
+farmer: I may know a relative of yours. | I sold him in good faith. That's all I'll say.
+fisher: Don't use me as bait. | Too late. Caught two seagulls and a lawyer.
+lord: I'm served at all the best stadiums. | How brave. With one's hands?
+nerd: Am I a sandwich? | I lost three friends over that. All of them.
+kernel: Fast food should stick together. | I'm slow food in a hurry, son.
+conqueror: People only want me for my taste. | They only want me for my fists. Sit with me.
+mrx: You look like you never eat. | I had... a meal. The memory is... sufficient.
+grape: Combo deal? You and me? | One dog, one can, two napkins. We're a hit!
+drool: One drop on my left end. | There goes your left end!
+keliver: Your tie dipped into my mustard. | It improved! It's got a third color now!
+silent: I respect a guy who comes wrapped. | 
+threeman: I heard you ate from the wall machines. | 
+headhugger: Off! That's my bun! | Nnnghh!
+[pair.counterforce] Texas hold'em | Counter Force soldiers talk to the others (for whom: line, then the answer) | two rivals
+counterforce: You take long, I'll take short. | We always say that. We both go middle.
+left2extract: Our jobs have a round timer. | Lucky. Ours had a rooftop and a maybe.
+viking: You charge straight in? No smoke? | WE ARE THE SMOKE!
+cowboy: Fastest draw at the bomb site. | I drew while you were buyin'.
+pirate: Any explosives on that ship? | Just the cook, lad.
+wizard: Can you defuse a bomb by magic? | I turned one into a goose. Still ticks.
+ninja: I'd have heard you on wood. | I took off my shoes. I took off yours, too.
+chef: Our rations taste of cardboard. | You're meant to open them first.
+detective: Red wire or blue wire? | Look for the worn one. Somebody was nervous.
+jester: I threw a flash at a clown once. | My best entrance ever! Two people clapped!
+surfer: There's no cover on a beach. | There's sunscreen, sergeant.
+angel: I shot from up there once. Nice view. | We asked you to leave the balcony.
+farmer: We trained in your barn. | You scared the hens and paid in medals.
+fisher: I can hold an angle for an hour. | An hour? That's my warm-up yawn.
+lord: We secured your west wing, sir. | That was the neighbor's. Carry on.
+nerd: How long does the fuse burn? | Thirty-five seconds. Thirty-four if you ask me again.
+kernel: We never shoot chickens, sir. | Good lad. More for the bucket.
+conqueror: One man against a full team? | It is always one. The one is always me.
+mrx: Which side pays you? | There were... sides? How... re-freshing.
+grape: Any caffeine in this? | There's a warning on it with exclamation marks!
+drool: Is this sauce legal? | In two countries! You're in neither!
+keliver: That tie gives away our position. | Good! Someone should know where we are!
+silent: Full gear, no chatter. Best teammate I ever had. | 
+threeman: They sent four squads after you. Hi. No hard feelings. | 
+headhugger: Contact! On his head! Hold fire! | Mrrrrgh.
+[pair.left2extract] Texas hold'em | Left2Extract survivors talk to the others (for whom: line, then the answer) | two rivals
+left2extract: You left me at the gas station. | You had the snacks! I came back for the snacks!
+viking: You'd do great in a horde. | I AM THE HORDE!
+cowboy: Any spare shells, sheriff? | Two. One's a mint.
+pirate: Zombies can't swim, right? | They walk, lad. Along the bottom. Slowly.
+wizard: Do you do healing? | I do frogs. Healthy ones.
+ninja: Teach me to walk like that. | You drag your left foot. So do they.
+chef: I've lived on vending machine crackers. | Sit. Don't talk. Here is soup.
+detective: Who left the safe room door open? | You did. The jam on the handle is yours.
+jester: I haven't laughed since the outbreak. | I fell down four flights to get here. Better?
+surfer: How's the beach? Any bites? | Only mosquitos, man. You need a vacation.
+angel: Are you here for me? | Not today. Eat something.
+farmer: My shelter was a barn. Nice barn. | So you're the one who slept with the pig.
+fisher: I once held a pier for six hours. | Holding a pier's my whole weekend!
+lord: Your gates are too low. | They keep out the poor and the hedgehogs.
+nerd: What's the math on us surviving? | It goes up if you stop yelling at doors.
+kernel: Your shop still had power. We hid there. | I counted the drumsticks, son. We're square.
+conqueror: You're alone out here too? | Yes. Did yours all leave as well?
+mrx: You were on that helicopter! | I was... as-signed to it. You were... not.
+grape: This stuff kept us awake four days. | Can I put that on the can?
+drool: Sauce worked better than fire. | You threw it? That's nine dollars a bottle!
+keliver: Can you cure them, doctor? | I offered one a tie. He put it on beautifully.
+silent: You breathe loud in that thing. They'll hear. | 
+threeman: Good crowbar. Mine broke at the mall. | 
+headhugger: It's got him! It's got his head! | Uuuuuhh.
+[pair.viking] Texas hold'em | Vikings talk to the others (for whom: line, then the answer) | two rivals
+viking: BROTHER! ARM WRESTLE! | WE BROKE THE LAST FOUR TABLES! YES!
+cowboy: WHY RIDE WHEN YOU CAN ROW? | Desert's awful hard on the oars, big fella.
+pirate: WE DID IT FIRST! | Aye, but we did it with better hats.
+wizard: MY GODS THROW HAMMERS! | Mine write letters. Much worse.
+ninja: FACE ME, SHADOW! | I am behind you. No. Other behind.
+chef: MORE MEAT! LESS GREEN! | That's parsley. It's a decoration. Like you.
+detective: WHO TOOK MY AXE? | It's in the wall, sir. With your lunch on it.
+jester: MAKE ME LAUGH OR I THROW YOU! | Throwing me IS the act! Wheee!
+surfer: WHERE IS YOUR SAIL? | I am the sail, my loud friend.
+angel: WINGS! ARE YOU TAKING ME TO THE FEAST? | Not tonight. You have beer pong at nine.
+farmer: WE CAME TO RAID YOUR FARM! | Good. Start with the weeding.
+fisher: WE HUNT THE SEA SERPENT! | He's a nibbler. Bring cheese.
+lord: YOUR CASTLE HAS WEAK DOORS! | It has a bell, sir. Nobody ever tries the bell.
+nerd: WHAT DO YOUR RUNES SAY? | It's a calculator. It says seven. Always seven.
+kernel: YOU FEED ARMIES? | One bucket at a time, my hairy friend.
+conqueror: GIANT! JOIN MY SHIP! | There is a seat for me? Beside someone?
+mrx: YOU! PALE ONE! DO YOU ROW? | I prefer to... arrive. The rowing is... your af-fair.
+grape: WHERE IS THE MEAD? | It's grape! It's cold! Stop hitting the cooler!
+drool: MY BREATH MELTS ICE NOW! | I'm printing that on a shirt!
+keliver: IS THAT YOUR CLAN'S FLAG? | It's a tie! But yes! Clan of one!
+silent: A WARRIOR OF FEW WORDS! I HAVE HIS SHARE! | 
+threeman: HA! YOUR AXE FORGOT ITS HEAD! | 
+headhugger: I ALSO WEAR ANIMALS ON MY HEAD! | Grrrrnh!
+[pair.cowboy] Texas hold'em | Cowboys talk to the others (for whom: line, then the answer) | two rivals
+cowboy: Howdy. | Howdy.
+pirate: Ever ride anything that ain't wet? | A barrel, once. It ended wet.
+wizard: That a wand or a fancy toothpick? | It's a wand. The toothpick is the dangerous one.
+ninja: I like a fella I can see comin'. | You will be disappointed your whole life.
+chef: You got beans back there? | I have cassoulet. Fine. Yes. Beans.
+detective: Seen a stranger ride through? | He bought gum. He paid in buttons. I'm close.
+jester: Dance, funny man. | You first! Those jeans came pre-dancing!
+surfer: You break that board in yourself? | She broke me in, cowboy.
+angel: Reckon there's horses up there? | All of them. They ask about you.
+farmer: Your fence is down again. | Your cow's in my kitchen again.
+fisher: I lassoed a trout once. | I believe you. That's how lonely I am.
+lord: Folks call me Tex. | Folks call me Your Grace. We each cope.
+nerd: High noon. You and me. | Solar noon or clock noon? It matters!
+kernel: You cook a fine bird, Kernel. | And you wear a fine hat, son. Eat.
+conqueror: You look like a long, empty road, friend. | You see that? Then you have walked it too.
+mrx: We don't get many suits out here. | There is... one. You have met him... twice.
+grape: Got any sarsaparilla? | I've got grape. It's like that, but fun!
+drool: Hot enough to brand a steer. | We tested that! The steer asked for seconds!
+keliver: That tie'd spook my horse. | It spooked mine! I had a horse for one day!
+silent: Strong, silent type. My kinda poker. | 
+threeman: Heard there's a price on ya. Heard it on a poster. | 
+headhugger: Pardner, your hat's ridin' you. | Mrrrgh.
+[pair.pirate] Texas hold'em | Pirates talk to the others (for whom: line, then the answer) | two rivals
+pirate: Did ye bury it? | I thought YOU buried it! Get the shovel!
+wizard: Can ye conjure me a wind? | I had beans. Give it an hour.
+ninja: No one boards my ship unseen! | Your bunk creaks. Your diary is sad.
+chef: What be this, no weevils? | That's the bread, you savage. It's fresh.
+detective: Ye'll never find me gold! | X marks it. You drew an X. On everything.
+jester: Walk the plank, fool! | Can I do it on my hands?
+surfer: Ye stand on one plank by choice? | And nobody even has a sword at my back!
+angel: Is there rum where ye come from? | There's a choir. You'd hate it.
+farmer: What treasure lies in yer field? | Potatoes. Bring your own shovel, you're hired.
+fisher: How be the deep today? | Deep! Lost my lunch and my watch to it.
+lord: Hand over yer jewels! | Do take the ones from my mother-in-law.
+nerd: Me compass be spinnin'! | You've got it on the fridge magnet!
+kernel: A Kernel, eh? Army or navy? | Gravy, son.
+conqueror: Ye have the look of a man marooned. | My island is a planet. No bottle ever came.
+mrx: I know a ghost when I see one! | Then you know... they dis-like being... pointed at.
+grape: Purple barrels ahoy! What be inside? | Bubbles, captain! Finders pay full price!
+drool: I'll drink anything, lass. | He'll drink anything! Get the camera!
+keliver: Yer flag hurts me good eye! | Then cover it with the patch! Everyone wins!
+silent: Ye'd make a fine lookout. Bad at the shoutin', though. | 
+threeman: That hook ye carry goes on the arm, lad. | 
+headhugger: I had a parrot like that. | Hhhrrnn.
+[pair.wizard] Texas hold'em | Wizards talk to the others (for whom: line, then the answer) | two rivals
+wizard: You're wearing last century's hat. | I'll be wearing it next century, too.
+ninja: I can see the invisible. | Then stop telling people where I am.
+chef: A pinch of newt? | A pinch of get out of my pantry.
+detective: I know who did it. I saw the future. | That doesn't hold up in court. I've tried.
+jester: I turned the last jester into a duck. | He's doing very well! Two shows a day!
+surfer: I command the tides! | So YOU cancelled Saturday? Not cool, beard man.
+angel: Our departments overlap. | You sent us a goat on Monday. With luggage.
+farmer: I blessed your crops. | They sing now. At night. In German.
+fisher: This fish was once a king. | He tastes like a duke at best.
+lord: I advised your great-grandfather. | You told him to invest in dragons, sir.
+nerd: Magic is not explainable. | It's a magnet and a string! I see the string!
+kernel: Eleven herbs? That's a spell, you know. | Why d'you think they line up, son?
+conqueror: I could give you a name. | Not by magic. I want someone to choose it.
+mrx: The stars are silent about you. | They were... in-structed. Kindly do not... in-quire.
+grape: I foresaw this can. | Did you foresee it's two for one?
+drool: I breathe fire by choice. | Now you'll do it by accident!
+keliver: Is that tie enchanted? | Cursed, I think! It irons itself crooked!
+silent: I cast silence on someone once. Was that you? | 
+threeman: Rarely does a staff open crates so well. | 
+headhugger: That is not one of mine. I checked. | Nnngh.
+[pair.ninja] Texas hold'em | Ninjas talk to the others (for whom: line, then the answer) | two rivals
+ninja: I see you. | No. You see my hat.
+chef: I took one dumpling. | You took eleven. The twelfth has a camera in it.
+detective: You will find no trace of me. | You signed the guest book.
+jester: Your bells betray you. | I'd be lonely without them! Jingle!
+surfer: I run on water. | Bro. Me too. We're just slower to admit it.
+angel: You land without a sound. | Feathers. You could ask, you know.
+farmer: I trained in your cornfield. | So that's who I've been waving at.
+fisher: Patience is my blade. | Patience is my Tuesday.
+lord: Your guards are asleep. | They're paintings. We let the guards go.
+nerd: Physics cannot see me. | It can! It just respects your privacy!
+kernel: I know the eleventh herb. | Then you know I'll have to hire you, son.
+conqueror: You did not turn around when I came. | I hoped you would say hello.
+mrx: I did not hear you sit down. | I did not... sit down. Ob-serve the chair.
+grape: This can is too loud to open. | Psssht! Everybody knows you're here now!
+drool: I feel no pain. | One tear! I saw it! That's a sale!
+keliver: I cannot hide beside that tie. | No one can! I've had to make friends by phone!
+silent: Finally. Someone who understands conversation. | 
+threeman: You use the vents as well. Knock next time. | 
+headhugger: Your mask is alive. | Hrrk.
+[pair.chef] Texas hold'em | Chefs talk to the others (for whom: line, then the answer) | two rivals
+chef: Who salted this? | I did. After you did. After the other one did.
+detective: There's a hair in my soup! | Gray. Curly. The soup is an inside job.
+jester: You juggled my eggs! | Until the encore, yes! Mind your step!
+surfer: You put seaweed on pizza? | It's a wave of flavor, man.
+angel: My souffle rose! A miracle! | You're welcome. Don't slam the door.
+farmer: These carrots still have dirt on them. | That's where carrots come from, fancy hat.
+fisher: Is this fish fresh? | He called me names on the way here.
+lord: Dinner is served, Your Lordship. | One smells burning. And ambition.
+nerd: How long do you boil an egg? | At this altitude? Bring me a barometer!
+kernel: Frying is not cooking, sir! | Your line's four people, son. Mine's round the block.
+conqueror: Table for one? | Two. I always say two. No one comes.
+mrx: You never touch your plate, sir. | I find the... anti-cipation more... nourishing.
+grape: I paired it with a red. You brought a can? | It pairs with everything! Mostly pizza!
+drool: You killed my taste buds! | They died happy, honey!
+keliver: Your tie is in the bouillon. | Taste it! It's got notes of cotton!
+silent: No complaints. My favorite kind of guest. | 
+threeman: Stop opening my crates. That was saffron. | 
+headhugger: No animals in my kitchen! | Uuuhhnn.
+[pair.detective] Texas hold'em | Detectives talk to the others (for whom: line, then the answer) | two rivals
+detective: Where were you on Friday night? | Following you. Where were you?
+jester: Something about you smells funny. | It's the flower! Lean in! Closer!
+surfer: You were at the beach on the ninth. | I'm always at the beach, man. That's my alibi.
+angel: You've got a clean record. Too clean. | There was one harp. We don't talk about it.
+farmer: These boots walked through your field. | Those are your boots, Sherlock.
+fisher: Your story about that fish has holes. | So does my net. They're related.
+lord: The butler did it, my lord. | We haven't got one. That would explain the dust.
+nerd: I need these prints analyzed. | It's chocolate. I also ate the evidence. Sorry.
+kernel: What's the eleventh herb, Kernel? | You wearin' a wire, son?
+conqueror: No name, no file, no family. | You looked for me? Someone looked for me?
+mrx: I've got a file on you. It's empty. | It was... full. We con-sidered it... a kindness.
+grape: Purple stains at every scene. | That's called a marketing campaign, gumshoe!
+drool: The victim was sweating. | The victim ordered extra. I have a receipt!
+keliver: That tie is a crime. | I plead guilty! Again!
+silent: You have the right to remain silent. Well. Good. | 
+threeman: I hunted you for years. You're just sitting here. | 
+headhugger: I'd question the witness, if I could find his face. | Mrrrgh.
+[pair.jester] Texas hold'em | Jesters talk to the others (for whom: line, then the answer) | two rivals
+jester: Why did the king fire you? | Same as you! Ha! Wait. Really?
+surfer: You fell off a wave! Encore! | Best seat in the house, man, right under it.
+angel: Is there a clown in heaven? | One. He's in charge of the platypus.
+farmer: Why did the scarecrow win a prize? | Outstanding in his field. He's my brother-in-law.
+fisher: What's your best catch? | The bus, once. Nearly.
+lord: Your hat's funnier than mine, sire! | It's a coronet, you pest.
+nerd: Knock knock! | Statistically, it's you again.
+kernel: Why did the chicken cross the road? | Saw me comin', son.
+conqueror: Smile! Just the one corner! | Like this? It has been years. It creaks.
+mrx: Two suits walk into a bar! | One suit. The other was... never con-firmed.
+grape: I laughed and it came out my nose! | That's the premium experience!
+drool: I swapped your sauce for ketchup! | I swapped it back. Have fun later!
+keliver: They pay me to dress like this! | They pay ME to stop!
+silent: Tough crowd. Toughest suit, anyway. | 
+threeman: I told him nine jokes. He opened a crate. | 
+headhugger: Is it a wig? Is it a crab? It's a wig crab! | Hhnnngh!
+[pair.surfer] Texas hold'em | Surfers talk to the others (for whom: line, then the answer) | two rivals
+surfer: Dude. | Duuude.
+angel: Those wings must be great in a barrel. | They get so soggy. You've no idea.
+farmer: Your wheat moves like water, man. | I just call it windy.
+fisher: I think you hooked my shorts. | I wondered why they fought back.
+lord: Loosen up, Lord Dude. | One is loose. This is one's loose face.
+nerd: Dude, just feel the wave. | Its period is nine seconds! I feel it numerically!
+kernel: Best beach picnic ever, Kernel. | Sand's not one of the eleven, son.
+conqueror: You ever just float, big man? | I float everywhere. No one floats next to me.
+mrx: You need some sun, bro. | The sun and I have... an under-standing.
+grape: This tastes like purple sunset. | Hired! You write the ads now!
+drool: My lips are surfing without me. | That's the second wave! There's a third!
+keliver: Your tie has a killer swell. | Eleven stripes, one tide! Come on in!
+silent: Love the wetsuit. Kinda thick, though. | 
+threeman: You paddle with that thing? | 
+headhugger: Sea creatures on your head, bro. Zen. | Uuuhhh.
+[pair.angel] Texas hold'em | Angels talk to the others (for whom: line, then the answer) | two rivals
+angel: Is your halo on straight? | Yours is upside down. You're wearing a plate.
+farmer: We loved your harvest song. | I was shouting at a goose.
+fisher: We know about the fish. The real size. | Please. My wife's right there.
+lord: The camel fits, Your Lordship. You might not. | One shall simply buy a wider needle.
+nerd: How many of us fit on a pin? | I ran it twice! Eleven, if you're polite!
+kernel: Wings are a touchy subject. | Not a word, ma'am. Coleslaw?
+conqueror: You are not forgotten, you know. | Say that again. Slowly. I want to keep it.
+mrx: You're not on our list. Nor the other one. | I main-tain... a list of my own.
+grape: We've only got water and light up there. | I'm sending up a truck. Leave the gate open!
+drool: My halo caught fire. | It suits you! You're a stove now!
+keliver: Upstairs, we voted on your tie. | And? No! Don't tell me! I'll find out!
+silent: I hear what you don't say. It's lovely. | 
+threeman: You've used up a lot of second chances, dear. | 
+headhugger: All creatures are welcome. Even hats. | Mrrrn.
+[pair.farmer] Texas hold'em | Farmers talk to the others (for whom: line, then the answer) | two rivals
+farmer: Rain's coming. | Rain's always coming. That's how it gets here.
+fisher: Your river's in my field again. | Then those are my fish in your corn.
+lord: You own the hill, I do the hill. | One waves at it quite often.
+nerd: What's wrong with my soil? | It's sad! I mean acidic! I'll make a chart!
+kernel: My hens talk about you. Quietly. | Tell 'em I said evenin'.
+conqueror: You've got good hands for digging. | To plant something? And it would stay?
+mrx: You bought my south field. Nobody saw you. | And you will not... plough it. As a-greed.
+grape: My grapes don't taste like this. | Ours went to a better school!
+drool: I watered the peppers with your sauce. | You what? Do they have names yet?
+keliver: I'd use that tie on a scarecrow. | One tried it! The crows came to look!
+silent: Good worker, that one. Never asks about pay. | 
+threeman: That's my crowbar. I had one just like that. | 
+headhugger: Son, you've got a tick. | Grrrnn.
+[pair.fisher] Texas hold'em | Fishers talk to the others (for whom: line, then the answer) | two rivals
+fisher: It was THIS big. | Mine was that big, and yours was bait!
+lord: Fancy a day on the river, my lord? | One has a man who sits by it for me.
+nerd: What do fish think about? | Bread, mostly. I published on it.
+kernel: Ever fry a trout, Kernel? | My mama said never cheat on a chicken.
+conqueror: Come fishing. We don't talk, but together. | Quiet, with someone in it. Yes. Yes, please.
+mrx: Something pulled you up, I'd say. | I was... thrown back. By... ar-rangement.
+grape: My float is one of your cans. | Recycling AND advertising! I love you!
+drool: One drop in the lake. All the fish jumped out. | Dinner that seasons itself! You're welcome!
+keliver: That tie would make a great lure. | I caught a colleague with it once! We married!
+silent: He's the best fishing buddy I ever had. | 
+threeman: I hooked a crate last week. You want in? | 
+headhugger: Don't move. I'll get my net. | Hrrrgh!
+[pair.lord] Texas hold'em | Nobility talk to the others (for whom: line, then the answer) | two rivals
+lord: I say, is that my cousin? | I'm your brother, Reginald. Wear your glasses.
+nerd: You there, boy. What is a computer? | It's like a butler, but it crashes.
+kernel: One eats chicken with a knife and fork. | Then one goes home hungry, Your Grace.
+conqueror: I tell everyone of your arrival, sire. | You do. And then you step back, like the others.
+mrx: We haven't been introduced, sir. | We have... been. You signed for... the painting.
+grape: Bring me a sherry. | Best I can do is a grape with an attitude!
+drool: One's monocle has melted. | That's a five-star review, Your Hotness!
+keliver: That tie would end a dynasty. | Then it's cheaper than a revolution!
+silent: Excellent footman. Dreadful small talk. | 
+threeman: You came in through the pantry vent. Twice. | 
+headhugger: What a daring hat. Is it Parisian? | Nnnghh.
+[pair.nerd] Texas hold'em | Nerds talk to the others (for whom: line, then the answer) | two rivals
+nerd: Is your calculator bigger than mine? | It's not the size. It's the graphing.
+kernel: I've identified nine of the eleven. | Keep your voice down, son. They're listening.
+conqueror: Your punch breaks the speed of sound! | Is that why no one hears me?
+mrx: You don't show up on my thermometer. | It is... cor-rect. Do not... adjust it.
+grape: This has more sugar than a sugar. | It's not a drink, it's a decision!
+drool: My tongue reads nine million units! | And climbing! Get the big chart!
+keliver: Doctor! Your tie inspired my tie! | My boy! Louder! It must be LOUDER!
+silent: I admire your suit. Is that a real gauge? | 
+threeman: I read your thesis! All one pages of it! | 
+headhugger: Fascinating! Does it know algebra? | Uhhhnn.
+[pair.kernel] Texas hold'em | The Kernel talk to the others (for whom: line, then the answer) | two rivals
+kernel: Two of us? There's only one recipe. | One of us is a franchise, son.
+conqueror: You look like a fella who eats alone. | A bucket is for sharing, they say. I bought one once.
+mrx: You never ordered, mister. Not once. | I ordered... for some-one else. They are... on their way.
+grape: My wings, your fizz. One billboard. | Wash those hands first, handsome!
+drool: You put that on my chicken? | Now it can cross the road twice as fast!
+keliver: That tie's got gravy on it, doc. | It had to happen! It wants to be loved!
+silent: Winner, winner, quiet dinner. | 
+threeman: They're all huntin' ya, son. Eat first. | 
+headhugger: Is that thing breaded? | Hrrrk!
+[pair.conqueror] Texas hold'em | The Conqueror talk to the others (for whom: line, then the answer) | two rivals
+mrx: You gave me my orders once. | I gave you... a title. A name was... not a-vailable.
+grape: You smile at me. Is it for the picture? | This one's just for you, big guy. Have a grape.
+drool: It burns. I feel something. Thank you. | Aw! Okay, that one's on the house!
+keliver: Your tie. Someone gave it to you? | My mother! Would you like one? I have a spare!
+silent: He does not speak. Still, he stayed. | 
+threeman: They hunt you. I would be glad to be looked for. | 
+headhugger: Something holds you. You are lucky. | Mrrrgh.
+[pair.mrx] Texas hold'em | Mr X talk to the others (for whom: line, then the answer) | two rivals
+grape: An effer-vescent... in-dulgence, Miss Vina. | Is that a yes? I'm writing down yes!
+drool: I must regret-fully... with-draw from the tasting. | He's scared! The scary one is scared!
+keliver: The tie, Doctor, was... never author-ized. | Nor was the lab coat! I'm a rebel!
+silent: One of yours is... late. The other one... is ex-pected. | 
+threeman: We shall both pre-tend... that this is... a game of cards. | 
+headhugger: A regrettable... attach-ment. Do... carry on. | Uuuuuh.
+[pair.grape] Texas hold'em | Vina talk to the others (for whom: line, then the answer) | two rivals
+drool: Hot stuff! Still burning mouths? | Purple stuff! Still putting them out?
+keliver: Can I print grapes on that tie? | Print them LARGE, dear lady!
+silent: I'll slip a straw under the visor. Trust me. | 
+threeman: You'd sell a million cans if you said ONE word! | 
+headhugger: Does it want a sip? Do they sip? | Hhhnnn.
+[pair.drool] Texas hold'em | Blaze talk to the others (for whom: line, then the answer) | two rivals
+keliver: One drop on that tie, doc? | It hissed! It LIKED it!
+silent: That suit's rated for hot stuff, right? Open up! | 
+threeman: Blink twice if it's spicy. Blink once. Blink? | 
+headhugger: I bet it lets go if I open the bottle. | HRRRNNGH!
+[pair.keliver] Texas hold'em | Dr. Keliver talk to the others (for whom: line, then the answer) | two rivals
+silent: Is that my colleague in there? Knock once! | 
+threeman: Ten years! Say one thing about the tie! One! | 
+headhugger: Oh dear. That one's from my laboratory. | Mrrrrn.

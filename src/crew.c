@@ -21,7 +21,11 @@ void crew_things(int sc){if(sc!=SC_TENNIS)return;int W=tex[TX_WHITE];static cons
 #define NI 34
 typedef struct{uint8_t pal,c[3];union{struct{const Look*l;Pose p;}a;struct{M4 m;float k,du,dv;int id,tx,fl;}b;};}Item;typedef struct{V3 ball,star;int n;Item i[NI];}Frame;
 static Frame*fr;static int head_,cnt;static float lastT,askt=-1,rt,t0,t1;static int rsc,cut_,shots[2];static Cam rcam;static V3 aim_;bool rec_on;
-void rec_frame(V3 b,V3 s,int sc){watch=b;watch.y=fmaxf(.6f,b.y);rsc=sc;rec_on=false;if(S.replays%3==2||demo&&0)return;if(!fr)fr=malloc(sizeof(Frame)*NF);if(!fr||(cnt&&T-lastT<1/31.f&&T>=lastT))return;lastT=T;head_=(head_+1)%NF;if(cnt<NF)cnt++;fr[head_].n=0;fr[head_].ball=b;fr[head_].star=s;rec_on=true;}
+void rec_frame(V3 b,V3 s,int sc){
+#ifdef HOSTCAM
+  extern V3 film_ball,film_star;film_ball=b;film_star=s;
+#endif
+  watch=b;watch.y=fmaxf(.6f,b.y);rsc=sc;rec_on=false;if(S.replays%3==2||demo&&0)return;if(!fr)fr=malloc(sizeof(Frame)*NF);if(!fr||(cnt&&T-lastT<1/31.f&&T>=lastT))return;lastT=T;head_=(head_+1)%NF;if(cnt<NF)cnt++;fr[head_].n=0;fr[head_].ball=b;fr[head_].star=s;rec_on=true;}
 void rec_stop(void){rec_on=false;}
 static Item*slot(void){Frame*f=&fr[head_];return f->n<NI?&f->i[f->n++]:0;}
 void rec_pal(const Look*l,const Pose*p){Item*i=slot();if(!i)return;i->pal=1;i->a.l=l;i->a.p=*p;}

@@ -1,4 +1,4 @@
-PAL SPORTS v0.5.7 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.6 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -12,17 +12,30 @@ At Texas hold'em one of the PALs puts a prize on the table. Win all the chips an
 
 SPECIAL PALS
 Philtrumites, vikings, cowboys, soldiers and many more turn up as rivals and in the club house, each with their own way of talking. Three of them are very rare and very hard to beat: the Kernel, the Threeman, and the Conqueror, who only boxes. Beat the Conqueror to get his bronze gauntlet (under Boxing gloves on the boxing page), his way of arriving and his scarred eye. Beating special PALs unlocks achievements and prizes.
-The nerds wear a white shirt with a silly striped tie. Mr X is rare as well, and nobody knows who sent him.
+The nerds wear a white shirt with a silly striped tie. Mr X is rare as a rival, but you can always find him behind the bar of the club house.
 Dr. Keliver is a bald scientist with glasses who mostly talks about his ridiculous tie.
 Vina, the face of Grape Escape soda, and Blaze, the face of Dragon Drool hot sauce, hang on posters in the club house and play too. Beat Vina for the Soda Popper achievement and her purple visor with the logo. Beat Blaze for Too Hot to Handle and the flaming headband. Both are in the pages of faces under Rival.
 Can't wait for the Conqueror? Options, Cheat code: lonely
+
+MR X AT THE BAR
+Walk up to the bar in the club house and press A. For 25 tokens he puts three special things on the counter: hats, whole suits, odd equipment and entrances, never something you already have. Now and then (about 1 time in 17) one of them is something you'd otherwise only get by beating a very rare rival. The achievement itself you still have to earn. You can also just talk to him.
 
 CHOOSE YOUR RIVAL
 On a game's setup page, press A on Rival (or touch it) for pages of faces. Two of them are locked at first. Lord Lip and Dr. Keliver walk around near the front door of the club house:
   Ask Lord Lip about his plans (X) and you can pick the Conqueror, in boxing only.
   Talk to Dr. Keliver (A) and you can pick Threeman in every game, on Easy to Hard.
+Texas hold'em: press A on Guests and pick a PAL for each of the three seats, whoever you like, even the locked ones. PALs of different kinds talk to each other at the table. A very rare guest you picked yourself doesn't count for their achievement.
+
+BEER PONG
+Put the yellow ring on a cup with the Circle Pad and hold A. A white ring closes in: let go when the two meet. Too early falls short, too late flies long. Or flick the ball up with the stylus on the Map tab.
+Hold B instead for a bounce shot: it takes two cups, but the other side can swat it away. Swat theirs by pressing A once the ball has bounced.
+Both balls in and you throw again. Three in a row and you're on fire until you miss. When all cups are gone the other side gets one last chance: as long as they don't miss, they keep throwing.
+
+DARTS
+Hold A to steady your hand, let go to throw. The aim is much calmer than before.
 
 BOXING
+Watch the glove for a glint just before a punch: yellow means slip, red means duck.
 Philtrumites, the Conqueror, the Kernel and Threeman don't get dizzy when they miss. Slip, land one clean hit, and get away. They slip punches too. A star punch still shakes them.
 Mash A and B when you're down: the faster you get up, the more health you get. Mash in the break between rounds to heal as well.
 
@@ -32,6 +45,9 @@ Want more? Options, Highlight the ball: a ring, or a ring and an arrow. It works
 
 SOUND
 Options, Sound and music. Music: disco in the club house, disco everywhere, the older tunes, or off. It stops by itself while a song or a video plays. Background sounds: every place has its own, from birds on the golf course to stamping feet in the basketball hall. PAL voices: PALs speak in a soft, quiet mumble. Each can be switched off.
+
+SKILL
+Every game keeps a skill number of its own. Beating somebody better is worth more. 1000 makes you a pro.
 
 LEVELS
 Easy, Normal, Hard and Ultra Hard. On Ultra Hard you only meet philtrumites, who are faster and stronger than anybody else. Wins there earn more tokens and points. In boxing the Conqueror turns up there more often, about once in 12 fights.
@@ -54,7 +70,7 @@ YOUR OWN PALS AND LINES
 Make a PAL on the online maker and enter its code under PALs and wardrobe. A saved PAL file goes in /3ds/PALSports/npcs and walks around as an extra character. Your own dialogue.txt goes in /3ds/PALSports.
 
 PLAY WITH A FRIEND
-Menu, Play with a friend. One makes a room and picks the game, the other types the 6-letter code. It works on the same Wi-Fi or over the internet, for all 13 games. Both need v0.5.4 or newer. The internet match goes encrypted through public message relays, so nobody sees the other's internet address. Expect a short delay on the buttons.
+Menu, Play with a friend. One makes a room and picks the game, the other types the 6-letter code. It works on the same Wi-Fi or over the internet, for all 13 games. Both need v0.6 or newer. The internet match goes encrypted through public message relays, so nobody sees the other's internet address. Expect a short delay on the buttons.
 
 LEADERBOARD
 Menu, Online leaderboard. It asks before it shows you to anyone. If you say yes, your PAL, its name and your points are public. You can leave at any time. Your entry is updated when you open the board. There is no protection against cheating.
@@ -70,4 +86,4 @@ GRAPHICS AND SPEED (Options)
   Show the speed puts pictures per second on the top screen, with the time for
   the graphics chip and the game. Under 16.7 ms each means a full 60.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.7.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.6.zip.

@@ -1,0 +1,216 @@
+@knight Knight
+knight|I challenge thee to a duel!|We are already playing cards, Sir Impatient.
+hotdog|A sausage in armor of bread!|At least I can bend, tin can.
+counterforce|Where is thy shield, soldier?|Out of my budget. I bought a grenade.
+left2extract|I would hold thy barricade!|You clank. They come for clanking.
+viking|Thy people burned my village!|WHICH ONE? WE SAID SORRY TO SOME!
+cowboy|Thou ridest without a lance?|Rope, sir. It comes back.
+pirate|Honor before treasure!|Aye, and dinner before honor.
+wizard|Merlin owed me a sword.|He owes everyone a sword. Join the queue.
+ninja|Fight me by daylight, coward!|I did. At lunch. You were buttering bread.
+chef|A roast boar for the round table!|It's a round table. It'll have crisps.
+detective|My quest is for the holy cup.|Third shelf, behind the bar. You're welcome.
+jester|Fool, thou servest my king!|I served him right, that's why I'm here!
+surfer|I would sink in thy sea.|Like, instantly, bro. It'd be beautiful.
+angel|I kneel before thee, bright one!|Do get up. We both know about the knee.
+farmer|Peasant! I mean, good farmer.|Smooth. Turnips just went up.
+fisher|Hast thou seen the lady of the lake?|She took my bait and left me a sword. No use to me.
+lord|My sword is yours, my lord!|Lovely. The umbrella stand is over there.
+nerd|A scholar! Read me this map!|That's the menu. The dragon is a burger.
+kernel|I salute thee, Kernel!|At ease, son. Wing or thigh?
+conqueror|Thou fightest with honor, giant.|You bowed first. No one has bowed first.
+mrx|Reveal thy banner, stranger!|My banner... has been folded. In-definitely.
+grape|I drink only from goblets, my lady.|It's a can, Lancelot. Pull the ring.
+drool|I have faced dragon fire!|This is dragon DROOL, hon. It's worse.
+keliver|Whose colors are those stripes?|My own house! Motto: sorry about the tie!
+silent|A brother in sealed armor! Well met!|
+threeman|Thy lance is bent at the top, sir.|
+headhugger|Thy visor hath legs!|Hrrrngh!
+@hotdog Hot dog
+hotdog|Foot-long, huh? Show-off.|Jealousy gives you wrinkles, cocktail size.
+counterforce|I'd survive a week in your backpack.|You'd survive nine minutes. I know my squad.
+left2extract|Find any food out there?|A can of beans. Stop sweating, I won't.
+viking|Please stop sniffing me.|YOU SMELL LIKE VICTORY AND ONIONS!
+cowboy|Keep me away from that campfire.|Then quit lookin' like supper.
+pirate|Ship's biscuit? I'm softer.|And ye'd last longer than the crew, too.
+wizard|Turn me into a steak!|You must learn to love the bun first.
+ninja|You smell of nothing. Suspicious.|You smell of everything. Also suspicious.
+chef|Say I'm real food.|You're food. Let's not get emotional.
+detective|Somebody bit my bun!|Small teeth. Left-handed. It was you.
+jester|What do you call a cold hot dog?|A dog! Ha! I'm wasted here!
+surfer|Does sand stick to mustard?|Everything sticks to mustard, dude. It's a lesson.
+angel|Will I be judged for my ingredients?|We stopped reading at the third one.
+farmer|I may know a relative of yours.|I sold him in good faith. That's all I'll say.
+fisher|Don't use me as bait.|Too late. Caught two seagulls and a lawyer.
+lord|I'm served at all the best stadiums.|How brave. With one's hands?
+nerd|Am I a sandwich?|I lost three friends over that. All of them.
+kernel|Fast food should stick together.|I'm slow food in a hurry, son.
+conqueror|People only want me for my taste.|They only want me for my fists. Sit with me.
+mrx|You look like you never eat.|I had... a meal. The memory is... sufficient.
+grape|Combo deal? You and me?|One dog, one can, two napkins. We're a hit!
+drool|One drop on my left end.|There goes your left end!
+keliver|Your tie dipped into my mustard.|It improved! It's got a third color now!
+silent|I respect a guy who comes wrapped.|
+threeman|I heard you ate from the wall machines.|
+headhugger|Off! That's my bun!|Nnnghh!
+@counterforce Counter Force soldiers
+counterforce|You take long, I'll take short.|We always say that. We both go middle.
+left2extract|Our jobs have a round timer.|Lucky. Ours had a rooftop and a maybe.
+viking|You charge straight in? No smoke?|WE ARE THE SMOKE!
+cowboy|Fastest draw at the bomb site.|I drew while you were buyin'.
+pirate|Any explosives on that ship?|Just the cook, lad.
+wizard|Can you defuse a bomb by magic?|I turned one into a goose. Still ticks.
+ninja|I'd have heard you on wood.|I took off my shoes. I took off yours, too.
+chef|Our rations taste of cardboard.|You're meant to open them first.
+detective|Red wire or blue wire?|Look for the worn one. Somebody was nervous.
+jester|I threw a flash at a clown once.|My best entrance ever! Two people clapped!
+surfer|There's no cover on a beach.|There's sunscreen, sergeant.
+angel|I shot from up there once. Nice view.|We asked you to leave the balcony.
+farmer|We trained in your barn.|You scared the hens and paid in medals.
+fisher|I can hold an angle for an hour.|An hour? That's my warm-up yawn.
+lord|We secured your west wing, sir.|That was the neighbor's. Carry on.
+nerd|How long does the fuse burn?|Thirty-five seconds. Thirty-four if you ask me again.
+kernel|We never shoot chickens, sir.|Good lad. More for the bucket.
+conqueror|One man against a full team?|It is always one. The one is always me.
+mrx|Which side pays you?|There were... sides? How... re-freshing.
+grape|Any caffeine in this?|There's a warning on it with exclamation marks!
+drool|Is this sauce legal?|In two countries! You're in neither!
+keliver|That tie gives away our position.|Good! Someone should know where we are!
+silent|Full gear, no chatter. Best teammate I ever had.|
+threeman|They sent four squads after you. Hi. No hard feelings.|
+headhugger|Contact! On his head! Hold fire!|Mrrrrgh.
+@left2extract Left2Extract survivors
+left2extract|You left me at the gas station.|You had the snacks! I came back for the snacks!
+viking|You'd do great in a horde.|I AM THE HORDE!
+cowboy|Any spare shells, sheriff?|Two. One's a mint.
+pirate|Zombies can't swim, right?|They walk, lad. Along the bottom. Slowly.
+wizard|Do you do healing?|I do frogs. Healthy ones.
+ninja|Teach me to walk like that.|You drag your left foot. So do they.
+chef|I've lived on vending machine crackers.|Sit. Don't talk. Here is soup.
+detective|Who left the safe room door open?|You did. The jam on the handle is yours.
+jester|I haven't laughed since the outbreak.|I fell down four flights to get here. Better?
+surfer|How's the beach? Any bites?|Only mosquitos, man. You need a vacation.
+angel|Are you here for me?|Not today. Eat something.
+farmer|My shelter was a barn. Nice barn.|So you're the one who slept with the pig.
+fisher|I once held a pier for six hours.|Holding a pier's my whole weekend!
+lord|Your gates are too low.|They keep out the poor and the hedgehogs.
+nerd|What's the math on us surviving?|It goes up if you stop yelling at doors.
+kernel|Your shop still had power. We hid there.|I counted the drumsticks, son. We're square.
+conqueror|You're alone out here too?|Yes. Did yours all leave as well?
+mrx|You were on that helicopter!|I was... as-signed to it. You were... not.
+grape|This stuff kept us awake four days.|Can I put that on the can?
+drool|Sauce worked better than fire.|You threw it? That's nine dollars a bottle!
+keliver|Can you cure them, doctor?|I offered one a tie. He put it on beautifully.
+silent|You breathe loud in that thing. They'll hear.|
+threeman|Good crowbar. Mine broke at the mall.|
+headhugger|It's got him! It's got his head!|Uuuuuhh.
+@viking Vikings
+viking|BROTHER! ARM WRESTLE!|WE BROKE THE LAST FOUR TABLES! YES!
+cowboy|WHY RIDE WHEN YOU CAN ROW?|Desert's awful hard on the oars, big fella.
+pirate|WE DID IT FIRST!|Aye, but we did it with better hats.
+wizard|MY GODS THROW HAMMERS!|Mine write letters. Much worse.
+ninja|FACE ME, SHADOW!|I am behind you. No. Other behind.
+chef|MORE MEAT! LESS GREEN!|That's parsley. It's a decoration. Like you.
+detective|WHO TOOK MY AXE?|It's in the wall, sir. With your lunch on it.
+jester|MAKE ME LAUGH OR I THROW YOU!|Throwing me IS the act! Wheee!
+surfer|WHERE IS YOUR SAIL?|I am the sail, my loud friend.
+angel|WINGS! ARE YOU TAKING ME TO THE FEAST?|Not tonight. You have beer pong at nine.
+farmer|WE CAME TO RAID YOUR FARM!|Good. Start with the weeding.
+fisher|WE HUNT THE SEA SERPENT!|He's a nibbler. Bring cheese.
+lord|YOUR CASTLE HAS WEAK DOORS!|It has a bell, sir. Nobody ever tries the bell.
+nerd|WHAT DO YOUR RUNES SAY?|It's a calculator. It says seven. Always seven.
+kernel|YOU FEED ARMIES?|One bucket at a time, my hairy friend.
+conqueror|GIANT! JOIN MY SHIP!|There is a seat for me? Beside someone?
+mrx|YOU! PALE ONE! DO YOU ROW?|I prefer to... arrive. The rowing is... your af-fair.
+grape|WHERE IS THE MEAD?|It's grape! It's cold! Stop hitting the cooler!
+drool|MY BREATH MELTS ICE NOW!|I'm printing that on a shirt!
+keliver|IS THAT YOUR CLAN'S FLAG?|It's a tie! But yes! Clan of one!
+silent|A WARRIOR OF FEW WORDS! I HAVE HIS SHARE!|
+threeman|HA! YOUR AXE FORGOT ITS HEAD!|
+headhugger|I ALSO WEAR ANIMALS ON MY HEAD!|Grrrrnh!
+@cowboy Cowboys
+cowboy|Howdy.|Howdy.
+pirate|Ever ride anything that ain't wet?|A barrel, once. It ended wet.
+wizard|That a wand or a fancy toothpick?|It's a wand. The toothpick is the dangerous one.
+ninja|I like a fella I can see comin'.|You will be disappointed your whole life.
+chef|You got beans back there?|I have cassoulet. Fine. Yes. Beans.
+detective|Seen a stranger ride through?|He bought gum. He paid in buttons. I'm close.
+jester|Dance, funny man.|You first! Those jeans came pre-dancing!
+surfer|You break that board in yourself?|She broke me in, cowboy.
+angel|Reckon there's horses up there?|All of them. They ask about you.
+farmer|Your fence is down again.|Your cow's in my kitchen again.
+fisher|I lassoed a trout once.|I believe you. That's how lonely I am.
+lord|Folks call me Tex.|Folks call me Your Grace. We each cope.
+nerd|High noon. You and me.|Solar noon or clock noon? It matters!
+kernel|You cook a fine bird, Kernel.|And you wear a fine hat, son. Eat.
+conqueror|You look like a long, empty road, friend.|You see that? Then you have walked it too.
+mrx|We don't get many suits out here.|There is... one. You have met him... twice.
+grape|Got any sarsaparilla?|I've got grape. It's like that, but fun!
+drool|Hot enough to brand a steer.|We tested that! The steer asked for seconds!
+keliver|That tie'd spook my horse.|It spooked mine! I had a horse for one day!
+silent|Strong, silent type. My kinda poker.|
+threeman|Heard there's a price on ya. Heard it on a poster.|
+headhugger|Pardner, your hat's ridin' you.|Mrrrgh.
+@pirate Pirates
+pirate|Did ye bury it?|I thought YOU buried it! Get the shovel!
+wizard|Can ye conjure me a wind?|I had beans. Give it an hour.
+ninja|No one boards my ship unseen!|Your bunk creaks. Your diary is sad.
+chef|What be this, no weevils?|That's the bread, you savage. It's fresh.
+detective|Ye'll never find me gold!|X marks it. You drew an X. On everything.
+jester|Walk the plank, fool!|Can I do it on my hands?
+surfer|Ye stand on one plank by choice?|And nobody even has a sword at my back!
+angel|Is there rum where ye come from?|There's a choir. You'd hate it.
+farmer|What treasure lies in yer field?|Potatoes. Bring your own shovel, you're hired.
+fisher|How be the deep today?|Deep! Lost my lunch and my watch to it.
+lord|Hand over yer jewels!|Do take the ones from my mother-in-law.
+nerd|Me compass be spinnin'!|You've got it on the fridge magnet!
+kernel|A Kernel, eh? Army or navy?|Gravy, son.
+conqueror|Ye have the look of a man marooned.|My island is a planet. No bottle ever came.
+mrx|I know a ghost when I see one!|Then you know... they dis-like being... pointed at.
+grape|Purple barrels ahoy! What be inside?|Bubbles, captain! Finders pay full price!
+drool|I'll drink anything, lass.|He'll drink anything! Get the camera!
+keliver|Yer flag hurts me good eye!|Then cover it with the patch! Everyone wins!
+silent|Ye'd make a fine lookout. Bad at the shoutin', though.|
+threeman|That hook ye carry goes on the arm, lad.|
+headhugger|I had a parrot like that.|Hhhrrnn.
+@wizard Wizards
+wizard|You're wearing last century's hat.|I'll be wearing it next century, too.
+ninja|I can see the invisible.|Then stop telling people where I am.
+chef|A pinch of newt?|A pinch of get out of my pantry.
+detective|I know who did it. I saw the future.|That doesn't hold up in court. I've tried.
+jester|I turned the last jester into a duck.|He's doing very well! Two shows a day!
+surfer|I command the tides!|So YOU cancelled Saturday? Not cool, beard man.
+angel|Our departments overlap.|You sent us a goat on Monday. With luggage.
+farmer|I blessed your crops.|They sing now. At night. In German.
+fisher|This fish was once a king.|He tastes like a duke at best.
+lord|I advised your great-grandfather.|You told him to invest in dragons, sir.
+nerd|Magic is not explainable.|It's a magnet and a string! I see the string!
+kernel|Eleven herbs? That's a spell, you know.|Why d'you think they line up, son?
+conqueror|I could give you a name.|Not by magic. I want someone to choose it.
+mrx|The stars are silent about you.|They were... in-structed. Kindly do not... in-quire.
+grape|I foresaw this can.|Did you foresee it's two for one?
+drool|I breathe fire by choice.|Now you'll do it by accident!
+keliver|Is that tie enchanted?|Cursed, I think! It irons itself crooked!
+silent|I cast silence on someone once. Was that you?|
+threeman|Rarely does a staff open crates so well.|
+headhugger|That is not one of mine. I checked.|Nnngh.
+@ninja Ninjas
+ninja|I see you.|No. You see my hat.
+chef|I took one dumpling.|You took eleven. The twelfth has a camera in it.
+detective|You will find no trace of me.|You signed the guest book.
+jester|Your bells betray you.|I'd be lonely without them! Jingle!
+surfer|I run on water.|Bro. Me too. We're just slower to admit it.
+angel|You land without a sound.|Feathers. You could ask, you know.
+farmer|I trained in your cornfield.|So that's who I've been waving at.
+fisher|Patience is my blade.|Patience is my Tuesday.
+lord|Your guards are asleep.|They're paintings. We let the guards go.
+nerd|Physics cannot see me.|It can! It just respects your privacy!
+kernel|I know the eleventh herb.|Then you know I'll have to hire you, son.
+conqueror|You did not turn around when I came.|I hoped you would say hello.
+mrx|I did not hear you sit down.|I did not... sit down. Ob-serve the chair.
+grape|This can is too loud to open.|Psssht! Everybody knows you're here now!
+drool|I feel no pain.|One tear! I saw it! That's a sale!
+keliver|I cannot hide beside that tie.|No one can! I've had to make friends by phone!
+silent|Finally. Someone who understands conversation.|
+threeman|You use the vents as well. Knock next time.|
+headhugger|Your mask is alive.|Hrrk.

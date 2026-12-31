@@ -21,7 +21,7 @@
 #else
 #define PORT 24890
 #endif
-#define VERSION 5 // both consoles need the same cast and rules
+#define VERSION 6 // both consoles need the same cast and rules
 #define BOARDV 2 // the results board has not changed since v0.2
 int net_mode,net_state;char net_code[8],net_msg[96];NetSetup net_setup;Look net_look[2];uint8_t net_skin[2][16];uint32_t net_seed;int net_mid,net_delay=5;bool net_friend;float net_stall;Entry board[NBOARD];int nboard;
 typedef struct sockaddr_in Addr;

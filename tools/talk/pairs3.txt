@@ -1,0 +1,175 @@
+@chef Chefs
+chef|Who salted this?|I did. After you did. After the other one did.
+detective|There's a hair in my soup!|Gray. Curly. The soup is an inside job.
+jester|You juggled my eggs!|Until the encore, yes! Mind your step!
+surfer|You put seaweed on pizza?|It's a wave of flavor, man.
+angel|My souffle rose! A miracle!|You're welcome. Don't slam the door.
+farmer|These carrots still have dirt on them.|That's where carrots come from, fancy hat.
+fisher|Is this fish fresh?|He called me names on the way here.
+lord|Dinner is served, Your Lordship.|One smells burning. And ambition.
+nerd|How long do you boil an egg?|At this altitude? Bring me a barometer!
+kernel|Frying is not cooking, sir!|Your line's four people, son. Mine's round the block.
+conqueror|Table for one?|Two. I always say two. No one comes.
+mrx|You never touch your plate, sir.|I find the... anti-cipation more... nourishing.
+grape|I paired it with a red. You brought a can?|It pairs with everything! Mostly pizza!
+drool|You killed my taste buds!|They died happy, honey!
+keliver|Your tie is in the bouillon.|Taste it! It's got notes of cotton!
+silent|No complaints. My favorite kind of guest.|
+threeman|Stop opening my crates. That was saffron.|
+headhugger|No animals in my kitchen!|Uuuhhnn.
+@detective Detectives
+detective|Where were you on Friday night?|Following you. Where were you?
+jester|Something about you smells funny.|It's the flower! Lean in! Closer!
+surfer|You were at the beach on the ninth.|I'm always at the beach, man. That's my alibi.
+angel|You've got a clean record. Too clean.|There was one harp. We don't talk about it.
+farmer|These boots walked through your field.|Those are your boots, Sherlock.
+fisher|Your story about that fish has holes.|So does my net. They're related.
+lord|The butler did it, my lord.|We haven't got one. That would explain the dust.
+nerd|I need these prints analyzed.|It's chocolate. I also ate the evidence. Sorry.
+kernel|What's the eleventh herb, Kernel?|You wearin' a wire, son?
+conqueror|No name, no file, no family.|You looked for me? Someone looked for me?
+mrx|I've got a file on you. It's empty.|It was... full. We con-sidered it... a kindness.
+grape|Purple stains at every scene.|That's called a marketing campaign, gumshoe!
+drool|The victim was sweating.|The victim ordered extra. I have a receipt!
+keliver|That tie is a crime.|I plead guilty! Again!
+silent|You have the right to remain silent. Well. Good.|
+threeman|I hunted you for years. You're just sitting here.|
+headhugger|I'd question the witness, if I could find his face.|Mrrrgh.
+@jester Jesters
+jester|Why did the king fire you?|Same as you! Ha! Wait. Really?
+surfer|You fell off a wave! Encore!|Best seat in the house, man, right under it.
+angel|Is there a clown in heaven?|One. He's in charge of the platypus.
+farmer|Why did the scarecrow win a prize?|Outstanding in his field. He's my brother-in-law.
+fisher|What's your best catch?|The bus, once. Nearly.
+lord|Your hat's funnier than mine, sire!|It's a coronet, you pest.
+nerd|Knock knock!|Statistically, it's you again.
+kernel|Why did the chicken cross the road?|Saw me comin', son.
+conqueror|Smile! Just the one corner!|Like this? It has been years. It creaks.
+mrx|Two suits walk into a bar!|One suit. The other was... never con-firmed.
+grape|I laughed and it came out my nose!|That's the premium experience!
+drool|I swapped your sauce for ketchup!|I swapped it back. Have fun later!
+keliver|They pay me to dress like this!|They pay ME to stop!
+silent|Tough crowd. Toughest suit, anyway.|
+threeman|I told him nine jokes. He opened a crate.|
+headhugger|Is it a wig? Is it a crab? It's a wig crab!|Hhnnngh!
+@surfer Surfers
+surfer|Dude.|Duuude.
+angel|Those wings must be great in a barrel.|They get so soggy. You've no idea.
+farmer|Your wheat moves like water, man.|I just call it windy.
+fisher|I think you hooked my shorts.|I wondered why they fought back.
+lord|Loosen up, Lord Dude.|One is loose. This is one's loose face.
+nerd|Dude, just feel the wave.|Its period is nine seconds! I feel it numerically!
+kernel|Best beach picnic ever, Kernel.|Sand's not one of the eleven, son.
+conqueror|You ever just float, big man?|I float everywhere. No one floats next to me.
+mrx|You need some sun, bro.|The sun and I have... an under-standing.
+grape|This tastes like purple sunset.|Hired! You write the ads now!
+drool|My lips are surfing without me.|That's the second wave! There's a third!
+keliver|Your tie has a killer swell.|Eleven stripes, one tide! Come on in!
+silent|Love the wetsuit. Kinda thick, though.|
+threeman|You paddle with that thing?|
+headhugger|Sea creatures on your head, bro. Zen.|Uuuhhh.
+@angel Angels
+angel|Is your halo on straight?|Yours is upside down. You're wearing a plate.
+farmer|We loved your harvest song.|I was shouting at a goose.
+fisher|We know about the fish. The real size.|Please. My wife's right there.
+lord|The camel fits, Your Lordship. You might not.|One shall simply buy a wider needle.
+nerd|How many of us fit on a pin?|I ran it twice! Eleven, if you're polite!
+kernel|Wings are a touchy subject.|Not a word, ma'am. Coleslaw?
+conqueror|You are not forgotten, you know.|Say that again. Slowly. I want to keep it.
+mrx|You're not on our list. Nor the other one.|I main-tain... a list of my own.
+grape|We've only got water and light up there.|I'm sending up a truck. Leave the gate open!
+drool|My halo caught fire.|It suits you! You're a stove now!
+keliver|Upstairs, we voted on your tie.|And? No! Don't tell me! I'll find out!
+silent|I hear what you don't say. It's lovely.|
+threeman|You've used up a lot of second chances, dear.|
+headhugger|All creatures are welcome. Even hats.|Mrrrn.
+@farmer Farmers
+farmer|Rain's coming.|Rain's always coming. That's how it gets here.
+fisher|Your river's in my field again.|Then those are my fish in your corn.
+lord|You own the hill, I do the hill.|One waves at it quite often.
+nerd|What's wrong with my soil?|It's sad! I mean acidic! I'll make a chart!
+kernel|My hens talk about you. Quietly.|Tell 'em I said evenin'.
+conqueror|You've got good hands for digging.|To plant something? And it would stay?
+mrx|You bought my south field. Nobody saw you.|And you will not... plough it. As a-greed.
+grape|My grapes don't taste like this.|Ours went to a better school!
+drool|I watered the peppers with your sauce.|You what? Do they have names yet?
+keliver|I'd use that tie on a scarecrow.|One tried it! The crows came to look!
+silent|Good worker, that one. Never asks about pay.|
+threeman|That's my crowbar. I had one just like that.|
+headhugger|Son, you've got a tick.|Grrrnn.
+@fisher Fishers
+fisher|It was THIS big.|Mine was that big, and yours was bait!
+lord|Fancy a day on the river, my lord?|One has a man who sits by it for me.
+nerd|What do fish think about?|Bread, mostly. I published on it.
+kernel|Ever fry a trout, Kernel?|My mama said never cheat on a chicken.
+conqueror|Come fishing. We don't talk, but together.|Quiet, with someone in it. Yes. Yes, please.
+mrx|Something pulled you up, I'd say.|I was... thrown back. By... ar-rangement.
+grape|My float is one of your cans.|Recycling AND advertising! I love you!
+drool|One drop in the lake. All the fish jumped out.|Dinner that seasons itself! You're welcome!
+keliver|That tie would make a great lure.|I caught a colleague with it once! We married!
+silent|He's the best fishing buddy I ever had.|
+threeman|I hooked a crate last week. You want in?|
+headhugger|Don't move. I'll get my net.|Hrrrgh!
+@lord Nobility
+lord|I say, is that my cousin?|I'm your brother, Reginald. Wear your glasses.
+nerd|You there, boy. What is a computer?|It's like a butler, but it crashes.
+kernel|One eats chicken with a knife and fork.|Then one goes home hungry, Your Grace.
+conqueror|I tell everyone of your arrival, sire.|You do. And then you step back, like the others.
+mrx|We haven't been introduced, sir.|We have... been. You signed for... the painting.
+grape|Bring me a sherry.|Best I can do is a grape with an attitude!
+drool|One's monocle has melted.|That's a five-star review, Your Hotness!
+keliver|That tie would end a dynasty.|Then it's cheaper than a revolution!
+silent|Excellent footman. Dreadful small talk.|
+threeman|You came in through the pantry vent. Twice.|
+headhugger|What a daring hat. Is it Parisian?|Nnnghh.
+@nerd Nerds
+nerd|Is your calculator bigger than mine?|It's not the size. It's the graphing.
+kernel|I've identified nine of the eleven.|Keep your voice down, son. They're listening.
+conqueror|Your punch breaks the speed of sound!|Is that why no one hears me?
+mrx|You don't show up on my thermometer.|It is... cor-rect. Do not... adjust it.
+grape|This has more sugar than a sugar.|It's not a drink, it's a decision!
+drool|My tongue reads nine million units!|And climbing! Get the big chart!
+keliver|Doctor! Your tie inspired my tie!|My boy! Louder! It must be LOUDER!
+silent|I admire your suit. Is that a real gauge?|
+threeman|I read your thesis! All one pages of it!|
+headhugger|Fascinating! Does it know algebra?|Uhhhnn.
+@kernel The Kernel
+kernel|Two of us? There's only one recipe.|One of us is a franchise, son.
+conqueror|You look like a fella who eats alone.|A bucket is for sharing, they say. I bought one once.
+mrx|You never ordered, mister. Not once.|I ordered... for some-one else. They are... on their way.
+grape|My wings, your fizz. One billboard.|Wash those hands first, handsome!
+drool|You put that on my chicken?|Now it can cross the road twice as fast!
+keliver|That tie's got gravy on it, doc.|It had to happen! It wants to be loved!
+silent|Winner, winner, quiet dinner.|
+threeman|They're all huntin' ya, son. Eat first.|
+headhugger|Is that thing breaded?|Hrrrk!
+@conqueror The Conqueror
+mrx|You gave me my orders once.|I gave you... a title. A name was... not a-vailable.
+grape|You smile at me. Is it for the picture?|This one's just for you, big guy. Have a grape.
+drool|It burns. I feel something. Thank you.|Aw! Okay, that one's on the house!
+keliver|Your tie. Someone gave it to you?|My mother! Would you like one? I have a spare!
+silent|He does not speak. Still, he stayed.|
+threeman|They hunt you. I would be glad to be looked for.|
+headhugger|Something holds you. You are lucky.|Mrrrgh.
+@mrx Mr X
+grape|An effer-vescent... in-dulgence, Miss Vina.|Is that a yes? I'm writing down yes!
+drool|I must regret-fully... with-draw from the tasting.|He's scared! The scary one is scared!
+keliver|The tie, Doctor, was... never author-ized.|Nor was the lab coat! I'm a rebel!
+silent|One of yours is... late. The other one... is ex-pected.|
+threeman|We shall both pre-tend... that this is... a game of cards.|
+headhugger|A regrettable... attach-ment. Do... carry on.|Uuuuuh.
+@grape Vina
+drool|Hot stuff! Still burning mouths?|Purple stuff! Still putting them out?
+keliver|Can I print grapes on that tie?|Print them LARGE, dear lady!
+silent|I'll slip a straw under the visor. Trust me.|
+threeman|You'd sell a million cans if you said ONE word!|
+headhugger|Does it want a sip? Do they sip?|Hhhnnn.
+@drool Blaze
+keliver|One drop on that tie, doc?|It hissed! It LIKED it!
+silent|That suit's rated for hot stuff, right? Open up!|
+threeman|Blink twice if it's spicy. Blink once. Blink?|
+headhugger|I bet it lets go if I open the bottle.|HRRRNNGH!
+@keliver Dr. Keliver
+silent|Is that my colleague in there? Knock once!|
+threeman|Ten years! Say one thing about the tie! One!|
+headhugger|Oh dear. That one's from my laboratory.|Mrrrrn.
