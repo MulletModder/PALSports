@@ -21,6 +21,10 @@ You need a 3DS with custom firmware and Wi-Fi. In FBI, choose Remote Install, th
 
 Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/install/PALSports.cia), copy it to the SD card and install it with FBI. Installing over an older version keeps your PALs and prizes. No sound? Dump the sound file once: hold L + D-Pad Down, press Select, then Miscellaneous options, Dump DSP firmware.
 
+**With Universal-Updater:** open Settings, then Select UniStore, press the + and scan this code. It adds a store with PAL Sports, Counter Force, Left2Extract, Mii-dia Center and the Hotstick remote, and shows when one of them has an update.
+
+<img src="docs/universal-updater-qr.png" width="240" alt="QR code that adds the MulletModder store to Universal-Updater">
+
 [How to play](HOW_TO_PLAY.txt)
 
 ## Screenshots
@@ -30,6 +34,12 @@ Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/instal
 | ![Tennis](docs/tennis.png) | ![Baseball](docs/baseball.png) | ![Bowling](docs/bowling.png) | ![Golf](docs/golf.png) |
 | **Boxing** | **Basketball** | **Ping pong** | **Pool** |
 | ![Boxing](docs/boxing.png) | ![Basketball](docs/basketball.png) | ![Ping pong](docs/ping_pong.png) | ![Pool](docs/pool.png) |
+
+**New in v0.6: beer pong rebuilt, Mr X behind the bar, and any PAL in every seat at the poker table**
+
+| Beer pong | Mr X | Poker |
+|:-:|:-:|:-:|
+| ![Beer pong](docs/beer_pong.png) | ![Mr X behind the bar](docs/mr_x_bar.png) | ![Two PALs talking at the poker table](docs/poker.png) |
 
 **The club house**
 

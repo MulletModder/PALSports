@@ -1,0 +1,342 @@
+{
+ "storeInfo": {
+  "title": "MulletModder",
+  "author": "MulletModder",
+  "description": "PAL Sports, Counter Force and more homebrew for the Nintendo 3DS.",
+  "version": 3,
+  "revision": 1,
+  "file": "mulletmodder.unistore",
+  "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/mulletmodder.unistore",
+  "infoURL": "https://github.com/MulletModder/PALSports",
+  "sheet": [
+   "mulletmodder.t3x"
+  ],
+  "sheetURL": [
+   "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/mulletmodder.t3x"
+  ],
+  "bg_index": -1,
+  "bg_sheet": -1
+ },
+ "storeContent": [
+  {
+   "info": {
+    "title": "PAL Sports",
+    "author": "MulletModder",
+    "description": "Six sports and seven club house games starring PALs that you make yourself. Two players over Wi-Fi or online.",
+    "category": [
+     "game"
+    ],
+    "console": [
+     "3DS"
+    ],
+    "color": "#1f8f8a",
+    "icon_index": 0,
+    "sheet_index": 0,
+    "version": "0.6",
+    "title_ids": [
+     1006625
+    ],
+    "installed_files": [],
+    "license": "agpl-3.0",
+    "llm_generation": "yes",
+    "stars": 0,
+    "last_updated": "2026-12-31 at 11:20 (UTC)",
+    "preinstall_message": "",
+    "releasenotes": "- Beer pong rebuilt from scratch\n- Mr X deals special items behind the bar\n- Pick any PAL for every seat at the poker table\n- Over 600 exchanges between different kinds of PALs\n- Better pictures and calmer cameras in all 13 games\n\nOnline play needs the same version on both consoles.",
+    "screenshots": [
+     {
+      "description": "Tennis",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/tennis.png"
+     },
+     {
+      "description": "Boxing",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/boxing.png"
+     },
+     {
+      "description": "Golf",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/golf.png"
+     },
+     {
+      "description": "Basketball",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/basketball.png"
+     },
+     {
+      "description": "Poker",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/poker.png"
+     },
+     {
+      "description": "Beer pong",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/beer_pong.png"
+     },
+     {
+      "description": "Mr X at the bar",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/mr_x_bar.png"
+     }
+    ],
+    "wiki": "https://github.com/MulletModder/PALSports"
+   },
+   "PALSports.cia": {
+    "size": "46 MiB",
+    "script": [
+     {
+      "type": "downloadFile",
+      "file": "https://raw.githubusercontent.com/MulletModder/PALSports/install/PALSports.cia",
+      "output": "/PALSports.cia"
+     },
+     {
+      "type": "installCia",
+      "file": "/PALSports.cia"
+     },
+     {
+      "type": "deleteFile",
+      "file": "/PALSports.cia"
+     }
+    ]
+   }
+  },
+  {
+   "info": {
+    "title": "Counter Force",
+    "author": "MulletModder",
+    "description": "Round-based team shooter, 5 on 5. One team plants the bomb, the other stops it, with bots or with friends online.",
+    "category": [
+     "game"
+    ],
+    "console": [
+     "3DS"
+    ],
+    "color": "#5a5d61",
+    "icon_index": 1,
+    "sheet_index": 0,
+    "version": "0.5.1",
+    "title_ids": [
+     1006187
+    ],
+    "installed_files": [],
+    "license": "",
+    "llm_generation": "yes",
+    "stars": 0,
+    "last_updated": "2026-12-30 at 10:21 (UTC)",
+    "preinstall_message": "",
+    "releasenotes": "",
+    "screenshots": [
+     {
+      "description": "A match",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-match.png"
+     },
+     {
+      "description": "Bomb planted",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-planted.png"
+     },
+     {
+      "description": "Shop",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-shop.png"
+     },
+     {
+      "description": "PAL maker",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-pal-maker.png"
+     },
+     {
+      "description": "Online room",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-online-room.png"
+     },
+     {
+      "description": "Team",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-team.png"
+     }
+    ],
+    "wiki": "https://github.com/MulletModder/CF"
+   },
+   "CounterForce.cia": {
+    "size": "9 MiB",
+    "script": [
+     {
+      "type": "downloadFile",
+      "file": "https://raw.githubusercontent.com/MulletModder/CF/install/CounterForce.cia",
+      "output": "/CounterForce.cia"
+     },
+     {
+      "type": "installCia",
+      "file": "/CounterForce.cia"
+     },
+     {
+      "type": "deleteFile",
+      "file": "/CounterForce.cia"
+     }
+    ]
+   }
+  },
+  {
+   "info": {
+    "title": "Left2Extract",
+    "author": "JCSuperstud",
+    "description": "Isometric zombie shooter with low-poly art, an AI director, co-op and a banjo soundtrack. Fan-made.",
+    "category": [
+     "game"
+    ],
+    "console": [
+     "3DS"
+    ],
+    "color": "#7a1714",
+    "icon_index": 2,
+    "sheet_index": 0,
+    "version": "3.8.1",
+    "title_ids": [
+     1003041
+    ],
+    "installed_files": [],
+    "license": "mit",
+    "llm_generation": "yes",
+    "stars": 0,
+    "last_updated": "2026-12-29 at 22:57 (UTC)",
+    "preinstall_message": "",
+    "releasenotes": "",
+    "screenshots": [
+     {
+      "description": "The Maul",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/l2e-maul.png"
+     }
+    ],
+    "wiki": "https://github.com/MulletModder/Left2Extract"
+   },
+   "Left2Extract.cia": {
+    "size": "35 MiB",
+    "script": [
+     {
+      "type": "downloadFile",
+      "file": "https://raw.githubusercontent.com/MulletModder/Left2Extract/main/dist/Left2Extract.cia",
+      "output": "/Left2Extract.cia"
+     },
+     {
+      "type": "installCia",
+      "file": "/Left2Extract.cia"
+     },
+     {
+      "type": "deleteFile",
+      "file": "/Left2Extract.cia"
+     }
+    ]
+   }
+  },
+  {
+   "info": {
+    "title": "Mii-dia Center",
+    "author": "MulletModder",
+    "description": "Books, comics, films and music in a revolving 3D room. Send files from a phone or PC browser.",
+    "category": [
+     "media"
+    ],
+    "console": [
+     "3DS"
+    ],
+    "color": "#2f7fa8",
+    "icon_index": 3,
+    "sheet_index": 0,
+    "version": "1.6.0",
+    "title_ids": [
+     1002810
+    ],
+    "installed_files": [],
+    "license": "agpl-3.0",
+    "llm_generation": "yes",
+    "stars": 0,
+    "last_updated": "2026-12-30 at 03:46 (UTC)",
+    "preinstall_message": "",
+    "releasenotes": "",
+    "screenshots": [
+     {
+      "description": "Bookshelf",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/mdc-shelf.png"
+     },
+     {
+      "description": "TV",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/mdc-tv.png"
+     },
+     {
+      "description": "Pool",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/mdc-pool.png"
+     },
+     {
+      "description": "Receiving files",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/mdc-receive.png"
+     }
+    ],
+    "wiki": "https://github.com/MulletModder/MiidiaCenter"
+   },
+   "MiidiaCenter.cia": {
+    "size": "33 MiB",
+    "script": [
+     {
+      "type": "downloadFile",
+      "file": "https://raw.githubusercontent.com/MulletModder/MiidiaCenter/install/MiidiaCenter.cia",
+      "output": "/MiidiaCenter.cia"
+     },
+     {
+      "type": "installCia",
+      "file": "/MiidiaCenter.cia"
+     },
+     {
+      "type": "deleteFile",
+      "file": "/MiidiaCenter.cia"
+     }
+    ]
+   }
+  },
+  {
+   "info": {
+    "title": "Hotstick 3DS Remote",
+    "author": "MulletModder",
+    "description": "Control an Amazon Fire TV and see its screen on the 3DS.",
+    "category": [
+     "utility"
+    ],
+    "console": [
+     "3DS"
+    ],
+    "color": "#3a3a3a",
+    "icon_index": 4,
+    "sheet_index": 0,
+    "version": "1.2.1",
+    "title_ids": [
+     1015585
+    ],
+    "installed_files": [],
+    "license": "mit",
+    "llm_generation": "yes",
+    "stars": 0,
+    "last_updated": "2026-12-30 at 03:47 (UTC)",
+    "preinstall_message": "",
+    "releasenotes": "",
+    "screenshots": [
+     {
+      "description": "Remote",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/hot-remote.png"
+     },
+     {
+      "description": "Watching the TV",
+      "url": "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/hot-watch.png"
+     }
+    ],
+    "wiki": "https://github.com/MulletModder/FireTVRemote3DS"
+   },
+   "hotstick.cia": {
+    "size": "945 KiB",
+    "script": [
+     {
+      "type": "downloadFile",
+      "file": "https://raw.githubusercontent.com/MulletModder/FireTVRemote3DS/install/hotstick.cia",
+      "output": "/hotstick.cia"
+     },
+     {
+      "type": "installCia",
+      "file": "/hotstick.cia"
+     },
+     {
+      "type": "deleteFile",
+      "file": "/hotstick.cia"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "revision": 1,
+ "apps": [
+  {
+   "title": "PAL Sports",
+   "file": "PALSports.cia",
+   "url": "https://raw.githubusercontent.com/MulletModder/PALSports/install/PALSports.cia",
+   "repo": "PALSports",
+   "version": "0.6",
+   "author": "MulletModder",
+   "category": [
+    "game"
+   ],
+   "color": "#1f8f8a",
+   "uid": 1006625,
+   "license": "agpl-3.0",
+   "description": "Six sports and seven club house games starring PALs that you make yourself. Two players over Wi-Fi or online.",
+   "notes": "- Beer pong rebuilt from scratch\n- Mr X deals special items behind the bar\n- Pick any PAL for every seat at the poker table\n- Over 600 exchanges between different kinds of PALs\n- Better pictures and calmer cameras in all 13 games\n\nOnline play needs the same version on both consoles.",
+   "shots": [
+    [
+     "Tennis",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/tennis.png"
+    ],
+    [
+     "Boxing",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/boxing.png"
+    ],
+    [
+     "Golf",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/golf.png"
+    ],
+    [
+     "Basketball",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/basketball.png"
+    ],
+    [
+     "Poker",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/poker.png"
+    ],
+    [
+     "Beer pong",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/beer_pong.png"
+    ],
+    [
+     "Mr X at the bar",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/mr_x_bar.png"
+    ]
+   ],
+   "updated": "2026-12-31 at 11:20"
+  },
+  {
+   "title": "Counter Force",
+   "file": "CounterForce.cia",
+   "url": "https://raw.githubusercontent.com/MulletModder/CF/install/CounterForce.cia",
+   "repo": "CF",
+   "version": "0.5.1",
+   "author": "MulletModder",
+   "category": [
+    "game"
+   ],
+   "color": "#5a5d61",
+   "uid": 1006187,
+   "license": "",
+   "description": "Round-based team shooter, 5 on 5. One team plants the bomb, the other stops it, with bots or with friends online.",
+   "notes": "",
+   "shots": [
+    [
+     "A match",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-match.png"
+    ],
+    [
+     "Bomb planted",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-planted.png"
+    ],
+    [
+     "Shop",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-shop.png"
+    ],
+    [
+     "PAL maker",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-pal-maker.png"
+    ],
+    [
+     "Online room",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-online-room.png"
+    ],
+    [
+     "Team",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/cf-team.png"
+    ]
+   ],
+   "updated": "2026-12-30 at 10:21"
+  },
+  {
+   "title": "Left2Extract",
+   "file": "Left2Extract.cia",
+   "url": "https://raw.githubusercontent.com/MulletModder/Left2Extract/main/dist/Left2Extract.cia",
+   "repo": "Left2Extract",
+   "version": "3.8.1",
+   "author": "JCSuperstud",
+   "category": [
+    "game"
+   ],
+   "color": "#7a1714",
+   "uid": 1003041,
+   "license": "mit",
+   "description": "Isometric zombie shooter with low-poly art, an AI director, co-op and a banjo soundtrack. Fan-made.",
+   "notes": "",
+   "shots": [
+    [
+     "The Maul",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/l2e-maul.png"
+    ]
+   ],
+   "updated": "2026-12-29 at 22:57"
+  },
+  {
+   "title": "Mii-dia Center",
+   "file": "MiidiaCenter.cia",
+   "url": "https://raw.githubusercontent.com/MulletModder/MiidiaCenter/install/MiidiaCenter.cia",
+   "repo": "MiidiaCenter",
+   "version": "1.6.0",
+   "author": "MulletModder",
+   "category": [
+    "media"
+   ],
+   "color": "#2f7fa8",
+   "uid": 1002810,
+   "license": "agpl-3.0",
+   "description": "Books, comics, films and music in a revolving 3D room. Send files from a phone or PC browser.",
+   "notes": "",
+   "shots": [
+    [
+     "Bookshelf",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/mdc-shelf.png"
+    ],
+    [
+     "TV",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/mdc-tv.png"
+    ],
+    [
+     "Pool",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/mdc-pool.png"
+    ],
+    [
+     "Receiving files",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/mdc-receive.png"
+    ]
+   ],
+   "updated": "2026-12-30 at 03:46"
+  },
+  {
+   "title": "Hotstick 3DS Remote",
+   "file": "hotstick.cia",
+   "url": "https://raw.githubusercontent.com/MulletModder/FireTVRemote3DS/install/hotstick.cia",
+   "repo": "FireTVRemote3DS",
+   "version": "1.2.1",
+   "author": "MulletModder",
+   "category": [
+    "utility"
+   ],
+   "color": "#3a3a3a",
+   "uid": 1015585,
+   "license": "mit",
+   "description": "Control an Amazon Fire TV and see its screen on the 3DS.",
+   "notes": "",
+   "shots": [
+    [
+     "Remote",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/hot-remote.png"
+    ],
+    [
+     "Watching the TV",
+     "https://raw.githubusercontent.com/MulletModder/PALSports/main/unistore/shots/hot-watch.png"
+    ]
+   ],
+   "updated": "2026-12-30 at 03:47"
+  }
+ ]
+}
