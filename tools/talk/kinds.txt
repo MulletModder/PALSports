@@ -1,0 +1,276 @@
+@philtrumite Philtrumites
+arrive|Stand ready for my arrival.|Stand ready for my arrival.|Kneel, or at least look up.
+start|Your planet calls this a sport? Adorable.|I was sent to conquer. This is my warm-up.|Humans. So small. So clean-lipped.|My mustache has beaten stronger than you.|Hold still, human. This will be brief.
+good|Predictable, human.|Weak. Like your upper lip.|On my world, infants do that.|You bleed effort and nothing else.|Was that resistance? I felt nothing.|Your whole species just sighed.
+bad|A rounding error.|You will not speak of this.|Luck. The weapon of humans.|I allowed that. For research.|Impossible. I shall report this planet.|My mustache... twitched.
+idle|The empire counts on this game. It counts higher than you.|Your moon is in my way.|A bare lip is a white flag.|I have crossed stars with better manners than yours.|Do humans always smell of snacks?|We do not smile. We conquer.
+win|As it was written, on my lip.|Your planet is now a parking lot.|Tell the others. If you are allowed to speak.
+lose|The empire will hear a different story.|You fight well, for something so soft.|This leaves a mark. We will return.
+greet|You may address my mustache.|Step back, human. I am hovering.|I did not come here to make friends. Or eye contact.|Your club house will make a fine outpost.
+@italian Overalls
+arrive|Mamma mia, what a pipe!|Here I am! Mind the drip!|Ciao, ciao! Who called a plumber?
+start|Okey dokey, let's play, my friend!|First we play, then we eat. Capisce?|My nonna plays this with one hand and a ladle.|I fix the sink, then I fix you. With love!
+good|Bellissimo!|Perfetto! Like the sauce on a Sunday!|That's a-right!|Kiss the chef, and also the plumber!|Mamma, are you watching?
+bad|Mamma mia!|Ay ay ay! My poor overalls!|You break my heart like dry spaghetti!|Madonna, what a leak!|No, no, no! Not the good wrench!
+idle|You never snap the spaghetti. Never.|I have been down pipes you would not believe.|Cappuccino after noon? Who raised you?|My cap has my letter, so I know which one is me.|A little olive oil fixes most things. Not the boiler.|Every castle I visit, always the wrong castle.
+win|Fantastico! Pasta for everybody!|Bravo me! You also, a little.
+lose|Bravo, bravo! You come for dinner, eh?|I lose the game, but never the appetite.
+greet|Ciao, {you}! You look thin. Eat!|Your sink, is it dripping? I hear it from here.|I jump on things for a living. Is a long story.|Beautiful place! Terrible pipes.
+@headhugger Headhuggers
+arrive|Hhhrrrnnn...|Uuuuhhh...
+any|Hhhrrnnngh.|Uuuuugh...|Mrrrrgh.|Nnnnghhh!|Hrrrk.|Blurrrgh.|Uhhhnn... uhhh.|Grrrnnnh...
+@tycoon Tycoon
+arrive|Keep the change. All of it.|Do watch the shoes, they're a down payment.
+start|I bought this place during breakfast.|Shall we say a small wager? A yacht?|I pay people to lose. You're doing it for free!
+good|Money well spent.|Cha-ching, darling.|That's what we call a dividend.|I own that sound, you know.
+bad|I'll simply buy that point back.|Put it on my tab.|My accountant will be furious.|A tax write-off, nothing more.
+idle|My other suit is also gold.|I once tipped a waiter an island.|Is this chair real leather? Is that wall?|Time is money, and I have both.
+win|Success! Somebody frame me.|To the winner goes everything. As usual.
+lose|Name your price for a rematch.|How refreshing. I've never had one of those before.
+@skeleton Skeleton
+arrive|Don't get up. I already did.|Rattle, rattle. It's showtime.
+start|I've got a bone to pick with you.|No guts, some glory.|I'm dead serious about this one.
+good|Tibia honest, that was great.|Felt that in my bones!|Humerus, isn't it?|That one tickled my ribs.
+bad|That goes right through me.|My heart isn't in it. Or anywhere.|Oh, my aching everything.|I lost my nerve ages ago.
+idle|I'm on a diet. It worked.|Milk is my favorite drink. For obvious reasons.|I'd tell you a secret, but I can't keep one in.|Winter gets into places you wouldn't believe.
+win|Dead easy.|I won! Hold me, I may fall apart.
+lose|I'm shattered. Hand me that rib.|Well, I've been through worse.
+@astronaut Astronaut
+arrive|Touchdown! The PAL has landed.|Houston who? I parked right here.
+start|T minus three, two, one, play.|Gravity. We meet again.|One small game for a PAL.
+good|We have liftoff!|Textbook orbit.|All systems are go!|Straight into the stratosphere.
+bad|Mission control, we have a situation.|I'm still not used to things coming down.|Abort! Abort!|That one burned up on reentry.
+idle|Up there, soup is a hobby.|I haven't scratched my nose since Tuesday.|From orbit, this club looks closed.|My lunch comes in a tube. It's all right.
+win|Mission complete. Splashdown!|Put a flag in it.
+lose|Back to training. The spinny kind.|Roger that. You win. Over.
+@hero Superhero
+arrive|Fear not! I brought my own cape!|Did somebody shout? No? I'm here anyway!
+start|Justice never warms up!|With great snacks comes great energy!|Stand back, citizen. Actually, stand there.
+good|Pow! Right in the scoreboard!|Another win for the good guys!|My cape did most of that.|All in a day's work!
+bad|My one weakness! That thing you did!|Curses! No, wait, the villain says that.|My cape was in my eyes!|Even heroes stub a toe.
+idle|My secret identity is a different hat.|I rescued a cat today. It wasn't stuck. It is now.|The costume is dry clean only.|Nobody ever asks who washes the cape.
+win|The city sleeps safely tonight!|Victory! Cue the music!
+lose|You have won this battle, worthy citizen.|I'll be back in the sequel!
+@banana Banana
+arrive|Peel the excitement!|I came with my bunch. They're parking.
+start|Let's split.|I'm ripe for this.|Orange you glad to see me? Wrong fruit. Still.
+good|That's bananas!|Slipped right past you!|Sweet, with a hint of potassium.|I find that very a-peeling.
+bad|I've gone soft.|That left a brown spot.|I slipped on a relative.|Bruised again.
+idle|People keep asking to use me as a phone.|I have about four good days left.|Never trust a smoothie.|My family tree is technically an herb.
+win|Top banana!|Best of the bunch!
+lose|I'm bread now.|Put me in the bowl. I'm done.
+@disco Disco
+arrive|Lights! Somebody find my light!|The night is young, and so are my shoes.
+start|Can you feel the floor? It feels you.|Let's hustle, baby.|I only play on the beat.
+good|Groovy!|Smooth as a mirror ball.|Now that has rhythm!|Shake it, don't break it!
+bad|You're off beat, baby. Or am I?|My platform shoes betrayed me.|That was a needle scratch.|The groove! It's gone!
+idle|I sleep under a very small mirror ball.|These trousers have their own weather.|Saturday starts on Thursday.|Every floor is a dance floor if you commit.
+win|Boogie wins! Everybody spin!|Last dance, and it's mine.
+lose|You've got the fever, baby.|I'll strut it off.
+@knight Knight
+arrive|Hark! Who left a horse this small?|I come in armor and in peace. Mostly armor.
+start|En garde! No? Wrong sport?|By my rusty knee, let us begin!|I challenge thee, {you}!
+good|A mighty blow!|Huzzah!|For the realm! And for the snacks!|Thou shouldst have ducked.
+bad|'Tis but a dent.|My visor fell shut!|Curse this creaky elbow!|Foul sorcery!
+idle|It takes me an hour to sit down.|I sneezed in here once. Never again.|The dragon was more of a lizard, to be honest.|Has anyone an oil can?
+win|Sound the trumpets! Clank with me!|Songs shall be sung, mostly by me.
+lose|I yield, noble {you}.|Well fought. Pray, help me up.
+@hotdog Hot dog
+arrive|Get 'em while I'm hot!|Coming through, extra mustard!
+start|I'm on a roll.|Let's be frank. I'm Frank.|Hold the onions. I mean it.
+good|Relish that one!|Now we're cooking!|That cut the mustard!|Hot, hot, hot!
+bad|Oh, that's the wurst.|I'm in a pickle.|Well, that's just sauerkraut.|Somebody dropped me!
+idle|I'm not a sandwich. Don't start.|Please stop asking what's in me.|I get nervous around barbecues.|Ballparks are a very emotional place for me.
+win|Winner, wiener!|Top dog!
+lose|I got grilled.|You can have a bite. A small one.
+@counterforce Counter Force soldiers
+arrive|Counter Force, moving in!|Go, go, go! Mind the chickens!
+start|Buy your gear. Clock's running.|Last week we held the bomb site. Today, this.|I brought the M24. They made me leave it outside.|Two minutes on the clock. Seen this before.
+good|Site's clear!|Clean shot, no scope.|Defused. Next!|That's how the Infidels hold a door.|Good round. Save your money.
+bad|They're planting! They're planting!|I checked that corner. Twice.|Man down! It's me.|I should have bought the armor.|Flanked again. Always the crates.
+idle|It's always behind the crates.|I got a gold skin out of a crate once. For a knife. Still.|Insurgents plant, Infidels defuse. I mostly run.|Leave the chickens alone. That's an order.|Red wire, blue wire. I close my eyes and hum.|I hear that beeping in my sleep.
+win|Bomb has been defused. You too.|Round won. Switch sides?
+lose|We lost the round, not the match. Wait.|They got the bomb down. Good game, {you}.
+greet|You hear ticking? No? Good. Carry on.|Counter Force, off duty. Where do they keep the chickens?|Stay off the middle. Somebody's always watching the middle.
+@left2extract Left2Extract survivors
+arrive|Is it safe down there? Is it ever?|Rope's down! Move before they hear us!
+start|After the horde, this is a holiday.|I've outrun worse than you. They were dead.|Quiet. No, really, listen. Okay, play.|I haven't slept since The Maul.
+good|One down, a few thousand to go.|Head shot! Sorry, habit.|That's how you leave a mall alive.|Keep moving, keep breathing!
+bad|They're coming through the doors!|I'm out! Cover me!|Should have saved a medkit for that.|Bitten. Figure of speech. I hope.|Horde! Horde!
+idle|We waited for that helicopter for an hour. An hour.|Never go back for the vending machine.|If it moans, it isn't the plumbing.|The Maul had great parking before the zombies.|I still check the closets.|You learn who your friends are at the extraction point.
+win|Made it to the chopper!|Survived. That's all I ever ask.
+lose|Go on without me.|You'd last in a horde. That's a compliment.
+greet|You're not coughing, are you?|Doors, windows, exits. Okay. Hello.|If the helicopter comes, don't wait for the others.
+@viking Vikings
+arrive|LAND! And furniture!|Row, row, row! We're here!
+start|By my beard, a worthy foe!|Today we feast or we sulk!|Odin watches! Try to look tall!
+good|SKÅL!|To the mead hall with that one!|Thunder! That was thunder!|Write that in the saga!|My axe would be proud, if they'd let me bring it!
+bad|By the frozen toes of my uncle!|The gods are laughing. I can hear it.|My helmet slipped! Horns are a mistake!|That'll be a very short verse.
+idle|I raided a village once. Lovely people. We exchange recipes.|The horns are for hanging up mittens.|A longship has no toilet. People never ask.|My beard is older than this building.|We navigate by the stars and by shouting.
+win|VICTORY! Bring me a fish!|Tonight they sing of me! Loudly and badly!
+lose|A fine defeat! I'll tell it as a win!|You'd make a good viking. Can you row?
+greet|HAIL, {you}! Am I too loud? GOOD!|Is that your ship outside? It is now.|Where does one keep the mead?
+@cowboy Cowboys
+arrive|Whoa there, girl. We're here.|Howdy. This the place?
+start|This town ain't big enough for two scores.|Saddle up, partner.|I reckon we'll see what you're made of.|High noon. Somewhere, anyhow.
+good|Yee-haw!|Slicker than a greased saddle.|Quickest hand in the county.|Rope it, brand it, ship it.|Well, that dog'll hunt.
+bad|Well, butter my boots.|Dagnabbit!|Thrown clean off the horse.|That there's a tumbleweed of a play.|I've seen better aim from the cactus.
+idle|My horse is the brains of the outfit.|Coffee ought to float a horseshoe.|Ain't rained since I bought this hat.|Best thing for a man's thoughts is a long fence.|Never squat with your spurs on.
+win|And that's all she wrote.|I'll be ridin' off now. Sunset's at eight.
+lose|I tip my hat to you, {you}.|Shot down fair and square.
+greet|Howdy, {you}. Mind the horse.|Evenin'. You ain't from the ranch, are you?|Folks 'round here call me trouble. Also late.
+@pirate Pirates
+arrive|Fire! And that's me!|Avast! Did I land it?
+start|Yer about to walk the plank, {you}!|Arrr. Which way be the fun?|I smell treasure. Or lunch.
+good|Yo ho ho!|X marks that spot!|Shiver me timbers, I'm good!|Straight in the treasure chest!
+bad|Blimey! Me good eye!|Blow me down!|We're takin' on water!|Curse ye and yer parrot!
+idle|The parrot does me taxes.|I buried a treasure and lost the map. Then the island.|Scurvy's no joke. Eat a lime.|It be a rental ship. Don't tell the crew.
+win|The booty be mine!|Hoist me colors, lads!
+lose|Marooned again.|Ye've earned yer grog, matey.
+@wizard Wizards
+arrive|Poof! It never gets old.|I meant to appear exactly there.
+start|I foresaw this match. It was longer.|Pick a card. No, wrong evening.|Prepare to be mildly enchanted!
+good|Abracadabra!|Behold! Physics, but rude!|The stars told me. So did you.|It's not a trick if you practice!
+bad|My wand is on backwards.|Who touched my potion?|Hocus... oh, no.|I turned the wrong thing into a frog.
+idle|My beard is mostly for storage.|The frog in my pocket used to be my landlord.|I read minds. Yours is humming.|A wizard's staff is his least lazy friend.
+win|As the prophecy vaguely said!|And for my next trick, dinner!
+lose|I'll vanish now. Look over there!|Magic is having a day off.
+@ninja Ninjas
+arrive|You didn't see that.|I've been here for an hour.
+start|...|The wind says you'll lose.|Listen. That's me being quiet.
+good|Silent. Swift. Smug.|You blinked.|Like smoke.|The shadow scores.
+bad|...ow.|A leaf distracted me.|My sensei must not hear of this.|I meant to be seen.
+idle|I can't find my own shoes. That's how good I am.|I nap on ceilings.|Everyone notices the outfit. That's the flaw.|Sneaking and snacking are one art.
+win|It was over before it began.|(bows, vanishes, comes back for the hat)
+lose|You have learned well.|I was never here.
+@chef Chefs
+arrive|Dinner is served!|Mind your heads, hot bucket!
+start|First, we preheat the rival.|Knives stay in the kitchen. Regrettably.|Who's hungry for defeat?
+good|Chef's kiss!|Seasoned to perfection!|Order up!|Crispy outside, humble inside.
+bad|It's burnt!|Raw! That was raw!|I dropped the souffle.|Too much salt. In me.
+idle|Never trust a chef with a clean apron.|The soup of the day is yesterday.|Butter is a love language.|I yell because the oven doesn't listen.
+win|Compliments to me!|That's how the cookie crumbles.
+lose|I've been roasted.|Send my regrets to the kitchen.
+@detective Detectives
+arrive|The smoke is for atmosphere.|Nobody leave the room.
+start|I've studied your footprints. Size: nervous.|The rival did it. I'll fill in the rest.|Elementary, my dear {you}.
+good|Case closed.|Exhibit A!|I had a hunch. It was right.|The evidence speaks for itself.
+bad|A red herring!|I've been framed!|Somebody tampered with my luck.|The plot thickens. Unfortunately.
+idle|It's never the butler. He's exhausted.|I talk to myself in black and white.|There's jam on your sleeve. Interesting.|Every case starts with a sandwich.
+win|And that's how I solved you.|The culprit was talent. Mine.
+lose|You were the winner all along!|I'll need to question my knees.
+@jester Jesters
+arrive|Honk honk! Make way for nonsense!|I jingle, therefore I am!
+start|Shall I lose funny or win funny?|Two fools walk onto a court...|Your move, your majesty!
+good|Jingle all the way!|Ta-daaa!|Laugh now, please!|I slipped. Upward!
+bad|Boo! Oh, that's for me.|The bells jinxed it!|I meant to do that. Poorly.|Tough crowd!
+idle|I got fired by a king for a pun. Worth it.|These shoes curl by themselves.|I juggle bills now. Electric, mostly.|My hat has a hat.
+win|Who's the fool now? Still me! But a winner!|Bow, bow, pratfall, bow!
+lose|The joke's on me. As billed.|I laughed, I cried, I lost.
+@surfer Surfers
+arrive|Whoa. Gnarly landing.|Duuude. Solid ground.
+start|Surf's up, {you}.|Go with the flow, dude.|I packed sunscreen and no plan.
+good|Totally tubular!|Rode that one all the way in!|Righteous!|Smooth like wax, bro.
+bad|Wipeout!|Bummer, dude.|Got sand in it.|That wave was not my wave.
+idle|My watch just says beach.|Sharks are chill. It's jellyfish you talk to politely.|I had a job once. It was cloudy.|There's a whole towel in this hat.
+win|Epic, dude. Hugs?|Best wave of the day!
+lose|No worries. The ocean's still there.|You ripped, {you}.
+@angel Angels
+arrive|Be not afraid! It's only me.|I took the long way down.
+start|May the best soul win.|I'll be gentle. I have to be.|Bless your backhand.
+good|Heavenly!|It's a small miracle.|Thank you, choir!|Halo polished, aim polished.
+bad|Oh, my stars.|I shall forgive that by Friday.|My halo slipped!|Goodness gracious.
+idle|Harps go out of tune if you frown.|Clouds are damp. Nobody mentions it.|I'm on a break until the next good deed.|Someone up there likes you. It's Gary.
+win|I'll put in a good word for you.|Hallelujah! Ahem. Well played.
+lose|Your joy is my joy. Mostly.|Beautifully done, dear.
+@farmer Farmers
+arrive|Mornin'. Been up since four.|Hold still, Bessie. She's shy.
+start|You reap what you sow, {you}.|Let's get this in before the rain.|I've wrestled hogs harder than this.
+good|Ripe for the pickin'!|That's a bumper crop!|Straight as a furrow!|Moo. That's a compliment.
+bad|Well, there go the turnips.|Stepped right in it.|The rooster could have made that.|Frost got me again.
+idle|My tractor starts on the third kick and a prayer.|Pumpkins listen better than people.|You can't rush a tomato.|The scarecrow's getting better reviews than me.
+win|That's the harvest in!|Blue ribbon! Just like Bessie!
+lose|Good soil, bad season.|Take a pumpkin home with you.
+@fisher Fishers
+arrive|Shhh. You'll scare the floor.|Permission to come ashore?
+start|Patience, {you}. I've sat in rain for less.|Hook, line, and you.|I've got all day. And a thermos.
+good|Got a bite!|Reeled you right in.|A keeper!|Look at the size of that one!
+bad|It got away!|Tangled my own line again.|It was this big, I swear.|All I caught was a boot.
+idle|The one that got away sends postcards.|Fish don't care what time it is.|I named every worm. Hard mornings.|My hat isn't a real fish. We've discussed it.
+win|Catch of the day!|Stuffed and mounted, that one.
+lose|Throw me back, I'm undersized.|You've got a good cast, {you}.
+@lord Nobility
+arrive|One does not walk. One arrives.|Do have my horse brushed.
+start|Shall we? The tea is getting cold.|I was undefeated at boarding school. I owned the school.|Charmed. You may lose now.|My monocle is ready. Are you?
+good|Quite.|Rather splendid, if one says so oneself.|Jolly good. Mine, I mean.|Do fetch that, would you?
+bad|Good heavens!|My monocle! It fell in the tea!|How frightfully common.|One is not amused.
+idle|I wear the robe everywhere. Who'd dare mention it?|Father collected castles. I collect spoons.|The east wing is haunted. By relatives.|One simply cannot find good crumpets here.
+win|Breeding, dear {you}. And a very good robe.|Put it with the other trophies. In the shed.
+lose|Well played. I shall be sulking in the library.|You may keep the point. And a spoon.
+greet|Ah, {you}. Is that what people wear now?|Do come round for tea. Not today. Or this year.|You may admire the robe. Briefly.
+@kernel The Kernel
+arrive|Well, I do declare! It's supper time!|It's cluckin' good to see y'all!
+start|I've fried bigger birds than you, sugar.|Eleven secret moves, and you ain't gettin' a one.|Pull up a chair, child. This'll be quick and crispy.|My mama taught me two things: manners and breadin'.
+good|Napkins, y'all! You'll want napkins.|Golden brown, y'all!|That one was pressure cooked!|Bless your little heart.|Extra crispy!
+bad|Well, pluck my feathers!|Heavens to biscuits!|Somebody left the lid off the fryer!|Lord have gravy.|I say, I say, that was fowl!
+idle|The secret's in the kernel. That's corn, darlin'.|A bucket ain't just a bucket. It's a promise.|I haven't opened my eyes since the big fry of '62.|You can't trust a man who won't share his coleslaw.|Sweet tea first. Then war.
+win|Winner, winner. You know the rest, sugar.|Y'all come back now, you hear? With napkins.
+lose|Well, I'll be battered. You've earned the hat.|Take the chicken, child. Wear it proud.
+greet|Hungry, sugar?|You look like dark meat to me. That's a compliment.|Come closer. Closer. Biscuit?
+@cheerful Cheerful PALs
+start|Yay, it's you! This is the best day!|Let's have the most fun anybody ever had!
+good|Woo! Did you see that? You did! You were here!|High five! Air five! Any five!|I'm so happy for me!
+bad|Ooh, nice one! Do it again!|You're so good at this!|Oops! Still fun!
+idle|I like your shoes. And your face. And the floor!|Today I waved at a bus and it honked!|I made us friendship bracelets. Check your bag.
+win|We both win! But I win a bit more!|That was amazing! Again?
+lose|Congratulations! I'm clapping inside and outside!|You won! I knew you could!
+greet|{you}! Hi! Hi hi hi!|You came! I hoped you'd come!
+@grumpy Grumpy PALs
+start|Let's get this over with.|I was sitting down, you know.
+good|Hmph. Obviously.|Don't make it weird.|There. Can I go?
+bad|Oh, wonderful. Just wonderful.|I hate this. I hate that, too.|Typical.
+idle|It's too loud in here. You're too loud.|They changed the chairs. Nobody asked me.|Don't look at me. I'm not in the mood.
+win|I won. I'm furious about something else.|Good. Now go away.
+lose|Figures.|Happy? Somebody should be.
+greet|What.|You again.
+@shy Shy PALs
+start|Um. Hi. Is this okay?|Please don't look while I play.
+good|Oh! Sorry! I mean, yay?|Was that... me?|Eep.
+bad|That's fine. I'm fine. It's fine.|I'll just stand here.|Sorry. Was that my fault?
+idle|I practiced saying hello today. Hello.|I like the corner. It's a good corner.|You don't have to talk. It's nice like this.
+win|I won? Can we not tell anyone?|Oh wow. Oh no. Everyone's looking.
+lose|You were really good. Sorry I said it so quietly.|That's okay. I had fun. A little.
+greet|Oh! You're talking to me? On purpose?|H-hi, {you}.
+@braggy Show-offs
+start|You're lucky to see this in person.|I once won this asleep. Ask anyone.
+good|Too easy. Is it too easy?|Autographs after the match!|I even impress myself.
+bad|I let you have that one. For the fans.|The sun got jealous of me.|That doesn't count. I was posing.
+idle|I've got a trophy for best trophy shelf.|Some call me the greatest. I started it.|My reflection asked for a selfie.
+win|And the crowd goes wild! That's you. Go wild.|Add it to the legend.
+lose|You beat ME? Put that on your wall.|I'm retired. As of right now.
+greet|Yes, it's really me.|Take a picture. I'll hold it.
+@dreamy Dreamers
+start|Did you ever notice that nets are mostly holes?|Oh, are we playing? Lovely.
+good|It went where it wanted to go.|That one was shaped like a memory.|Did I do that? How nice.
+bad|I was listening to the lamp.|It's only gone if you stop thinking of it.|There was a very good cloud.
+idle|Where do echoes go when we leave?|I think the plants here know each other.|If you hum, the room hums back.
+win|Oh, it's over? I was just getting to the moon.|How pretty. The numbers like me.
+lose|You shone. Like a small, busy star.|Losing feels like Sunday evening.
+greet|Hello. I dreamt this bit.|You smell like a Tuesday.
+@brainy Clever clogs
+start|I've prepared a chart. You're the little line.|Statistically, somebody will win.
+good|As calculated.|Angles. It's always angles.|That was a textbook example. Chapter four.
+bad|An outlier. I shall exclude it.|My model didn't include you doing that.|Interesting. Annoying, but interesting.
+idle|A group of flamingos is called a flamboyance.|I alphabetized the snacks. You're welcome.|Technically, we're all falling very slowly.
+win|The hypothesis holds.|Results are conclusive. And flattering.
+lose|I'll need a larger sample. Rematch?|Fascinating. You defy my spreadsheet.
+greet|Did you know? You didn't. Sit down.|Ah, {you}. I have a question with nine parts.
+@conqueror The Conqueror
+arrive|Stand ready for my arrival.|Stand ready for my arrival.
+start|I hoped they would send somebody strong.|Give me a fight worth another scar.|Take your time. It is the last thing I will give you.|You have a name, {you}? Keep it. I never got one.|Stay a while. Nobody ever does.
+good|There it is. The sound of giving up.|My glove barely noticed.|Again. Slower, so you can enjoy it.|Do not leave yet. We were just talking.|This is what I am for. Only this.
+bad|YES! More! Do that again!|Finally! My good eye is watering.|Now I am awake.|I felt that. I had forgotten how.|Somebody who hits back. Is this friendship?
+idle|I was never given a name. Only a title.|Conqueror is not a name. It is a job.|My own people cross the hall when I come.|I asked for a name once. They gave me a planet.|So many worlds. Nobody ever waved.|They send me far away. I think they like it.|I eat alone. The chairs are afraid of me.|What is it like, when someone calls you by name?|Between the fights it is very, very quiet.|I practise small talk in the mirror. It loses.
+win|Another world, another silence.|You were almost company.|Get up. Please. I do not want to go back yet.|It is over already? It is always over already.
+lose|Ha! At last! Do not dare get weaker.|You won. Will you remember me, or only the title?|Take the scar. Then someone will carry it with me.|If I had a name, I would tell it to you now.
+greet|You came over here? On purpose?|Conqueror. No first name. No last name. Only that.|You may sit. No one has ever sat there.|Say something, {you}. Anything. It is so quiet.|You are standing where I land. Stay. It is fine.

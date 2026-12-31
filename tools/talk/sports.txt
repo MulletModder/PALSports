@@ -1,0 +1,430 @@
+# PAL Sports dialogue. One line per phrase, at most 79 characters.
+# [key] Sport | Situation | who speaks
+# {you} is the player's PAL, {rival} the other PAL, {n} a number, {name} whoever did it.
+[tennis.start] Tennis | Before the match | rival
+I stretched for an hour. My hamstring did not.
+My racket and I aren't speaking today.
+Nice shoes, {you}. Shame about the backhand.
+[tennis.good] Tennis | The rival wins a point | rival
+Straight off the strings!
+That one had my name on it. I signed it.
+You looked at it beautifully.
+Mind the fuzz.
+[tennis.bad] Tennis | You win a point | rival
+The sun was in my ears.
+That ball was out in my heart.
+Fine. I was letting it rest.
+My racket has a hole in it. Several, actually.
+[tennis.perfect] Tennis | Call: a perfectly timed shot | announcer
+Perfect!
+[tennis.fault] Tennis | Call: the first serve misses | announcer
+Fault! Second serve
+[pingpong.start] Ping pong | Before the match | rival
+I learned this in a basement. A fast one.
+Tiny ball. Huge feelings.
+[pingpong.good] Ping pong | The rival wins a point | rival
+Ping. Also pong.
+The table told me where you'd be.
+Did you hear it go by?
+[pingpong.bad] Ping pong | You win a point | rival
+It touched the edge. The edge of my patience.
+I blinked. That's on me.
+That ball owes me an apology.
+[baseball.start] Baseball | Before the first pitch | rival
+I can throw this through a sandwich.
+Swing early, swing late, swing home.
+[baseball.good] Baseball | You are out | rival
+Go sit with the sunflower seeds.
+The bench missed you.
+Three, two, gone.
+[baseball.bad] Baseball | You get a hit | rival
+That ball had a family!
+Somebody go fetch.
+I threw that one as a gift.
+[baseball.homerun] Baseball | You hit a home run | rival
+Is it still going?
+Tell that ball I said hi.
+Well, there goes the only good one.
+[baseball.call.homerun] Baseball | Call: home run | announcer
+HOME RUN!
+[baseball.call.walk] Baseball | Call: four balls | announcer
+Ball four! Take a walk
+[baseball.call.strikeout] Baseball | Call: strikeout | announcer
+Strike three! Out!
+[bowling.start] Bowling | Before the first ball | rival
+These shoes have seen things.
+The pins know me. They're nervous.
+[bowling.strike] Bowling | The rival rolls a strike | rival
+Ten little naps.
+Sweep the floor while you're down there!
+I aimed for the snack bar, honestly.
+[bowling.good] Bowling | The rival rolls well | rival
+Tidy. Like my sock drawer.
+I'll take it, and the nachos.
+[bowling.bad] Bowling | The rival rolls badly | rival
+The lane leans. Check it.
+That was a practice ball. They all are.
+My thumb wanted to stay.
+[bowling.youstrike] Bowling | You roll a strike | rival
+Those pins were paid to fall.
+Loud. Very loud. I'm not jealous.
+[bowling.call.strike] Bowling | Call: strike | announcer
+STRIKE!
+[bowling.call.spare] Bowling | Call: spare | announcer
+Spare!
+[bowling.call.gutter] Bowling | Call: gutter ball | announcer
+Gutter!
+[golf.start] Golf | On the first tee | rival
+Quiet, please. The grass is sleeping.
+I brought nine clubs and one idea.
+[golf.good] Golf | The rival plays a fine shot | rival
+Somebody frame that.
+Smooth as cold soup.
+[golf.bad] Golf | The rival plays a bad shot | rival
+A squirrel moved the course.
+I was aiming for that. In a way.
+The wind and I need to talk.
+[golf.water] Golf | A ball lands in the water | rival
+Fish need hobbies too.
+Splash. That's a technical term.
+[golf.putt] Golf | The rival sinks a putt | rival
+In you go, little friend.
+The hole looked hungry.
+[golf.call.nice] Golf | Call: a clean long shot | announcer
+Nice shot!
+[golf.call.ace] Golf | Call: hole in one | announcer
+HOLE IN ONE!
+[golf.call.water] Golf | Call: water | announcer
+In the water: one stroke more
+[boxing.start] Boxing | Before the bell | rival
+My gloves are full of bad news.
+I skipped breakfast for this. And lunch.
+You brought a face to a fist fight?
+I counted my teeth. You should too.
+[boxing.taunt] Boxing | The rival taunts you | rival
+Go on. Right on the nose. I dare you.
+My nap was tougher than you.
+Is that all? My aunt hits harder.
+Dance with me, {you}!
+[boxing.hurt] Boxing | The rival is dizzy | rival
+Which one of you is hitting me?
+I smell pancakes.
+Hold still, all three of you.
+[boxing.down] Boxing | You are knocked down | rival
+Comfy down there?
+I'll wait. I brought a book.
+[boxing.up] Boxing | The rival gets up again | rival
+I was looking for a contact lens.
+The floor and I had a meeting.
+[boxing.call.knock] Boxing | Call: the rival goes down | announcer
+Down goes the rival!
+[boxing.call.star] Boxing | Call: you earn a star | announcer
+Star!
+[boxing.call.tired] Boxing | Call: you run out of breath | announcer
+Out of breath!
+[basket.good] Basketball | The rivals score | rival
+Net's still warm.
+Put that on a cereal box.
+Gravity is a suggestion.
+[basket.bad] Basketball | You score | rival
+Who was guarding that? Oh. Me.
+The hoop moved. I saw it.
+Lucky. Loud, but lucky.
+[basket.block] Basketball | A shot is blocked | whoever blocked
+Return to sender!
+Not in my kitchen.
+[basket.steal] Basketball | The ball is stolen | whoever stole it
+Mine now. Thanks for carrying it.
+You weren't using this, right?
+[basket.call.fire] Basketball | Call: three in a row | announcer
+SCORCHING!
+[basket.call.heat] Basketball | Call: two in a row | announcer
+Heating up!
+[basket.call.block] Basketball | Call: blocked shot | announcer
+BLOCKED!
+[basket.call.dunk] Basketball | Call: a dunk | announcer
+SLAM!
+What a dunk!
+From the clouds!
+Goodnight!
+Rim rattler!
+Too easy!
+See you later, floor!
+[basket.call.three] Basketball | Call: a three | announcer
+From downtown!
+From the parking lot!
+From way out!
+Three! Count them!
+[basket.call.two] Basketball | Call: a two | announcer
+Swish!
+Bucket!
+Nothing but net!
+Smooth!
+Money!
+[holdem.start] Texas hold'em | When you sit down | rival
+{you}! We saved you the wobbly chair.
+Fresh chips! And {you} brought some too.
+[holdem.idle] Texas hold'em | Small talk between hands | rival
+My dentist plays better than this. And cheats less.
+Is this chair getting shorter, or is it me?
+I once bet a sandwich. Never again.
+Who put pineapple on the snack plate?
+Don't look at my face. Look at my chips.
+I can hear you thinking from here.
+My poker face is just my face.
+I came for the chips. The other chips.
+Somebody's shoes squeak when they bluff.
+If I win, I'm buying a boat. A small one.
+The jukebox owes me two dollars.
+I practiced all week against my cat.
+The cat won, by the way.
+Lucky socks: on. Luck: pending.
+I never bluff on a full stomach.
+These cards smell like barbecue.
+Last time we played, I lost my hat.
+I'd fold laundry before I'd fold this.
+Has anybody seen the beer pong ball?
+I had a plan. Then the cards came.
+You blink a lot for someone with nothing.
+My grandma taught me this game. She's banned here.
+I like this table. It's round. Very fair.
+Do I smell nachos?
+Quiet night at the bowling lanes, huh?
+I read a book about bluffing. It lied.
+I'm not nervous. My chair vibrates.
+One day they'll make a statue of this hand.
+[holdem.pair] Texas hold'em | Questions and replies: question | answer | two rivals
+Did you just look at my cards? | I looked at your sandwich.
+I have a really good feeling. | That's the nachos.
+What beats a pair of twos? | Almost everything, friend.
+Are we playing for real money? | We're playing for real pride.
+You always scratch your nose when you bluff. | I always scratch my nose.
+Why is everybody so quiet? | Some of us are counting.
+Anyone up for golf tomorrow? | Only if you stop throwing the clubs.
+I think the dealer hates me. | There is no dealer.
+How long have we been sitting here? | Since your last good hand. So, years.
+I could've been a boxer, you know. | You fell over in the locker room.
+Who's singing in there? | Somebody who lost a bet.
+Is {you} bluffing? | {you} is always bluffing. Look at that hat.
+[holdem.raise] Texas hold'em | A PAL raises | rival
+Let's make this interesting.
+More! I feel tall today.
+Feeding time.
+Pay the toll, please.
+I'm raising. Dramatically.
+That's my rent money, so be nice.
+Boom. Your move.
+[holdem.call] Texas hold'em | A PAL calls | rival
+Fine, I'll look.
+I'm just here to watch you sweat.
+I'll pay to see that.
+Curiosity costs me again.
+Call. Don't ask why.
+[holdem.check] Texas hold'em | A PAL checks | rival
+Tap tap.
+I'm good.
+Check. Shh.
+Nothing to see here.
+[holdem.fold] Texas hold'em | A PAL folds | rival
+I'm out. This hand has a smell.
+Nope. Not with these.
+Take it, I was hungry anyway.
+I fold with great dignity.
+These two cards aren't even friends.
+I'll sit this one out and judge you.
+[holdem.allin] Texas hold'em | A PAL goes all in | rival
+All of it. Every last chip.
+Push! Somebody hold my drink.
+All in. Tell my cat I love her.
+[holdem.win] Texas hold'em | A PAL wins the pot | rival
+Come to mama!
+Easy. I barely looked.
+I'd like to thank my socks.
+That's how it's done at grandma's.
+Stack them high, please!
+[holdem.lose] Texas hold'em | A PAL loses the pot | rival
+I want a new deck.
+That card had no business being there.
+I'm fine. This is fine.
+Who shuffles like that?
+I'm telling my mother.
+[holdem.bust] Texas hold'em | A PAL has no chips left | rival
+I'm going to the ping pong table.
+Well. There goes the boat.
+I'll be at the bar, being mysterious.
+[pool.start] Pool | Before the break | rival
+Careful, the felt is ticklish.
+I chalk my cue and my toast.
+[pool.good] Pool | The rival sinks a ball | rival
+Goodnight, little ball.
+Geometry! I failed it, but look!
+[pool.bad] Pool | You sink a ball | rival
+The table likes you. It'll pass.
+That pocket is too friendly.
+[pool.foul] Pool | You commit a foul | rival
+Ball in hand? Don't mind if I do.
+I'll put this somewhere rude.
+[pool.call.great] Pool | Call: two balls in one shot | announcer
+What a shot!
+[darts.start] Darts | Before the first dart | rival
+Stand back. Further. Bit further.
+I named these darts. Don't ask.
+[darts.good] Darts | The rival has a good turn | rival
+The board flinched.
+I closed my eyes for that one.
+[darts.bad] Darts | The rival has a poor turn | rival
+The wall had it coming.
+There's a draft in here.
+[darts.call.great] Darts | Call: 100 or more in a turn | announcer
+What a turn!
+[darts.call.bull] Darts | Call: the middle | announcer
+BULLSEYE! 50
+[beerpong.start] Beer pong | Before the first throw | rival
+House rules: I win.
+It's root beer. Relax.
+[beerpong.good] Beer pong | The rival hits a cup | rival
+Drink your vegetables.
+Plop! My favorite word.
+[beerpong.bad] Beer pong | You hit a cup | rival
+Lucky bounce.
+Hey, that was mine!
+I liked that cup.
+[airhockey.start] Air hockey | Before the first puck | rival
+Watch your fingers. And your feelings.
+[airhockey.good] Air hockey | The rival scores | rival
+Zoom! That's all I have to say.
+It's called physics, {you}.
+[airhockey.bad] Air hockey | You score | rival
+The table is tilted!
+I was fixing my hair.
+[airhockey.call.goal] Air hockey | Call: you score | announcer
+GOAL!
+[chess.start] Chess | Before the match | rival
+I play fast and think slow.
+Black suits me. So does winning.
+Careful, {you}. My horses bite.
+One quiet game. Loser buys the snacks.
+[chess.think] Chess | The rival is thinking | rival
+Hmm. Hmmmm. Hm.
+If I go there, you go there, and then we have lunch.
+Don't rush me. I'm being brilliant.
+What does the little castle do again?
+[chess.take] Chess | The rival takes a piece | rival
+Mine now. Finders keepers.
+Was that one important?
+Into the box with you.
+[chess.lost] Chess | You take a piece | rival
+I was going to give you that.
+My favorite pawn! Probably.
+You'll regret that in nine moves.
+[chess.check] Chess | You are in check | rival
+Check. Such a pretty word.
+Your king looks nervous.
+[chess.trouble] Chess | The rival is in check | rival
+My king was just stretching his legs.
+Rude.
+[chess.call.check] Chess | Somebody is in check | announcer
+Check!
+[chess.call.queen] Chess | A pawn becomes a queen | announcer
+A new queen!
+[any.win] Every game | The rival beats you | rival
+Good game! For me, mostly.
+Same time tomorrow? I have a trophy to polish.
+You were great. I was greater.
+Don't be sad. Be second.
+[any.lose] Every game | You beat the rival | rival
+I demand a rematch. And a snack.
+You practiced. That's cheating, basically.
+Well played, {you}. I'll be in the car.
+My lucky socks are fired.
+[any.draw] Every game | A draw | rival
+So we're both the best. Awkward.
+[club.greet] Clubhouse | A PAL you talk to | clubhouse PAL
+Hey {you}! The doors go to the stadiums.
+The gacha machine ate my token and gave me a fish.
+I've been standing here since the update.
+Try the pool table. It only leans a little.
+The singer takes requests. The requests are ignored.
+Win a round, get a token. That's the whole economy.
+[club.singer] Clubhouse | The singer, between songs | singer
+Thank you! You've been standing!
+This next one is about a missed putt.
+Tip your bartender. There's no bartender.
+[club.gacha] Clubhouse | You pull a prize | gacha machine
+Ooh, shiny!
+Freshly squeezed!
+Wear it with confidence. Or at all.
+[me.arrive] Your own PAL | Arriving at a match | your PAL
+Hi. I'm the one everybody is here for.
+Somebody ordered a winner?
+I hope there are snacks.
+Let's keep this friendly. Mostly.
+Did I leave the stove on?
+You brought a crowd. How nice of you.
+I was told there would be music.
+Fear me. Or wave. Waving is fine.
+Reporting for fun!
+I'm only here because the door was open.
+[me.start] Your own PAL | The match starts | your PAL
+Good luck. You'll want some.
+Let's play!
+No hard feelings, whatever happens.
+Watch closely. I only do this all day.
+I've been practising in the mirror.
+Loser buys the snacks.
+Please go easy on me.
+This is my serious face.
+May the best PAL win. Hi. That's me.
+I read the rules this time!
+[me.good] Your own PAL | Something goes well for you | your PAL
+Did you see that?!
+I meant to do that.
+Too easy!
+Wow. Even I'm surprised.
+Write that one down!
+And that was my bad hand.
+Sorry! Not sorry.
+That's how we do it at home.
+Lucky me!
+Somebody get that on camera.
+[me.bad] Your own PAL | Something goes badly for you | your PAL
+Nice one!
+I'll remember that.
+Hey! No fair!
+The sun was in my eyes.
+I'm just warming up.
+Ouch. My pride.
+That was a practice one.
+Okay. Now I'm awake.
+Did the floor just move?
+Again! I dare you.
+[me.win] Your own PAL | You win | your PAL
+Good game! Mostly mine.
+And that's why they call me {you}.
+I'd like to thank my hands.
+Victory dance! Look away.
+You played well, {rival}.
+Same time tomorrow?
+Put it on my shelf.
+I did it? I did it!
+Who's next?
+[me.lose] Your own PAL | You lose | your PAL
+Good game, {rival}.
+Rematch. Right now.
+I let you win. Ask anybody.
+Best of three?
+I demand a recount.
+I need a hug and a sandwich.
+You got lucky. Very, very lucky.
+Next time I bring my good shoes.
+Well, my hair won.
+[me.greet] Your own PAL | You talk to somebody in the club house | your PAL
+Hi there!
+How's it going?
+Nice outfit!
+Got any tips for me?
+What's new?
+Up for a game later?
+You look like you know things.
+Boo!
+Hello, friend I haven't beaten yet.

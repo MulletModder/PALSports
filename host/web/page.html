@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PAL Sports maker</title>
+<meta name="claude:search" content="Character maker for the 3DS homebrew game PAL Sports. Build a round-headed 3D PAL: face, nose and mouth size and place, hair, glasses, a uniform for every sport. Pose it by dragging its hands, pick expressions, make it talk, and save it as a special opponent (NPC) file or a PAL code for the game. Mint checkered look. Also known as an avatar creator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17344a;--dim:#4d6a7d;--mint:#5ff5d8;--mint2:#49e6ca;--line:#cfe0ea;--blue:#1f6fc4;--sun:#ffc531;--soft:#eef6fa}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.45 Rubik,"Trebuchet MS",sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:12px;min-height:44px;padding:6px 14px;font-weight:500}
+button:hover{border-color:var(--blue)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:#3a2a00}
+main{height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(380px,1fr)}
+#left{position:relative;overflow:hidden;background:conic-gradient(from 90deg,var(--mint2) 25%,var(--mint) 0 50%,var(--mint2) 0 75%,var(--mint) 0) 0 0/128px 128px}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#logo{position:absolute;left:18px;top:14px;width:min(230px,46%);pointer-events:none}
+#tools{position:absolute;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:52%}
+#tools button{min-width:44px;padding:6px 12px}
+.grip{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;min-height:0;padding:0;border-radius:50%;border:3px dashed #fff;background:rgba(31,111,196,.22);touch-action:none;cursor:move;box-shadow:0 0 0 2px var(--blue)}
+.grip.head{width:62px;height:62px;margin:-31px 0 0 -31px;background:none}
+#bub{position:absolute;max-width:240px;background:#fff;border-radius:14px;padding:8px 14px;font-weight:500;transform:translate(-50%,-100%);box-shadow:0 3px 0 rgba(23,52,74,.3);overflow-wrap:anywhere}
+#foot{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+#code{border:2px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:44px;background:#fff;font-size:16px;width:100%}
+#right{display:flex;flex-direction:column;height:100%;overflow:hidden;border-left:4px solid var(--ink)}
+#tabs{display:flex;flex-wrap:wrap;gap:4px;overflow-x:auto;padding:12px 16px 10px;border-bottom:2px solid var(--line);flex:none}
+#tabs button{flex:none;padding:6px 12px}
+#body{overflow-y:auto;padding:4px 18px 40px;flex:1}
+h2{font-size:17px;font-weight:700;margin:20px 0 8px;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.grid button{padding:2px 2px 6px;display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:1.15;background:var(--soft);border-color:transparent}
+.grid button[aria-pressed=true]{background:var(--sun)}
+.grid canvas{width:100%;max-width:104px;aspect-ratio:1;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;padding:0;border:3px solid #fff;box-shadow:0 0 0 1px #9fb6c4;border-radius:50%}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.st{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4em;gap:10px;align-items:center;min-height:44px}
+.st output{font-size:14px;color:var(--dim);text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0}
+input[type=text],textarea,select{width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;background:#fff;font-size:16px}
+p{margin:6px 0 10px;color:var(--dim);max-width:62ch}
+.saygrid{display:grid;gap:6px}.saygrid div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+#tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;max-width:88vw;z-index:9}
+pre{background:var(--soft);border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+[hidden]{display:none!important}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:46% minmax(0,1fr)}#right{border-left:0;border-top:4px solid var(--ink)}#logo{width:130px;left:12px;top:12px}#tools{max-width:62%}#tools button{min-height:40px;min-width:40px;padding:4px 9px;font-size:14px}#body{padding:0 14px 30px}#tabs{padding:8px 12px;flex-wrap:nowrap}#spin{display:none}.grid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}#foot{bottom:8px;left:8px;right:8px}#foot button{padding:6px 10px}#code{font-size:16px}}
+.sit{border:2px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin:12px 0}
+.sit h3{font-size:16px;font-weight:700;margin:0;line-height:1.25}.sit .who{font-size:14px;color:var(--dim);margin:2px 0 10px}
+.sit.mine{border-color:var(--blue)}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin-bottom:6px}.ln.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}
+.ln button{padding:6px 11px}.sith{display:flex;gap:8px;justify-content:space-between;align-items:start}
+@media(max-width:760px){.ln.two{grid-template-columns:minmax(0,1fr) auto auto}.ln.two input:first-child{grid-column:1/-1}}
+</style></head><body>
+<main><section id="left" aria-label="Your PAL"><canvas id="stage"></canvas><img id="logo" alt="PAL Sports" src="data:image/png;base64,@@LOGO@@">
+<div id="tools"><button id="undo">Undo</button><button id="redo">Redo</button><button id="spin" title="Turn">Turn</button><button id="zin" aria-label="Closer">+</button><button id="zout" aria-label="Further away">−</button></div>
+<button class="grip" id="g0" aria-label="Right hand" hidden></button><button class="grip" id="g1" aria-label="Left hand" hidden></button><button class="grip head" id="g2" aria-label="Head" hidden></button>
+<div id="bub" hidden></div>
+<div id="foot"><input id="code" type="text" aria-label="PAL code" spellcheck="false" autocomplete="off"><button id="ccopy" class="go">Copy code</button><button id="cload">Load</button></div></section>
+<section id="right"><div id="tabs" role="tablist"></div><div id="body"><p>Loading your PAL…</p></div></section></main>
+<div id="tip" role="status" hidden></div>
+<script>@@CORE@@</script>
+<script id="dlgsrc" type="text/plain">@@DIALOG@@</script>
+<script id="pack" type="text/plain">@@DATA@@</script>
+<script>
+{
+const $=i=>document.getElementById(i),body=$('body');
+const SKIN=[[255,224,194],[240,190,146],[205,146,102],[164,110,78],[140,94,70],[156,206,150],[250,214,96],[176,186,236],[250,160,170],[190,194,200]],
+HAIR=[[58,42,36],[30,28,32],[140,86,54],[198,98,46],[226,184,104],[250,232,170],[150,152,156],[236,236,240],[200,52,60],[70,110,210],[230,110,180],[80,170,110]],
+CLOTH=[[228,56,60],[250,140,46],[252,206,62],[112,196,84],[34,132,88],[52,186,190],[56,138,236],[34,62,142],[128,84,200],[240,124,180],[126,78,52],[214,188,146],[246,246,248],[162,168,178],[84,90,104],[34,36,46]],
+IRIS=[[128,78,44],[178,112,52],[120,128,62],[62,142,84],[74,138,206],[132,150,164],[214,158,48],[142,98,190],[20,18,22]],
+GLASC=[[44,44,48],[150,96,54],[214,176,92],[190,194,200],[216,52,56],[58,110,206],[84,146,82],[238,236,228]],
+MASKC=[[46,46,50],[104,114,74],[190,164,118],[58,76,142],[232,230,222],[196,52,46],[134,138,142],[52,160,160],[124,138,86],[208,176,122],[92,112,148]];
+const LIP=[[206,36,52],[232,86,120],[250,110,180],[240,112,92],[206,134,116],[160,84,74],[146,40,96],[110,28,50],[236,130,60],[120,70,190],[40,120,200],[40,34,42]];
+const SPORT=['Tennis','Baseball','Bowling','Golf','Boxing','Basketball','Club house'],
+MOUTH=['smile','open, teeth','gentle','open','smirk','grin','flat','unsure','frown','big frown','shout','sad smirk','small o','round o','big o','wide open','surprised','tongue out','teeth','sly','kiss','wobbly','big laugh','pout'],
+EYE=['its own','closed','happy','wink','squeezed','wide','crossed out','sleepy'],BROW=['soft','arched','thick','stern','worried','thin','furious','none'],
+SIZE=['tiny','small','medium','big','huge'],UD=['lowest','lower','low','middle','high','higher','highest'],LR=['far left','left','middle','right','far right'],
+STYLE=['polo','slant','pinstripes','raglan star','lane shirt','pin shirt','argyle vest','striped polo','trunks','robe','tank no. 7','chevron','hoodie','tuxedo','hoops','dots','plain','gold tuxedo','skeleton','astronaut','superhero','banana suit','disco suit','knight','hot dog','hazard armor','military outfit','imperial bodysuit','overalls','viking','cowboy','pirate','wizard','ninja','chef','fancy robe'],
+ITEM=['nothing','racket','bat','golf club','iron','putter','bowling ball','basketball','gloves','mitt','paddle','pool cue','dart','ping pong ball','cards'];
+// type: g picture grid, c colors, s slider. at: place in the PAL's data. k: how close the picture is
+const PAGES={
+Face:[{t:'c',n:'Skin',at:0,c:SKIN},{t:'g',n:'Eyes',at:1,c:9,k:0},{t:'c',n:'Eye color',at:2,c:IRIS,if:()=>[5,7,8].includes(L[1])},{t:'g',n:'Eyebrows',at:3,c:8,k:0,l:BROW},{t:'s',n:'Eyebrow height',at:4,c:5,o:[3,2,1,0,4],l:['lowest','lower','low','normal','high']},{t:'g',n:'Eyelids',at:35,c:6,k:0,lid:1,l:['open','light','half','sleepy','stern','sad']},{t:'g',n:'Smile lines',at:17,c:3,k:0,l:['none','mouth corners','cheeks']}],
+'Nose and mouth':[{t:'g',n:'Nose',at:5,c:8,k:0},{t:'s',n:'Nose size',at:6,c:5,l:SIZE},{t:'s',n:'Nose up or down',at:7,c:7,l:UD},{t:'s',n:'Nose left or right',at:8,c:5,l:LR},{t:'g',n:'Mouth',at:9,c:22,k:0,l:[...MOUTH.slice(0,16),'full lips','smiling lips','pouty lips','open smile lips','side smile lips','crooked teeth']},{t:'c',n:'Lipstick',at:81,c:LIP,if:()=>L[9]>15&&L[9]<21},{t:'s',n:'Mouth size',at:10,c:5,l:SIZE},{t:'s',n:'Mouth up or down',at:11,c:7,l:UD},{t:'s',n:'Mouth left or right',at:12,c:5,l:LR}],
+'Hair and hats':[{t:'g',n:'Hair',at:78,c:25,k:1,l:['none','curls','bob','crew cut','side part','spikes','flat top','slicked back','afro','mohawk','ponytail','dreads','mullet','big afro','fade','curly fade','high top fade','long straight','long waves','pigtails','high ponytail','buns, long back','two braids','beaded braids','bald on top']},{t:'c',n:'Hair color',at:79,c:HAIR},{t:'c',n:'Beads and ties (the last one is all colors)',at:80,c:[...CLOTH,[255,120,200]],if:()=>L[78]>18&&L[78]<24},{t:'g',n:'Hat',at:13,c:39,k:1,id:1,l:['none','watch cap','ball cap','headset','bucket hat','helmet','chicken hat','headband','sun visor','propeller cap','top hat','crown','wizard hat','party hat','viking helmet','cowboy hat','traffic cone','cheeseburger','rubber duck','chef hat','cactus','gold top hat','skull','space helmet','hero visor','banana peel','disco ball','knight helm','hot dog','alien latcher','letter cap','pirate hat','detective hat','jester hat','shark hat','halo','straw hat','fish hat','ninja hood']},{t:'c',n:'Hat color',at:14,c:CLOTH},{t:'g',n:'Facial hair',at:15,c:10,k:0,l:['none','stubble','mustache','horseshoe','goatee','chin strap','full beard','patch','big beard','great mustache']},{t:'c',n:'Beard and brow color',at:16,c:HAIR}],
+Extras:[{t:'g',n:'Glasses',at:18,c:7,k:1,l:['none','round','square','sunglasses','wire shades','visor','monocle']},{t:'c',n:'Frame color',at:19,c:GLASC},{t:'g',n:'Face mask',at:20,c:6,k:1,l:['none','cloth mask','bandana','balaclava','filter mask','gas mask']},{t:'c',n:'Mask color',at:21,c:MASKC},{t:'s',n:'Height',at:22,c:7,l:['tiny','short','shortish','medium','tallish','tall','towering']},{t:'s',n:'Build',at:23,c:3,l:['slim','regular','wide']}]};
+const HATID=[0,1,3,5,6,7,15,17,18,...[...Array(20).keys()].map(i=>i+19),40,41,42,43,44,45,46,47,48,49],HATCOL={20:15,21:8,22:8,23:9,24:13,25:10,28:2,29:12,41:1,42:15,43:11,45:14,46:2,47:2,48:1,49:15},SUITHAT=[31,32,33,34,35,36,37,38,0,7,0,41,24,25,42,22,49,29],hatOf=i=>i>6&&i<25?SUITHAT[i-7]:0,isSuitHat=h=>h>30&&h<42&&h!==40; // a fitting first color for each goofy hat
+const TABS=[...Object.keys(PAGES),'Wardrobe','Pose','Expression','Dialogue','Save'];
+const PRESET={Stand:[31,31,-8,-31,31,-8,0,0,0,0,0,0,0],Cheer:[34,72,-5,-34,72,-5,0,14,0,0,0,0,30],Wave:[42,74,-6,-31,31,-8,-14,8,0,6,0,0,0],Point:[14,46,-62,-31,31,-8,0,0,10,0,18,0,0],'Hands on hips':[27,33,6,-27,33,6,0,8,-6,0,0,0,0],Thinking:[6,55,-32,-20,38,-26,18,16,0,4,0,0,0],Guard:[18,52,-34,-16,52,-34,0,-8,12,0,0,14,0],Flex:[46,62,0,-46,62,0,0,14,-10,0,0,0,0],Crouch:[30,30,-20,-30,30,-20,0,0,16,0,0,75,0],Bow:[24,30,-30,-24,30,-30,0,-40,75,0,0,0,0],Facepalm:[3,62,-36,-31,31,-8,-10,-40,14,0,0,0,0],Leap:[52,76,-14,-46,24,16,-10,20,14,-18,-20,0,80]};
+let C,L,P,LT,PT,H8,Hs,bufp,ready=false,tab='Face',sport=6,talkEnd=0,yaw=.35,tilt=.05,zoom=4.1,spin=false,noshadow=false;
+const npc={skill:1,sports:127,say:['Nice try, champ.','','','','','','','']};
+const cs=c=>`rgb(${c})`,str=()=>{C._w_encode();return C.UTF8ToString(bufp);};
+const nameGet=()=>{let s='';for(let i=24;i<35&&L[i];i++)s+=String.fromCharCode(L[i]);return s;};
+const clean=s=>s.replace(/[^A-Za-z0-9 -]/g,'').slice(0,10);
+const nameSet=s=>{s=clean(s);for(let i=0;i<11;i++)L[24+i]=i<s.length?s.charCodeAt(i):0;};
+const tip=(s,ms=2600)=>{const t=$('tip');t.textContent=s;t.hidden=false;clearTimeout(tip.h);tip.h=setTimeout(()=>t.hidden=true,ms);};
+// ---- undo, saving in this browser
+const state=()=>({l:[...L],p:[...P],n:JSON.parse(JSON.stringify(npc))}),put=s=>{const l=[...s.l];if(l.length===78){l.push(0,0);const h=[0,2,4,8,9,10,11,12,13,14,16].indexOf(l[13]);if(h>0){l[78]=h;l[79]=l[14]%12;l[13]=0;}else if(l[13]<19)l[14]=[15,15,10,1,11,2,13,12,0,6,9,4][l[14]%12];}while(l.length<82)l.push(0);L.set(l);P.set(s.p);Object.assign(npc,JSON.parse(JSON.stringify(s.n)));};
+let past=[],future=[],now='';
+function commit(){const s=JSON.stringify(state());if(s===now)return;if(now)past.push(now);if(past.length>80)past.shift();future=[];now=s;after();}
+function after(){try{localStorage.setItem('palsports-draft',now);}catch{}$('undo').disabled=!past.length;$('redo').disabled=!future.length;if(document.activeElement!==$('code'))$('code').value=str();}
+function hop(from,to){if(!from.length)return;to.push(now);now=from.pop();put(JSON.parse(now));after();show();}
+$('undo').onclick=()=>hop(past,future);$('redo').onclick=()=>hop(future,past);
+let list=[];try{list=JSON.parse(localStorage.getItem('palsports-list')||'[]');}catch{}
+const keep=()=>{try{localStorage.setItem('palsports-list',JSON.stringify(list));return true;}catch{return false;}};
+// ---- small pictures, a few each frame
+let jobs=[];
+function thumb(cv,kind,set,out=6,turn=.22){cv.width=cv.height=176;jobs.push([cv,kind,set,out,turn]);}
+function work(){for(let i=0;i<5&&jobs.length;i++){const[cv,kind,set,out,turn]=jobs.shift();if(!cv.isConnected)continue;LT.set(L);PT.fill(0);PT.set(PRESET.Stand);set(LT,PT);C._w_thumb(kind,out,turn,0);const n=176*176*4,d=new ImageData(176,176);d.data.set(H8.subarray(bufp,bufp+n));cv.getContext('2d').putImageData(d,0,0);}}
+let redo=0;const repaint=()=>{clearTimeout(redo);redo=setTimeout(()=>{jobs=[];body.querySelectorAll('canvas').forEach(c=>c.job&&jobs.push(c.job));},60);};
+// ---- building the panel
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x in e?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e;};
+const press=(b,on)=>b.setAttribute('aria-pressed',on);
+function grid(title,n,cur,kind,set,pick,lab,out,turn){const g=el('div',{className:'grid'});for(let i=0;i<n;i++){const cv=el('canvas'),b=el('button',{type:'button',title:lab?lab[i]:`${title} ${i+1}`},cv);if(lab)b.append(lab[i]);else b.setAttribute('aria-label',`${title} ${i+1}`);press(b,cur()===i);b.onclick=()=>{pick(i);[...g.children].forEach((x,j)=>press(x,j===cur()));commit();repaint();};g.append(b);cv.job=[cv,kind,(l,p)=>set(l,p,i),out??6,turn??.22];cv.width=cv.height=176;jobs.push(cv.job);}return[el('h2',{},title),g];}
+function colors(title,c,cur,pick){const g=el('div',{className:'row sw'});c.forEach((x,i)=>{const b=el('button',{type:'button'});b.setAttribute('aria-label',`${title} ${i+1}`);b.style.background=cs(x);press(b,cur()===i);b.onclick=()=>{pick(i);[...g.children].forEach((y,j)=>press(y,j===cur()));commit();repaint();};g.append(b);});return[el('h2',{},title),g];}
+function slide(title,min,max,cur,pick,lab,id){const o=el('output',{},lab?lab(cur()):cur()),r=el('input',{type:'range',min,max,step:1,id:'r-'+(id||title).replace(/\W/g,'')});r.value=cur();r.setAttribute('aria-label',title);r.oninput=()=>{pick(+r.value);o.textContent=lab?lab(+r.value):r.value;};r.onchange=()=>{commit();repaint();};const d=el('div',{className:'st'},el('label',{htmlFor:r.id},title),r,o);d.sync=()=>{r.value=cur();o.textContent=lab?lab(cur()):cur();};return d;}
+let syncs=[],CAST=[];
+function castPick(){const s=el('select',{style:'width:auto'});s.setAttribute('aria-label','Start from a PAL of the game');s.append(el('option',{value:''},'Start from a PAL of the game'));CAST.forEach(([i,n,k])=>s.append(el('option',{value:i},n+(k?' ('+k+')':''))));s.onchange=()=>{if(s.value==='')return;C._w_cast(+s.value);npc.skill=C._w_castskill(+s.value);commit();show();tip('This is a copy. Change it as you like.');};return s;}
+function show(){jobs=[];syncs=[];body.textContent='';$('tabs').textContent='';TABS.forEach(t=>{const b=el('button',{type:'button',role:'tab',id:'tab-'+t.replace(/\W/g,'')},t);b.setAttribute('aria-selected',t===tab);b.onclick=()=>{tab=t;body.scrollTop=0;show();};$('tabs').append(b);});
+  const sel=$('tab-'+tab.replace(/\W/g,''));sel.parentNode.scrollLeft=sel.offsetLeft-60;
+  for(const i of[0,1,2])$('g'+i).hidden=tab!=='Pose';
+  if(PAGES[tab]){body.append(el('div',{className:'row',style:'margin-top:14px'},el('button',{type:'button',onclick(){C._w_random(0);commit();show();}},'Surprise me'),tab==='Face'?castPick():''));
+    for(const o of PAGES[tab]){if(o.if&&!o.if())continue;const cur=()=>o.lid?L[35]>>4&7:o.id?Math.max(0,HATID.indexOf(L[o.at])):L[o.at],put=(l,i)=>{if(o.lid){l[35]=l[35]&15|i<<4;return;}if(o.at===18&&i===6&&l[18]!==6)l[19]=2;if(!o.id){l[o.at]=i;return;}const h=HATID[i];if(h>18&&h!==L[13])l[14]=HATCOL[h]||0;l[13]=h;},set=(l,p,i)=>{put(l,i);if(o.at===78||o.id)l[77]=0;if(o.at===78){l[13]=0;}if((o.at<=17||o.lid)&&o.k===0&&o.at!==15){l[20]=0;if(o.at<5||o.lid)l[18]=0;}},pick=i=>{const was=L[13];put(L,i);if(o.id&&was!==L[13])show();if([1,9,78].includes(o.at))show();};
+      if(o.t==='g')body.append(...grid(o.n,o.c,cur,o.k,set,pick,o.l,6,o.at===13||o.at===78?.6:.22));else if(o.t==='c')body.append(...colors(o.n,o.c,cur,pick));else{const m=o.o||[...Array(o.c).keys()];body.append(slide(o.n,0,o.c-1,()=>m.indexOf(cur()),v=>{L[o.at]=m[v];},v=>o.l[v]));}}}
+  else if(tab==='Wardrobe'){const b=36+sport*6,r=el('div',{className:'row',style:'margin-top:14px'});SPORT.forEach((s,i)=>{const x=el('button',{type:'button',onclick(){sport=i;show();}},s);press(x,i===sport);r.append(x);});body.append(r);
+    const cell=st=>{const o=[12,13,14,15],c=[14,15,0,4];return st>6?st+10:st<2?sport*2+st:st===2?16:sport===6?c[(st-3)&3]:o[(st-3)&3];};
+    body.append(...grid('Uniform',26,()=>L[b]%26,2,(l,p,i)=>{if(l[b]===16&&i!==16){l[20]=0;if(l[13]===7)l[13]=0;}l[b]=i;if(i>6&&i<25){const h=hatOf(i);l[13]=h;l[14]=i===18?l[b+1]:HATCOL[h]||0;}if(i===15&&L[b]!==15)l[b+1]=1;if(i===16){l[20]=5;l[21]=1;}p[16]=sport===4?8:0;},i=>{const was=L[b]>6,prev=L[b];if(i===15&&prev!==15)L[b+1]=1;if(L[b]===16&&i!==16){L[20]=0;if(L[13]===7)L[13]=0;}L[b]=i;if(i===16){L[13]=7;L[14]=4;L[20]=5;L[21]=1;tip('It comes with its helmet and gas mask. You can take them off on the Hair and hats and Extras tabs.');}else if(i===15||i===17||i===25){if(isSuitHat(L[13]))L[13]=0;}else if(i===18){L[13]=41;L[14]=L[b+1];tip('The cap shows the first letter of the name. You can change its color on the Hair and hats tab.');}else if(i>6&&L[13]!==hatOf(i)){L[13]=hatOf(i);L[14]=HATCOL[L[13]]||0;tip('It comes with its own hat. You can change that on the Hair and hats tab.');}else if(i<7&&L[13]>30&&L[13]<40)L[13]=0;if(prev!==i&&(was!==(i>6)||[15,18,25].includes(prev)||[15,18,25].includes(i)||(i>18)!==(prev>18)))setTimeout(show);},[...Array(26).keys()].map(i=>STYLE[cell(i)]),sport,.3));
+    const sh=[0,4,5].includes(sport);const own={15:[['Armor color',1]],18:[['Shirt color',1],['Overalls color',2],['Shoes',4]],25:[['Robe color',1],['Trim color',2],['Trousers',3],['Shoes',4]]}[L[b]];if(L[b]>6&&L[b]<19&&!own||L[b]>18&&L[b]<25)body.append(el('p',{},'A suit has its own colors.'));else (own||[['Clothes color',1],['Pattern color',2],[sh?'Shorts':'Trousers',3],['Shoes',4]]).forEach(([n,k])=>body.append(...colors(n,CLOTH,()=>L[b+k],i=>{L[b+k]=i;})));
+    const hat=el('button',{type:'button',onclick(){L[b+5]^=1;press(hat,!!L[b+5]);commit();repaint();}},"Wear the uniform's hat");press(hat,!!L[b+5]);
+    body.append(el('h2',{},'More'),el('div',{className:'row'},hat,el('button',{type:'button',onclick(){const x=L[b+1];L[b+1]=L[b+2];L[b+2]=x;commit();show();}},'Swap clothes and pattern color'),el('button',{type:'button',onclick(){for(let i=0;i<7;i++)for(let k=1;k<5;k++)L[36+i*6+k]=L[b+k];commit();tip('All seven uniforms have these colors now.');}},'Use these colors everywhere'),el('button',{type:'button',onclick(){C._w_random(1);commit();show();}},'Surprise me')));}
+  else if(tab==='Pose'){body.append(el('p',{style:'margin-top:14px'},'Drag the two hands or the head ring on the picture. Drag anywhere else to turn the PAL, then drag a hand again to move it nearer or further.'));
+    const names=Object.keys(PRESET);body.append(...grid('Start from',names.length,()=>names.findIndex(n=>PRESET[n].every((v,i)=>v===P[i])),2,(l,p,i)=>{p.set(PRESET[names[i]]);p.set(P.slice(13,17),13);},i=>{P.set(PRESET[names[i]]);syncs.forEach(f=>f());},names,6,.35));
+    const sl=(n,k,a=-100)=>{const d=slide(n,a,100,()=>P[k],v=>{P[k]=v;},null,'p'+k);syncs.push(d.sync);return d;};
+    body.append(el('h2',{},'Body'),sl('Head turn',6),sl('Head nod',7),sl('Lean forward',8),sl('Lean sideways',9),sl('Twist',10),sl('Crouch',11,0),sl('Jump',12,0));
+    body.append(el('h2',{},'Right hand'),sl('Out',0),sl('Up',1,0),sl('Back',2),el('h2',{},'Left hand'),sl('In',3),sl('Up',4,0),sl('Back',5));
+    const m=el('button',{type:'button',onclick(){const r=[...P.slice(0,3)],l=[...P.slice(3,6)];P.set([-l[0],l[1],l[2],-r[0],r[1],r[2]]);for(const k of[6,9,10])P[k]=-P[k];syncs.forEach(f=>f());commit();repaint();}},'Mirror the pose');body.append(el('div',{className:'row',style:'margin-top:12px'},m));
+    body.append(...grid('Holding',ITEM.length,()=>P[16],3,(l,p,i)=>{p.set(P);p[16]=i;},i=>{P[16]=i;},ITEM,6,.35));}
+  else if(tab==='Expression'){const t=el('button',{type:'button',onclick(){P[17]^=1;press(t,!!P[17]);commit();}},'Always talking');press(t,!!P[17]);const bl=el('div',{className:'row'});['A flat line','> <','Never'].forEach((n,i)=>{const v=[0,2,1][i],b=el('button',{type:'button',onclick(){L[35]=L[35]&0xf0|v;[...bl.children].forEach((x,j)=>press(x,j===i));commit();}},n);press(b,(L[35]&3)===v);bl.append(b);});body.append(el('div',{className:'row',style:'margin-top:14px'},el('button',{type:'button',className:'go',onclick(){speak(npc.say.find(s=>s)||'Hello, sports fans!');}},'Make it talk'),t,el('button',{type:'button',onclick(){P[13]=P[14]=P[15]=P[17]=0;commit();show();}},'Back to its own face')),el('h2',{},'Blinking'),bl);
+    const fx=(k,n)=>(l,p,i)=>{p[13]=P[13];p[14]=P[14];p[15]=P[15];p[k]=i;l[18]=l[20]=0;};
+    body.append(...grid('Eyes',8,()=>P[13],0,fx(13),i=>{P[13]=i;},EYE),...grid('Mouth',25,()=>P[14],0,fx(14),i=>{P[14]=i;},['its own',...MOUTH]),...grid('Eyebrows',9,()=>P[15],0,fx(15),i=>{P[15]=i;},['its own',...BROW]));}
+  else if(tab==='Dialogue')talkpage();else save();}
+// ---- dialogue: every line of the game, by game and situation. Only the situations that were changed are saved and written to the file
+const SEC=[];{let s=null;for(const r of $('dlgsrc').textContent.split(/\r?\n/)){const m=r.match(/^\[([^\]]+)\]\s*(.*)$/);if(m){const[g,t,w]=m[2].split('|').map(x=>x.trim());s={k:m[1],g,t,w:w||'',two:m[1]==='holdem.pair',d:[]};if(s.two&&!s.w)s.w='two rivals';SEC.push(s);}else if(s&&r.trim()&&r[0]!=='#')s.d.push(r.trim());}}
+{const p=SEC.find(s=>s.two);p.t='Questions and replies between two PALs';p.w='two rivals';}
+let mine={},dgame=SEC[0].g,dfind='';try{const o=JSON.parse(localStorage.getItem('palsports-dialogue')||'{}');for(const s of SEC)if(Array.isArray(o[s.k]))mine[s.k]=o[s.k].map(String);}catch{}
+const dkeep=()=>{try{localStorage.setItem('palsports-dialogue',JSON.stringify(mine));}catch{}},dline=s=>s.replace(/[^\x20-\x7e]/g,'').slice(0,79),dget=s=>mine[s.k]||s.d;
+const dset=(s,a)=>{if(JSON.stringify(a)===JSON.stringify(s.d))delete mine[s.k];else mine[s.k]=a;dkeep();};
+const dfile=()=>{const o=['# PAL Sports dialogue. Put this file in /3ds/PALSports/ on the SD card as dialogue.txt.','# A situation listed here replaces the lines of the game. A situation without lines stays silent.'];for(const s of SEC)if(mine[s.k]){o.push('',`[${s.k}] ${s.g} | ${s.t} | ${s.w}`,...mine[s.k].map(x=>x.trim()).filter(x=>x&&x!=='|'));}return o.join('\r\n')+'\r\n';};
+function dload(t){let s=null,n=0;for(const r of t.split(/\r?\n/)){const m=r.match(/^\[([^\]]+)\]/);if(m){s=SEC.find(x=>x.k===m[1]);if(s){mine[s.k]=[];n++;}}else if(s&&r.trim()&&r[0]!=='#')mine[s.k].push(dline(r.trim()));}for(const x of SEC)if(mine[x.k])dset(x,mine[x.k]);return n;}
+const dsay=x=>speak(x.split('|').pop().trim().replaceAll('{you}',nameGet()||'Player').replaceAll('{rival}','Mabel').replaceAll('{name}','Mabel').replaceAll('{n}','3')||'...');
+function talkpage(){const inp=el('input',{type:'file',accept:'.txt',hidden:true});inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const n=dload(await f.text());inp.value='';tip(n?`${n} situation${n>1?'s':''} loaded.`:'No PAL Sports dialogue in that file.');if(n)show();};
+  const sv=el('button',{type:'button',className:'go',onclick(){give('dialogue.txt',dfile(),'text/plain');}},'Download dialogue.txt');sv.hidden=!dl;
+  body.append(el('p',{style:'margin-top:14px'},'Everything the PALs and the announcer say. The game picks one line of a situation at random. Write {you} for the player\u2019s name and {rival} for the opponent\u2019s.'),el('div',{className:'row'},sv,el('button',{type:'button',onclick(){copy(dfile(),'Dialogue copied. Paste it into dialogue.txt.');}},'Copy the file'),el('button',{type:'button',onclick(){inp.click();}},'Open a file'),inp),el('p',{},'Put dialogue.txt in /3ds/PALSports/ on the SD card. Your changes are kept in this browser too.'));
+  const fi=el('input',{type:'text',id:'dfind',value:dfind,placeholder:'Find a word in all lines'});fi.setAttribute('aria-label','Find a word in all lines');const gs=el('div',{className:'row',style:'margin:10px 0'}),out=el('div');
+  const chips=()=>{gs.textContent='';for(const g of new Set(SEC.map(s=>s.g))){const n=SEC.filter(s=>s.g===g&&mine[s.k]).length,b=el('button',{type:'button',onclick(){dgame=g;dfind=fi.value='';chips();draw();}},g+(n?` (${n} changed)`:''));press(b,g===dgame&&!dfind);gs.append(b);}};
+  const card=s=>{const c=el('section',{className:'sit'}),fill=(focus)=>{c.textContent='';c.classList.toggle('mine',!!mine[s.k]);const a=[...dget(s)],put=()=>{dset(s,a);c.classList.toggle('mine',!!mine[s.k]);rs.hidden=!mine[s.k];};
+      const rs=el('button',{type:'button',onclick(){const old=mine[s.k];delete mine[s.k];dkeep();fill();chips();tip('The game\u2019s own lines are back.');}},'Reset');rs.hidden=!mine[s.k];
+      c.append(el('div',{className:'sith'},el('div',{},el('h3',{},(dfind?s.g+': ':'')+s.t),el('div',{className:'who'},'Said by: '+s.w)),rs));
+      a.forEach((x,i)=>{const two=s.two,p=two?x.split('|').map(y=>y.trim()):[x],ins=(two?['Question','Reply']:['Line']).map((n,j)=>{const t=el('input',{type:'text',maxLength:two?39:79,value:p[j]||''});t.setAttribute('aria-label',`${s.t}, ${n.toLowerCase()} ${i+1}`);t.oninput=()=>{const v=t.value.replace(/[^\x20-\x7e]|\|/g,'');if(v!==t.value)t.value=v;p[j]=v;a[i]=two?`${p[0]||''} | ${p[1]||''}`:v;put();};t.onchange=chips;t.onkeydown=e=>{if(e.key==='Enter'){a.splice(i+1,0,'');put();fill(i+1);}};return t;});
+        c.append(el('div',{className:'ln'+(two?' two':'')},...ins,el('button',{type:'button',onclick(){dsay(a[i]);}},'Say it'),el('button',{type:'button','aria-label':'Delete this line',title:'Delete this line',onclick(){a.splice(i,1);put();fill();chips();}},'\u2715')));});
+      if(!a.length)c.append(el('p',{},'Nobody says anything here.'));
+      c.append(el('button',{type:'button',onclick(){a.push('');put();fill(a.length-1);chips();}},'Add a line'));if(focus>=0)c.querySelectorAll('.ln')[focus]?.querySelector('input').focus();};fill(-1);return c;};
+  const draw=()=>{out.textContent='';const q=dfind.toLowerCase(),l=SEC.filter(s=>q?(s.t+' '+dget(s).join(' ')).toLowerCase().includes(q):s.g===dgame);l.forEach(s=>out.append(card(s)));if(!l.length)out.append(el('p',{},'No line has that word.'));};
+  fi.oninput=()=>{dfind=fi.value.trim();chips();draw();};body.append(fi,gs,out);chips();draw();}
+function speak(s){const b=$('bub');b.textContent=s;b.hidden=false;talkEnd=performance.now()+900+s.length*55;}
+const file=()=>['# PAL Sports special PAL. Put this file in /3ds/PALSports/npcs/ on the SD card.','code '+str(),'skill '+npc.skill,'sports '+npc.sports,'pose '+[...P].join(' '),...npc.say.filter(s=>s.trim()).map(s=>'say '+s.trim())].join('\r\n')+'\r\n';
+function load(t){let ok=false;const n={skill:1,sports:127,say:[]};for(const l of t.split(/\r?\n/)){const i=l.indexOf(' '),k=l.slice(0,i),v=l.slice(i+1).trim();if(k==='code')ok=code(v);if(k==='skill')n.skill=Math.min(2,Math.max(0,+v||0));if(k==='sports')n.sports=(+v||0)&127;if(k==='say'&&n.say.length<8)n.say.push(v.slice(0,71));if(k==='pose'){const a=v.split(/\s+/).map(Number);if(a.length===18&&a.every(x=>x>=-100&&x<=100))P.set(a);}}if(ok){while(n.say.length<8)n.say.push('');Object.assign(npc,n);}return ok;}
+const code=v=>{C.stringToUTF8(v,bufp,200);return!!C._w_decode();};
+let dl=null;
+async function give(name,data,type){if(!dl){tip('This view can\u2019t save files. Use Copy instead.');return;}try{await dl.save({filename:name,data:new Blob([data],{type})});}catch{tip('The file was not saved.');}}
+const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);tip(m);}catch{tip('Copying was refused. Select the text and copy it yourself.');}};
+function save(){const nm=el('input',{type:'text',id:'pname',maxLength:10,value:nameGet()});nm.oninput=()=>{const c=clean(nm.value);if(c!==nm.value)nm.value=c;nameSet(c);pre();};nm.onchange=commit;
+  const pv=el('pre'),pre=()=>{pv.textContent=file();};body.append(el('h2',{},el('label',{htmlFor:'pname'},'Name')),nm);
+  const sk=el('div',{className:'row'});['Easy','Normal','Hard'].forEach((s,i)=>{const b=el('button',{type:'button',onclick(){npc.skill=i;[...sk.children].forEach((x,j)=>press(x,j===i));commit();pre();}},s);press(b,npc.skill===i);sk.append(b);});body.append(el('h2',{},'How good it plays'),sk);
+  const sp=el('div',{className:'row'});SPORT.forEach((s,i)=>{const b=el('button',{type:'button',onclick(){npc.sports^=1<<i;press(b,!!(npc.sports>>i&1));commit();pre();}},s);press(b,!!(npc.sports>>i&1));sp.append(b);});body.append(el('h2',{},'Where it turns up'),sp);
+  const g=el('div',{className:'saygrid'});for(let i=0;i<8;i++){const t=el('input',{type:'text',id:'say'+i,maxLength:71,value:npc.say[i]||'',placeholder:i?'Another line':'Something it says'});t.setAttribute('aria-label','Line '+(i+1));t.oninput=()=>{t.value=t.value.replace(/[^\x20-\x7e]/g,'');npc.say[i]=t.value;pre();};t.onchange=commit;g.append(el('div',{},t,el('button',{type:'button',onclick(){speak(t.value||'...');}},'Say it')));}body.append(el('h2',{},'What it says'),g);
+  body.append(el('h2',{},'Send it to the game'),el('p',{},'Put the NPC file in /3ds/PALSports/npcs/ on the SD card. The PAL then plays against you and stands in the club house in its pose. The code under the picture holds only its looks and uniforms.'));
+  const fn=()=>(nameGet().trim().replace(/ +/g,'-')||'pal').toLowerCase();
+  const inp=el('input',{type:'file',accept:'.txt',hidden:true,id:'nfile'});inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const ok=load(await f.text());tip(ok?'Loaded.':'No PAL found in that file.');inp.value='';if(ok){commit();show();}};
+  const sv=el('button',{type:'button',className:'go',id:'dlnpc',onclick(){give(fn()+'.txt',file(),'text/plain');}},'Download NPC file'),pc=el('button',{type:'button',id:'dlpic',onclick(){picture(fn());}},'Download picture');sv.hidden=pc.hidden=!dl;
+  body.append(el('div',{className:'row'},sv,el('button',{type:'button',onclick(){copy(file(),'NPC file copied. Paste it into a .txt file.');}},'Copy NPC file'),pc,el('button',{type:'button',onclick(){inp.click();}},'Open NPC file'),inp),pv);pre();
+  const lg=el('div',{className:'grid'}),draw=()=>{lg.textContent='';list.forEach((d,i)=>{const cv=el('canvas');cv.width=cv.height=176;const b=el('button',{type:'button',onclick(){put(d);commit();show();tip('Opened. Undo brings the last one back.');}},cv,String.fromCharCode(...d.l.slice(24,34).filter(x=>x))||'PAL'),x=el('button',{type:'button',style:'min-height:32px;background:none',onclick(){const gone=list.splice(i,1);keep();draw();tip('Removed from your roster.');}},'Remove');cv.job=[cv,2,(l,p)=>{l.set(d.l);for(let i=d.l.length;i<82;i++)l[i]=0;p.set(d.p);},6,.25];jobs.push(cv.job);lg.append(el('div',{},b,x));});};
+  body.append(el('h2',{},'Your roster'),el('p',{},'Kept in this browser only. Download the ones you want to be sure of.'),el('div',{className:'row',style:'margin-bottom:10px'},el('button',{type:'button',onclick(){list.push(state());if(!keep())tip('This browser won\u2019t keep the roster after you close the page.');draw();}},'Add this PAL'),el('button',{type:'button',onclick(){C._w_random(2);nameSet('New Pal');P.fill(0);P.set(PRESET.Stand);commit();show();}},'Start a new PAL')),lg);draw();}
+function picture(n){const w=1000,h=1200;cv.width=w;cv.height=h;C._w_draw(w,h,performance.now()/1000,yaw,tilt,zoom,.84,outNow(),P[17],1);const o=el('canvas',{width:w,height:h}),x=o.getContext('2d');for(let i=0;i<10;i++)for(let j=0;j<12;j++){x.fillStyle=(i+j)&1?'#5ff5d8':'#49e6ca';x.fillRect(i*100,j*100,100,100);}x.drawImage(cv,0,0);const im=$('logo');x.drawImage(im,40,36,400,400*im.naturalHeight/im.naturalWidth);o.toBlob(b=>give(n+'.png',b,'image/png'),'image/png');}
+const outNow=()=>tab==='Wardrobe'?sport:6;
+// ---- the stage
+const cv=$('stage');let sayAt=0;
+function frame(t){requestAnimationFrame(frame);work();if(spin)yaw+=.012;const d=Math.min(2,devicePixelRatio||1),w=Math.max(2,Math.round(cv.clientWidth*d)),h=Math.max(2,Math.round(cv.clientHeight*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  const it=P[16];if(tab==='Wardrobe'&&!it)P[16]=[1,2,6,3,8,7,0][sport];C._w_draw(w,h,t/1000,yaw,tilt,zoom,.78,outNow(),t<talkEnd?1:0,1);P[16]=it;
+  const pos=k=>{const v=C._w_grip(k);return v<0?[-99,-99]:[(v>>14)/d,(v&16383)/d];};
+  if(tab==='Pose')for(const k of[0,1,2]){const[x,y]=pos(k);$('g'+k).style.left=x+'px';$('g'+k).style.top=y+'px';}
+  if(!$('bub').hidden){if(t>talkEnd+500)$('bub').hidden=true;const[x,y]=pos(2),b=$('bub'),m=b.offsetWidth/2+8;b.style.left=Math.min(cv.clientWidth-m,Math.max(m,x))+'px';b.style.top=Math.max(b.offsetHeight+8,y-cv.clientHeight*1.05/zoom*.55)+'px';}}
+const pts=new Map();let pinch=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);spin=false;press($('spin'),false);};
+cv.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){yaw-=(e.clientX-p[0])*.01;tilt=Math.min(1.2,Math.max(-.1,tilt+(e.clientY-p[1])*.006));}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)setZoom(zoom*pinch/q);pinch=q;}};
+cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);pinch=0;};
+const setZoom=z=>{zoom=Math.min(8,Math.max(2.2,z));};cv.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(e.deltaY*.001));},{passive:false});
+$('zin').onclick=()=>setZoom(zoom*.85);$('zout').onclick=()=>setZoom(zoom/.85);$('spin').onclick=()=>{spin=!spin;press($('spin'),spin);};
+[0,1,2].forEach(k=>{const g=$('g'+k);let at=null;const mv=(dx,dy)=>{if(k<2)C._w_drag(k,dx*Math.min(2,devicePixelRatio||1),dy*Math.min(2,devicePixelRatio||1));else{const c=v=>Math.max(-100,Math.min(100,Math.round(v)));P[6]=c(P[6]+dx*.8);P[7]=c(P[7]-dy*.8);}syncs.forEach(f=>f());};
+  g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);at=[e.clientX,e.clientY];e.preventDefault();g.focus();};g.onpointermove=e=>{if(!at)return;mv(e.clientX-at[0],e.clientY-at[1]);at=[e.clientX,e.clientY];};g.onpointerup=g.onpointercancel=()=>{if(at){at=null;commit();repaint();}};
+  g.onkeydown=e=>{const v={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,-6],ArrowDown:[0,6]}[e.key];if(v){e.preventDefault();mv(...v);commit();}};});
+$('ccopy').onclick=()=>copy(str(),'PAL code copied.');
+const loadCode=()=>{const ok=code($('code').value);$('code').blur();if(ok){commit();show();tip('The PAL has arrived.');}else{tip('That code doesn\u2019t work. Check each letter.');}$('code').value=str();};
+$('cload').onclick=loadCode;$('code').onkeydown=e=>{if(e.key==='Enter')loadCode();};
+async function start(keepd){try{const b=Uint8Array.from(atob($('pack').textContent),c=>c.charCodeAt(0)),d=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  C=await PalCore();const p=C._w_mem(d.length);C.HEAPU8.set(d,p);const r=new Uint32Array(1);crypto.getRandomValues(r);if(!C._w_init(p,d.length,r[0]))throw Error('This browser can\u2019t show 3D pictures (WebGL is off).');
+  H8=C.HEAPU8;const S=(a,n,t)=>new t(H8.buffer,a,n);L=S(C._w_look(0),82,Uint8Array);LT=S(C._w_look(1),82,Uint8Array);P=S(C._w_pose(0),18,Int8Array);PT=S(C._w_pose(1),18,Int8Array);bufp=C._w_buf();
+  for(let i=C._w_ncast()-1;i>=0;i--){C._w_castname(i);const[a,k]=C.UTF8ToString(bufp).split('|');CAST.unshift([i,a,k]);}CAST.sort((a,b)=>!!b[2]-!!a[2]);C._w_cast(1+r[0]%29);P.set(PRESET.Wave);let s=keepd?.s;if(!s)try{s=localStorage.getItem('palsports-draft');}catch{}if(s)try{const o=JSON.parse(s);if([78,80,82].includes(o.l.length)&&o.p.length===18)put(o);}catch{}
+  if(keepd){if(TABS.includes(keepd.tab))tab=keepd.tab;sport=keepd.sport||sport;}
+  window.claude?.hot?.snapshot?.(()=>({s:JSON.stringify(state()),tab,sport}));commit();past=[];after();show();requestAnimationFrame(frame);ready=true;
+  dl=await window.claude?.use?.('downloads')||null;if(dl&&tab==='Save')show();}catch(e){body.textContent='';body.append(el('h2',{},'The PAL maker could not start'),el('p',{},String(e.message||e)));}}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+window.__pal={dfile,dload,get L(){return L;},get P(){return P;},str,code,file,load,set tab(t){tab=t;show();}};
+}
+</script></body></html>

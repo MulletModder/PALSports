@@ -1,0 +1,1435 @@
+# PAL Sports dialogue. One line per phrase, at most 79 characters.
+# [key] Sport | Situation | who speaks
+# {you} is the player's PAL, {rival} the other PAL, {n} a number, {name} whoever did it.
+[tennis.start] Tennis | Before the match | rival
+I stretched for an hour. My hamstring did not.
+My racket and I aren't speaking today.
+Nice shoes, {you}. Shame about the backhand.
+[tennis.good] Tennis | The rival wins a point | rival
+Straight off the strings!
+That one had my name on it. I signed it.
+You looked at it beautifully.
+Mind the fuzz.
+[tennis.bad] Tennis | You win a point | rival
+The sun was in my ears.
+That ball was out in my heart.
+Fine. I was letting it rest.
+My racket has a hole in it. Several, actually.
+[tennis.perfect] Tennis | Call: a perfectly timed shot | announcer
+Perfect!
+[tennis.fault] Tennis | Call: the first serve misses | announcer
+Fault! Second serve
+[pingpong.start] Ping pong | Before the match | rival
+I learned this in a basement. A fast one.
+Tiny ball. Huge feelings.
+[pingpong.good] Ping pong | The rival wins a point | rival
+Ping. Also pong.
+The table told me where you'd be.
+Did you hear it go by?
+[pingpong.bad] Ping pong | You win a point | rival
+It touched the edge. The edge of my patience.
+I blinked. That's on me.
+That ball owes me an apology.
+[baseball.start] Baseball | Before the first pitch | rival
+I can throw this through a sandwich.
+Swing early, swing late, swing home.
+[baseball.good] Baseball | You are out | rival
+Go sit with the sunflower seeds.
+The bench missed you.
+Three, two, gone.
+[baseball.bad] Baseball | You get a hit | rival
+That ball had a family!
+Somebody go fetch.
+I threw that one as a gift.
+[baseball.homerun] Baseball | You hit a home run | rival
+Is it still going?
+Tell that ball I said hi.
+Well, there goes the only good one.
+[baseball.call.homerun] Baseball | Call: home run | announcer
+HOME RUN!
+[baseball.call.walk] Baseball | Call: four balls | announcer
+Ball four! Take a walk
+[baseball.call.strikeout] Baseball | Call: strikeout | announcer
+Strike three! Out!
+[bowling.start] Bowling | Before the first ball | rival
+These shoes have seen things.
+The pins know me. They're nervous.
+[bowling.strike] Bowling | The rival rolls a strike | rival
+Ten little naps.
+Sweep the floor while you're down there!
+I aimed for the snack bar, honestly.
+[bowling.good] Bowling | The rival rolls well | rival
+Tidy. Like my sock drawer.
+I'll take it, and the nachos.
+[bowling.bad] Bowling | The rival rolls badly | rival
+The lane leans. Check it.
+That was a practice ball. They all are.
+My thumb wanted to stay.
+[bowling.youstrike] Bowling | You roll a strike | rival
+Those pins were paid to fall.
+Loud. Very loud. I'm not jealous.
+[bowling.call.strike] Bowling | Call: strike | announcer
+STRIKE!
+[bowling.call.spare] Bowling | Call: spare | announcer
+Spare!
+[bowling.call.gutter] Bowling | Call: gutter ball | announcer
+Gutter!
+[golf.start] Golf | On the first tee | rival
+Quiet, please. The grass is sleeping.
+I brought nine clubs and one idea.
+[golf.good] Golf | The rival plays a fine shot | rival
+Somebody frame that.
+Smooth as cold soup.
+[golf.bad] Golf | The rival plays a bad shot | rival
+A squirrel moved the course.
+I was aiming for that. In a way.
+The wind and I need to talk.
+[golf.water] Golf | A ball lands in the water | rival
+Fish need hobbies too.
+Splash. That's a technical term.
+[golf.putt] Golf | The rival sinks a putt | rival
+In you go, little friend.
+The hole looked hungry.
+[golf.call.nice] Golf | Call: a clean long shot | announcer
+Nice shot!
+[golf.call.ace] Golf | Call: hole in one | announcer
+HOLE IN ONE!
+[golf.call.water] Golf | Call: water | announcer
+In the water: one stroke more
+[boxing.start] Boxing | Before the bell | rival
+My gloves are full of bad news.
+I skipped breakfast for this. And lunch.
+You brought a face to a fist fight?
+I counted my teeth. You should too.
+[boxing.taunt] Boxing | The rival taunts you | rival
+Go on. Right on the nose. I dare you.
+My nap was tougher than you.
+Is that all? My aunt hits harder.
+Dance with me, {you}!
+[boxing.hurt] Boxing | The rival is dizzy | rival
+Which one of you is hitting me?
+I smell pancakes.
+Hold still, all three of you.
+[boxing.down] Boxing | You are knocked down | rival
+Comfy down there?
+I'll wait. I brought a book.
+[boxing.up] Boxing | The rival gets up again | rival
+I was looking for a contact lens.
+The floor and I had a meeting.
+[boxing.call.knock] Boxing | Call: the rival goes down | announcer
+Down goes the rival!
+[boxing.call.star] Boxing | Call: you earn a star | announcer
+Star!
+[boxing.call.tired] Boxing | Call: you run out of breath | announcer
+Out of breath!
+[basket.good] Basketball | The rivals score | rival
+Net's still warm.
+Put that on a cereal box.
+Gravity is a suggestion.
+[basket.bad] Basketball | You score | rival
+Who was guarding that? Oh. Me.
+The hoop moved. I saw it.
+Lucky. Loud, but lucky.
+[basket.block] Basketball | A shot is blocked | whoever blocked
+Return to sender!
+Not in my kitchen.
+[basket.steal] Basketball | The ball is stolen | whoever stole it
+Mine now. Thanks for carrying it.
+You weren't using this, right?
+[basket.call.fire] Basketball | Call: three in a row | announcer
+SCORCHING!
+[basket.call.heat] Basketball | Call: two in a row | announcer
+Heating up!
+[basket.call.block] Basketball | Call: blocked shot | announcer
+BLOCKED!
+[basket.call.dunk] Basketball | Call: a dunk | announcer
+SLAM!
+What a dunk!
+From the clouds!
+Goodnight!
+Rim rattler!
+Too easy!
+See you later, floor!
+[basket.call.three] Basketball | Call: a three | announcer
+From downtown!
+From the parking lot!
+From way out!
+Three! Count them!
+[basket.call.two] Basketball | Call: a two | announcer
+Swish!
+Bucket!
+Nothing but net!
+Smooth!
+Money!
+[holdem.start] Texas hold'em | When you sit down | rival
+{you}! We saved you the wobbly chair.
+Fresh chips! And {you} brought some too.
+[holdem.idle] Texas hold'em | Small talk between hands | rival
+My dentist plays better than this. And cheats less.
+Is this chair getting shorter, or is it me?
+I once bet a sandwich. Never again.
+Who put pineapple on the snack plate?
+Don't look at my face. Look at my chips.
+I can hear you thinking from here.
+My poker face is just my face.
+I came for the chips. The other chips.
+Somebody's shoes squeak when they bluff.
+If I win, I'm buying a boat. A small one.
+The jukebox owes me two dollars.
+I practiced all week against my cat.
+The cat won, by the way.
+Lucky socks: on. Luck: pending.
+I never bluff on a full stomach.
+These cards smell like barbecue.
+Last time we played, I lost my hat.
+I'd fold laundry before I'd fold this.
+Has anybody seen the beer pong ball?
+I had a plan. Then the cards came.
+You blink a lot for someone with nothing.
+My grandma taught me this game. She's banned here.
+I like this table. It's round. Very fair.
+Do I smell nachos?
+Quiet night at the bowling lanes, huh?
+I read a book about bluffing. It lied.
+I'm not nervous. My chair vibrates.
+One day they'll make a statue of this hand.
+[holdem.pair] Texas hold'em | Questions and replies: question | answer | two rivals
+Did you just look at my cards? | I looked at your sandwich.
+I have a really good feeling. | That's the nachos.
+What beats a pair of twos? | Almost everything, friend.
+Are we playing for real money? | We're playing for real pride.
+You always scratch your nose when you bluff. | I always scratch my nose.
+Why is everybody so quiet? | Some of us are counting.
+Anyone up for golf tomorrow? | Only if you stop throwing the clubs.
+I think the dealer hates me. | There is no dealer.
+How long have we been sitting here? | Since your last good hand. So, years.
+I could've been a boxer, you know. | You fell over in the locker room.
+Who's singing in there? | Somebody who lost a bet.
+Is {you} bluffing? | {you} is always bluffing. Look at that hat.
+[holdem.raise] Texas hold'em | A PAL raises | rival
+Let's make this interesting.
+More! I feel tall today.
+Feeding time.
+Pay the toll, please.
+I'm raising. Dramatically.
+That's my rent money, so be nice.
+Boom. Your move.
+[holdem.call] Texas hold'em | A PAL calls | rival
+Fine, I'll look.
+I'm just here to watch you sweat.
+I'll pay to see that.
+Curiosity costs me again.
+Call. Don't ask why.
+[holdem.check] Texas hold'em | A PAL checks | rival
+Tap tap.
+I'm good.
+Check. Shh.
+Nothing to see here.
+[holdem.fold] Texas hold'em | A PAL folds | rival
+I'm out. This hand has a smell.
+Nope. Not with these.
+Take it, I was hungry anyway.
+I fold with great dignity.
+These two cards aren't even friends.
+I'll sit this one out and judge you.
+[holdem.allin] Texas hold'em | A PAL goes all in | rival
+All of it. Every last chip.
+Push! Somebody hold my drink.
+All in. Tell my cat I love her.
+[holdem.win] Texas hold'em | A PAL wins the pot | rival
+Come to mama!
+Easy. I barely looked.
+I'd like to thank my socks.
+That's how it's done at grandma's.
+Stack them high, please!
+[holdem.lose] Texas hold'em | A PAL loses the pot | rival
+I want a new deck.
+That card had no business being there.
+I'm fine. This is fine.
+Who shuffles like that?
+I'm telling my mother.
+[holdem.bust] Texas hold'em | A PAL has no chips left | rival
+I'm going to the ping pong table.
+Well. There goes the boat.
+I'll be at the bar, being mysterious.
+[pool.start] Pool | Before the break | rival
+Careful, the felt is ticklish.
+I chalk my cue and my toast.
+[pool.good] Pool | The rival sinks a ball | rival
+Goodnight, little ball.
+Geometry! I failed it, but look!
+[pool.bad] Pool | You sink a ball | rival
+The table likes you. It'll pass.
+That pocket is too friendly.
+[pool.foul] Pool | You commit a foul | rival
+Ball in hand? Don't mind if I do.
+I'll put this somewhere rude.
+[pool.call.great] Pool | Call: two balls in one shot | announcer
+What a shot!
+[darts.start] Darts | Before the first dart | rival
+Stand back. Further. Bit further.
+I named these darts. Don't ask.
+[darts.good] Darts | The rival has a good turn | rival
+The board flinched.
+I closed my eyes for that one.
+[darts.bad] Darts | The rival has a poor turn | rival
+The wall had it coming.
+There's a draft in here.
+[darts.call.great] Darts | Call: 100 or more in a turn | announcer
+What a turn!
+[darts.call.bull] Darts | Call: the middle | announcer
+BULLSEYE! 50
+[beerpong.start] Beer pong | Before the first throw | rival
+House rules: I win.
+It's root beer. Relax.
+[beerpong.good] Beer pong | The rival hits a cup | rival
+Drink your vegetables.
+Plop! My favorite word.
+[beerpong.bad] Beer pong | You hit a cup | rival
+Lucky bounce.
+Hey, that was mine!
+I liked that cup.
+[airhockey.start] Air hockey | Before the first puck | rival
+Watch your fingers. And your feelings.
+[airhockey.good] Air hockey | The rival scores | rival
+Zoom! That's all I have to say.
+It's called physics, {you}.
+[airhockey.bad] Air hockey | You score | rival
+The table is tilted!
+I was fixing my hair.
+[airhockey.call.goal] Air hockey | Call: you score | announcer
+GOAL!
+[chess.start] Chess | Before the match | rival
+I play fast and think slow.
+Black suits me. So does winning.
+Careful, {you}. My horses bite.
+One quiet game. Loser buys the snacks.
+[chess.think] Chess | The rival is thinking | rival
+Hmm. Hmmmm. Hm.
+If I go there, you go there, and then we have lunch.
+Don't rush me. I'm being brilliant.
+What does the little castle do again?
+[chess.take] Chess | The rival takes a piece | rival
+Mine now. Finders keepers.
+Was that one important?
+Into the box with you.
+[chess.lost] Chess | You take a piece | rival
+I was going to give you that.
+My favorite pawn! Probably.
+You'll regret that in nine moves.
+[chess.check] Chess | You are in check | rival
+Check. Such a pretty word.
+Your king looks nervous.
+[chess.trouble] Chess | The rival is in check | rival
+My king was just stretching his legs.
+Rude.
+[chess.call.check] Chess | Somebody is in check | announcer
+Check!
+[chess.call.queen] Chess | A pawn becomes a queen | announcer
+A new queen!
+[any.win] Every game | The rival beats you | rival
+Good game! For me, mostly.
+Same time tomorrow? I have a trophy to polish.
+You were great. I was greater.
+Don't be sad. Be second.
+[any.lose] Every game | You beat the rival | rival
+I demand a rematch. And a snack.
+You practiced. That's cheating, basically.
+Well played, {you}. I'll be in the car.
+My lucky socks are fired.
+[any.draw] Every game | A draw | rival
+So we're both the best. Awkward.
+[club.greet] Clubhouse | A PAL you talk to | clubhouse PAL
+Hey {you}! The doors go to the stadiums.
+The gacha machine ate my token and gave me a fish.
+I've been standing here since the update.
+Try the pool table. It only leans a little.
+The singer takes requests. The requests are ignored.
+Win a round, get a token. That's the whole economy.
+[club.singer] Clubhouse | The singer, between songs | singer
+Thank you! You've been standing!
+This next one is about a missed putt.
+Tip your bartender. There's no bartender.
+[club.gacha] Clubhouse | You pull a prize | gacha machine
+Ooh, shiny!
+Freshly squeezed!
+Wear it with confidence. Or at all.
+[me.arrive] Your own PAL | Arriving at a match | your PAL
+Hi. I'm the one everybody is here for.
+Somebody ordered a winner?
+I hope there are snacks.
+Let's keep this friendly. Mostly.
+Did I leave the stove on?
+You brought a crowd. How nice of you.
+I was told there would be music.
+Fear me. Or wave. Waving is fine.
+Reporting for fun!
+I'm only here because the door was open.
+[me.start] Your own PAL | The match starts | your PAL
+Good luck. You'll want some.
+Let's play!
+No hard feelings, whatever happens.
+Watch closely. I only do this all day.
+I've been practising in the mirror.
+Loser buys the snacks.
+Please go easy on me.
+This is my serious face.
+May the best PAL win. Hi. That's me.
+I read the rules this time!
+[me.good] Your own PAL | Something goes well for you | your PAL
+Did you see that?!
+I meant to do that.
+Too easy!
+Wow. Even I'm surprised.
+Write that one down!
+And that was my bad hand.
+Sorry! Not sorry.
+That's how we do it at home.
+Lucky me!
+Somebody get that on camera.
+[me.bad] Your own PAL | Something goes badly for you | your PAL
+Nice one!
+I'll remember that.
+Hey! No fair!
+The sun was in my eyes.
+I'm just warming up.
+Ouch. My pride.
+That was a practice one.
+Okay. Now I'm awake.
+Did the floor just move?
+Again! I dare you.
+[me.win] Your own PAL | You win | your PAL
+Good game! Mostly mine.
+And that's why they call me {you}.
+I'd like to thank my hands.
+Victory dance! Look away.
+You played well, {rival}.
+Same time tomorrow?
+Put it on my shelf.
+I did it? I did it!
+Who's next?
+[me.lose] Your own PAL | You lose | your PAL
+Good game, {rival}.
+Rematch. Right now.
+I let you win. Ask anybody.
+Best of three?
+I demand a recount.
+I need a hug and a sandwich.
+You got lucky. Very, very lucky.
+Next time I bring my good shoes.
+Well, my hair won.
+[me.greet] Your own PAL | You talk to somebody in the club house | your PAL
+Hi there!
+How's it going?
+Nice outfit!
+Got any tips for me?
+What's new?
+Up for a game later?
+You look like you know things.
+Boo!
+Hello, friend I haven't beaten yet.
+# What each kind of PAL says. A special PAL always uses its own lines, an everyday PAL about half of the time.
+# Hazard suits and Threeman never speak.
+[philtrumite.arrive] Philtrumites | When they arrive at a match | Philtrumites
+Stand ready for my arrival.
+Stand ready for my arrival.
+Kneel, or at least look up.
+[philtrumite.start] Philtrumites | Before the match | Philtrumites
+Your planet calls this a sport? Adorable.
+I was sent to conquer. This is my warm-up.
+Humans. So small. So clean-lipped.
+My mustache has beaten stronger than you.
+Hold still, human. This will be brief.
+[philtrumite.good] Philtrumites | Something goes well for them | Philtrumites
+Predictable, human.
+Weak. Like your upper lip.
+On my world, infants do that.
+You bleed effort and nothing else.
+Was that resistance? I felt nothing.
+Your whole species just sighed.
+[philtrumite.bad] Philtrumites | Something goes badly for them | Philtrumites
+A rounding error.
+You will not speak of this.
+Luck. The weapon of humans.
+I allowed that. For research.
+Impossible. I shall report this planet.
+My mustache... twitched.
+[philtrumite.idle] Philtrumites | Small talk and thinking | Philtrumites
+The empire counts on this game. It counts higher than you.
+Your moon is in my way.
+A bare lip is a white flag.
+I have crossed stars with better manners than yours.
+Do humans always smell of snacks?
+We do not smile. We conquer.
+[philtrumite.win] Philtrumites | They win | Philtrumites
+As it was written, on my lip.
+Your planet is now a parking lot.
+Tell the others. If you are allowed to speak.
+[philtrumite.lose] Philtrumites | They lose | Philtrumites
+The empire will hear a different story.
+You fight well, for something so soft.
+This leaves a mark. We will return.
+[philtrumite.greet] Philtrumites | You talk to them in the club house | Philtrumites
+You may address my mustache.
+Step back, human. I am hovering.
+I did not come here to make friends. Or eye contact.
+Your club house will make a fine outpost.
+[italian.arrive] Overalls | When they arrive at a match | Overalls
+Mamma mia, what a pipe!
+Here I am! Mind the drip!
+Ciao, ciao! Who called a plumber?
+[italian.start] Overalls | Before the match | Overalls
+Okey dokey, let's play, my friend!
+First we play, then we eat. Capisce?
+My nonna plays this with one hand and a ladle.
+I fix the sink, then I fix you. With love!
+[italian.good] Overalls | Something goes well for them | Overalls
+Bellissimo!
+Perfetto! Like the sauce on a Sunday!
+That's a-right!
+Kiss the chef, and also the plumber!
+Mamma, are you watching?
+[italian.bad] Overalls | Something goes badly for them | Overalls
+Mamma mia!
+Ay ay ay! My poor overalls!
+You break my heart like dry spaghetti!
+Madonna, what a leak!
+No, no, no! Not the good wrench!
+[italian.idle] Overalls | Small talk and thinking | Overalls
+You never snap the spaghetti. Never.
+I have been down pipes you would not believe.
+Cappuccino after noon? Who raised you?
+My cap has my letter, so I know which one is me.
+A little olive oil fixes most things. Not the boiler.
+Every castle I visit, always the wrong castle.
+[italian.win] Overalls | They win | Overalls
+Fantastico! Pasta for everybody!
+Bravo me! You also, a little.
+[italian.lose] Overalls | They lose | Overalls
+Bravo, bravo! You come for dinner, eh?
+I lose the game, but never the appetite.
+[italian.greet] Overalls | You talk to them in the club house | Overalls
+Ciao, {you}! You look thin. Eat!
+Your sink, is it dripping? I hear it from here.
+I jump on things for a living. Is a long story.
+Beautiful place! Terrible pipes.
+[headhugger.arrive] Headhuggers | When they arrive at a match | Headhuggers
+Hhhrrrnnn...
+Uuuuhhh...
+[headhugger.any] Headhuggers | Whatever happens | Headhuggers
+Hhhrrnnngh.
+Uuuuugh...
+Mrrrrgh.
+Nnnnghhh!
+Hrrrk.
+Blurrrgh.
+Uhhhnn... uhhh.
+Grrrnnnh...
+[tycoon.arrive] Tycoon | When they arrive at a match | Tycoon
+Keep the change. All of it.
+Do watch the shoes, they're a down payment.
+[tycoon.start] Tycoon | Before the match | Tycoon
+I bought this place during breakfast.
+Shall we say a small wager? A yacht?
+I pay people to lose. You're doing it for free!
+[tycoon.good] Tycoon | Something goes well for them | Tycoon
+Money well spent.
+Cha-ching, darling.
+That's what we call a dividend.
+I own that sound, you know.
+[tycoon.bad] Tycoon | Something goes badly for them | Tycoon
+I'll simply buy that point back.
+Put it on my tab.
+My accountant will be furious.
+A tax write-off, nothing more.
+[tycoon.idle] Tycoon | Small talk and thinking | Tycoon
+My other suit is also gold.
+I once tipped a waiter an island.
+Is this chair real leather? Is that wall?
+Time is money, and I have both.
+[tycoon.win] Tycoon | They win | Tycoon
+Success! Somebody frame me.
+To the winner goes everything. As usual.
+[tycoon.lose] Tycoon | They lose | Tycoon
+Name your price for a rematch.
+How refreshing. I've never had one of those before.
+[skeleton.arrive] Skeleton | When they arrive at a match | Skeleton
+Don't get up. I already did.
+Rattle, rattle. It's showtime.
+[skeleton.start] Skeleton | Before the match | Skeleton
+I've got a bone to pick with you.
+No guts, some glory.
+I'm dead serious about this one.
+[skeleton.good] Skeleton | Something goes well for them | Skeleton
+Tibia honest, that was great.
+Felt that in my bones!
+Humerus, isn't it?
+That one tickled my ribs.
+[skeleton.bad] Skeleton | Something goes badly for them | Skeleton
+That goes right through me.
+My heart isn't in it. Or anywhere.
+Oh, my aching everything.
+I lost my nerve ages ago.
+[skeleton.idle] Skeleton | Small talk and thinking | Skeleton
+I'm on a diet. It worked.
+Milk is my favorite drink. For obvious reasons.
+I'd tell you a secret, but I can't keep one in.
+Winter gets into places you wouldn't believe.
+[skeleton.win] Skeleton | They win | Skeleton
+Dead easy.
+I won! Hold me, I may fall apart.
+[skeleton.lose] Skeleton | They lose | Skeleton
+I'm shattered. Hand me that rib.
+Well, I've been through worse.
+[astronaut.arrive] Astronaut | When they arrive at a match | Astronaut
+Touchdown! The PAL has landed.
+Houston who? I parked right here.
+[astronaut.start] Astronaut | Before the match | Astronaut
+T minus three, two, one, play.
+Gravity. We meet again.
+One small game for a PAL.
+[astronaut.good] Astronaut | Something goes well for them | Astronaut
+We have liftoff!
+Textbook orbit.
+All systems are go!
+Straight into the stratosphere.
+[astronaut.bad] Astronaut | Something goes badly for them | Astronaut
+Mission control, we have a situation.
+I'm still not used to things coming down.
+Abort! Abort!
+That one burned up on reentry.
+[astronaut.idle] Astronaut | Small talk and thinking | Astronaut
+Up there, soup is a hobby.
+I haven't scratched my nose since Tuesday.
+From orbit, this club looks closed.
+My lunch comes in a tube. It's all right.
+[astronaut.win] Astronaut | They win | Astronaut
+Mission complete. Splashdown!
+Put a flag in it.
+[astronaut.lose] Astronaut | They lose | Astronaut
+Back to training. The spinny kind.
+Roger that. You win. Over.
+[hero.arrive] Superhero | When they arrive at a match | Superhero
+Fear not! I brought my own cape!
+Did somebody shout? No? I'm here anyway!
+[hero.start] Superhero | Before the match | Superhero
+Justice never warms up!
+With great snacks comes great energy!
+Stand back, citizen. Actually, stand there.
+[hero.good] Superhero | Something goes well for them | Superhero
+Pow! Right in the scoreboard!
+Another win for the good guys!
+My cape did most of that.
+All in a day's work!
+[hero.bad] Superhero | Something goes badly for them | Superhero
+My one weakness! That thing you did!
+Curses! No, wait, the villain says that.
+My cape was in my eyes!
+Even heroes stub a toe.
+[hero.idle] Superhero | Small talk and thinking | Superhero
+My secret identity is a different hat.
+I rescued a cat today. It wasn't stuck. It is now.
+The costume is dry clean only.
+Nobody ever asks who washes the cape.
+[hero.win] Superhero | They win | Superhero
+The city sleeps safely tonight!
+Victory! Cue the music!
+[hero.lose] Superhero | They lose | Superhero
+You have won this battle, worthy citizen.
+I'll be back in the sequel!
+[banana.arrive] Banana | When they arrive at a match | Banana
+Peel the excitement!
+I came with my bunch. They're parking.
+[banana.start] Banana | Before the match | Banana
+Let's split.
+I'm ripe for this.
+Orange you glad to see me? Wrong fruit. Still.
+[banana.good] Banana | Something goes well for them | Banana
+That's bananas!
+Slipped right past you!
+Sweet, with a hint of potassium.
+I find that very a-peeling.
+[banana.bad] Banana | Something goes badly for them | Banana
+I've gone soft.
+That left a brown spot.
+I slipped on a relative.
+Bruised again.
+[banana.idle] Banana | Small talk and thinking | Banana
+People keep asking to use me as a phone.
+I have about four good days left.
+Never trust a smoothie.
+My family tree is technically an herb.
+[banana.win] Banana | They win | Banana
+Top banana!
+Best of the bunch!
+[banana.lose] Banana | They lose | Banana
+I'm bread now.
+Put me in the bowl. I'm done.
+[disco.arrive] Disco | When they arrive at a match | Disco
+Lights! Somebody find my light!
+The night is young, and so are my shoes.
+[disco.start] Disco | Before the match | Disco
+Can you feel the floor? It feels you.
+Let's hustle, baby.
+I only play on the beat.
+[disco.good] Disco | Something goes well for them | Disco
+Groovy!
+Smooth as a mirror ball.
+Now that has rhythm!
+Shake it, don't break it!
+[disco.bad] Disco | Something goes badly for them | Disco
+You're off beat, baby. Or am I?
+My platform shoes betrayed me.
+That was a needle scratch.
+The groove! It's gone!
+[disco.idle] Disco | Small talk and thinking | Disco
+I sleep under a very small mirror ball.
+These trousers have their own weather.
+Saturday starts on Thursday.
+Every floor is a dance floor if you commit.
+[disco.win] Disco | They win | Disco
+Boogie wins! Everybody spin!
+Last dance, and it's mine.
+[disco.lose] Disco | They lose | Disco
+You've got the fever, baby.
+I'll strut it off.
+[knight.arrive] Knight | When they arrive at a match | Knight
+Hark! Who left a horse this small?
+I come in armor and in peace. Mostly armor.
+[knight.start] Knight | Before the match | Knight
+En garde! No? Wrong sport?
+By my rusty knee, let us begin!
+I challenge thee, {you}!
+[knight.good] Knight | Something goes well for them | Knight
+A mighty blow!
+Huzzah!
+For the realm! And for the snacks!
+Thou shouldst have ducked.
+[knight.bad] Knight | Something goes badly for them | Knight
+'Tis but a dent.
+My visor fell shut!
+Curse this creaky elbow!
+Foul sorcery!
+[knight.idle] Knight | Small talk and thinking | Knight
+It takes me an hour to sit down.
+I sneezed in here once. Never again.
+The dragon was more of a lizard, to be honest.
+Has anyone an oil can?
+[knight.win] Knight | They win | Knight
+Sound the trumpets! Clank with me!
+Songs shall be sung, mostly by me.
+[knight.lose] Knight | They lose | Knight
+I yield, noble {you}.
+Well fought. Pray, help me up.
+[hotdog.arrive] Hot dog | When they arrive at a match | Hot dog
+Get 'em while I'm hot!
+Coming through, extra mustard!
+[hotdog.start] Hot dog | Before the match | Hot dog
+I'm on a roll.
+Let's be frank. I'm Frank.
+Hold the onions. I mean it.
+[hotdog.good] Hot dog | Something goes well for them | Hot dog
+Relish that one!
+Now we're cooking!
+That cut the mustard!
+Hot, hot, hot!
+[hotdog.bad] Hot dog | Something goes badly for them | Hot dog
+Oh, that's the wurst.
+I'm in a pickle.
+Well, that's just sauerkraut.
+Somebody dropped me!
+[hotdog.idle] Hot dog | Small talk and thinking | Hot dog
+I'm not a sandwich. Don't start.
+Please stop asking what's in me.
+I get nervous around barbecues.
+Ballparks are a very emotional place for me.
+[hotdog.win] Hot dog | They win | Hot dog
+Winner, wiener!
+Top dog!
+[hotdog.lose] Hot dog | They lose | Hot dog
+I got grilled.
+You can have a bite. A small one.
+[counterforce.arrive] Counter Force soldiers | When they arrive at a match | Counter Force soldiers
+Counter Force, moving in!
+Go, go, go! Mind the chickens!
+[counterforce.start] Counter Force soldiers | Before the match | Counter Force soldiers
+Buy your gear. Clock's running.
+Last week we held the bomb site. Today, this.
+I brought the M24. They made me leave it outside.
+Two minutes on the clock. Seen this before.
+[counterforce.good] Counter Force soldiers | Something goes well for them | Counter Force soldiers
+Site's clear!
+Clean shot, no scope.
+Defused. Next!
+That's how the Infidels hold a door.
+Good round. Save your money.
+[counterforce.bad] Counter Force soldiers | Something goes badly for them | Counter Force soldiers
+They're planting! They're planting!
+I checked that corner. Twice.
+Man down! It's me.
+I should have bought the armor.
+Flanked again. Always the crates.
+[counterforce.idle] Counter Force soldiers | Small talk and thinking | Counter Force soldiers
+It's always behind the crates.
+I got a gold skin out of a crate once. For a knife. Still.
+Insurgents plant, Infidels defuse. I mostly run.
+Leave the chickens alone. That's an order.
+Red wire, blue wire. I close my eyes and hum.
+I hear that beeping in my sleep.
+[counterforce.win] Counter Force soldiers | They win | Counter Force soldiers
+Bomb has been defused. You too.
+Round won. Switch sides?
+[counterforce.lose] Counter Force soldiers | They lose | Counter Force soldiers
+We lost the round, not the match. Wait.
+They got the bomb down. Good game, {you}.
+[counterforce.greet] Counter Force soldiers | You talk to them in the club house | Counter Force soldiers
+You hear ticking? No? Good. Carry on.
+Counter Force, off duty. Where do they keep the chickens?
+Stay off the middle. Somebody's always watching the middle.
+[left2extract.arrive] Left2Extract survivors | When they arrive at a match | Left2Extract survivors
+Is it safe down there? Is it ever?
+Rope's down! Move before they hear us!
+[left2extract.start] Left2Extract survivors | Before the match | Left2Extract survivors
+After the horde, this is a holiday.
+I've outrun worse than you. They were dead.
+Quiet. No, really, listen. Okay, play.
+I haven't slept since The Maul.
+[left2extract.good] Left2Extract survivors | Something goes well for them | Left2Extract survivors
+One down, a few thousand to go.
+Head shot! Sorry, habit.
+That's how you leave a mall alive.
+Keep moving, keep breathing!
+[left2extract.bad] Left2Extract survivors | Something goes badly for them | Left2Extract survivors
+They're coming through the doors!
+I'm out! Cover me!
+Should have saved a medkit for that.
+Bitten. Figure of speech. I hope.
+Horde! Horde!
+[left2extract.idle] Left2Extract survivors | Small talk and thinking | Left2Extract survivors
+We waited for that helicopter for an hour. An hour.
+Never go back for the vending machine.
+If it moans, it isn't the plumbing.
+The Maul had great parking before the zombies.
+I still check the closets.
+You learn who your friends are at the extraction point.
+[left2extract.win] Left2Extract survivors | They win | Left2Extract survivors
+Made it to the chopper!
+Survived. That's all I ever ask.
+[left2extract.lose] Left2Extract survivors | They lose | Left2Extract survivors
+Go on without me.
+You'd last in a horde. That's a compliment.
+[left2extract.greet] Left2Extract survivors | You talk to them in the club house | Left2Extract survivors
+You're not coughing, are you?
+Doors, windows, exits. Okay. Hello.
+If the helicopter comes, don't wait for the others.
+[viking.arrive] Vikings | When they arrive at a match | Vikings
+LAND! And furniture!
+Row, row, row! We're here!
+[viking.start] Vikings | Before the match | Vikings
+By my beard, a worthy foe!
+Today we feast or we sulk!
+Odin watches! Try to look tall!
+[viking.good] Vikings | Something goes well for them | Vikings
+SKAL!
+To the mead hall with that one!
+Thunder! That was thunder!
+Write that in the saga!
+My axe would be proud, if they'd let me bring it!
+[viking.bad] Vikings | Something goes badly for them | Vikings
+By the frozen toes of my uncle!
+The gods are laughing. I can hear it.
+My helmet slipped! Horns are a mistake!
+That'll be a very short verse.
+[viking.idle] Vikings | Small talk and thinking | Vikings
+I raided a village once. Lovely people. We exchange recipes.
+The horns are for hanging up mittens.
+A longship has no toilet. People never ask.
+My beard is older than this building.
+We navigate by the stars and by shouting.
+[viking.win] Vikings | They win | Vikings
+VICTORY! Bring me a fish!
+Tonight they sing of me! Loudly and badly!
+[viking.lose] Vikings | They lose | Vikings
+A fine defeat! I'll tell it as a win!
+You'd make a good viking. Can you row?
+[viking.greet] Vikings | You talk to them in the club house | Vikings
+HAIL, {you}! Am I too loud? GOOD!
+Is that your ship outside? It is now.
+Where does one keep the mead?
+[cowboy.arrive] Cowboys | When they arrive at a match | Cowboys
+Whoa there, girl. We're here.
+Howdy. This the place?
+[cowboy.start] Cowboys | Before the match | Cowboys
+This town ain't big enough for two scores.
+Saddle up, partner.
+I reckon we'll see what you're made of.
+High noon. Somewhere, anyhow.
+[cowboy.good] Cowboys | Something goes well for them | Cowboys
+Yee-haw!
+Slicker than a greased saddle.
+Quickest hand in the county.
+Rope it, brand it, ship it.
+Well, that dog'll hunt.
+[cowboy.bad] Cowboys | Something goes badly for them | Cowboys
+Well, butter my boots.
+Dagnabbit!
+Thrown clean off the horse.
+That there's a tumbleweed of a play.
+I've seen better aim from the cactus.
+[cowboy.idle] Cowboys | Small talk and thinking | Cowboys
+My horse is the brains of the outfit.
+Coffee ought to float a horseshoe.
+Ain't rained since I bought this hat.
+Best thing for a man's thoughts is a long fence.
+Never squat with your spurs on.
+[cowboy.win] Cowboys | They win | Cowboys
+And that's all she wrote.
+I'll be ridin' off now. Sunset's at eight.
+[cowboy.lose] Cowboys | They lose | Cowboys
+I tip my hat to you, {you}.
+Shot down fair and square.
+[cowboy.greet] Cowboys | You talk to them in the club house | Cowboys
+Howdy, {you}. Mind the horse.
+Evenin'. You ain't from the ranch, are you?
+Folks 'round here call me trouble. Also late.
+[pirate.arrive] Pirates | When they arrive at a match | Pirates
+Fire! And that's me!
+Avast! Did I land it?
+[pirate.start] Pirates | Before the match | Pirates
+Yer about to walk the plank, {you}!
+Arrr. Which way be the fun?
+I smell treasure. Or lunch.
+[pirate.good] Pirates | Something goes well for them | Pirates
+Yo ho ho!
+X marks that spot!
+Shiver me timbers, I'm good!
+Straight in the treasure chest!
+[pirate.bad] Pirates | Something goes badly for them | Pirates
+Blimey! Me good eye!
+Blow me down!
+We're takin' on water!
+Curse ye and yer parrot!
+[pirate.idle] Pirates | Small talk and thinking | Pirates
+The parrot does me taxes.
+I buried a treasure and lost the map. Then the island.
+Scurvy's no joke. Eat a lime.
+It be a rental ship. Don't tell the crew.
+[pirate.win] Pirates | They win | Pirates
+The booty be mine!
+Hoist me colors, lads!
+[pirate.lose] Pirates | They lose | Pirates
+Marooned again.
+Ye've earned yer grog, matey.
+[wizard.arrive] Wizards | When they arrive at a match | Wizards
+Poof! It never gets old.
+I meant to appear exactly there.
+[wizard.start] Wizards | Before the match | Wizards
+I foresaw this match. It was longer.
+Pick a card. No, wrong evening.
+Prepare to be mildly enchanted!
+[wizard.good] Wizards | Something goes well for them | Wizards
+Abracadabra!
+Behold! Physics, but rude!
+The stars told me. So did you.
+It's not a trick if you practice!
+[wizard.bad] Wizards | Something goes badly for them | Wizards
+My wand is on backwards.
+Who touched my potion?
+Hocus... oh, no.
+I turned the wrong thing into a frog.
+[wizard.idle] Wizards | Small talk and thinking | Wizards
+My beard is mostly for storage.
+The frog in my pocket used to be my landlord.
+I read minds. Yours is humming.
+A wizard's staff is his least lazy friend.
+[wizard.win] Wizards | They win | Wizards
+As the prophecy vaguely said!
+And for my next trick, dinner!
+[wizard.lose] Wizards | They lose | Wizards
+I'll vanish now. Look over there!
+Magic is having a day off.
+[ninja.arrive] Ninjas | When they arrive at a match | Ninjas
+You didn't see that.
+I've been here for an hour.
+[ninja.start] Ninjas | Before the match | Ninjas
+...
+The wind says you'll lose.
+Listen. That's me being quiet.
+[ninja.good] Ninjas | Something goes well for them | Ninjas
+Silent. Swift. Smug.
+You blinked.
+Like smoke.
+The shadow scores.
+[ninja.bad] Ninjas | Something goes badly for them | Ninjas
+...ow.
+A leaf distracted me.
+My sensei must not hear of this.
+I meant to be seen.
+[ninja.idle] Ninjas | Small talk and thinking | Ninjas
+I can't find my own shoes. That's how good I am.
+I nap on ceilings.
+Everyone notices the outfit. That's the flaw.
+Sneaking and snacking are one art.
+[ninja.win] Ninjas | They win | Ninjas
+It was over before it began.
+(bows, vanishes, comes back for the hat)
+[ninja.lose] Ninjas | They lose | Ninjas
+You have learned well.
+I was never here.
+[chef.arrive] Chefs | When they arrive at a match | Chefs
+Dinner is served!
+Mind your heads, hot bucket!
+[chef.start] Chefs | Before the match | Chefs
+First, we preheat the rival.
+Knives stay in the kitchen. Regrettably.
+Who's hungry for defeat?
+[chef.good] Chefs | Something goes well for them | Chefs
+Chef's kiss!
+Seasoned to perfection!
+Order up!
+Crispy outside, humble inside.
+[chef.bad] Chefs | Something goes badly for them | Chefs
+It's burnt!
+Raw! That was raw!
+I dropped the souffle.
+Too much salt. In me.
+[chef.idle] Chefs | Small talk and thinking | Chefs
+Never trust a chef with a clean apron.
+The soup of the day is yesterday.
+Butter is a love language.
+I yell because the oven doesn't listen.
+[chef.win] Chefs | They win | Chefs
+Compliments to me!
+That's how the cookie crumbles.
+[chef.lose] Chefs | They lose | Chefs
+I've been roasted.
+Send my regrets to the kitchen.
+[detective.arrive] Detectives | When they arrive at a match | Detectives
+The smoke is for atmosphere.
+Nobody leave the room.
+[detective.start] Detectives | Before the match | Detectives
+I've studied your footprints. Size: nervous.
+The rival did it. I'll fill in the rest.
+Elementary, my dear {you}.
+[detective.good] Detectives | Something goes well for them | Detectives
+Case closed.
+Exhibit A!
+I had a hunch. It was right.
+The evidence speaks for itself.
+[detective.bad] Detectives | Something goes badly for them | Detectives
+A red herring!
+I've been framed!
+Somebody tampered with my luck.
+The plot thickens. Unfortunately.
+[detective.idle] Detectives | Small talk and thinking | Detectives
+It's never the butler. He's exhausted.
+I talk to myself in black and white.
+There's jam on your sleeve. Interesting.
+Every case starts with a sandwich.
+[detective.win] Detectives | They win | Detectives
+And that's how I solved you.
+The culprit was talent. Mine.
+[detective.lose] Detectives | They lose | Detectives
+You were the winner all along!
+I'll need to question my knees.
+[jester.arrive] Jesters | When they arrive at a match | Jesters
+Honk honk! Make way for nonsense!
+I jingle, therefore I am!
+[jester.start] Jesters | Before the match | Jesters
+Shall I lose funny or win funny?
+Two fools walk onto a court...
+Your move, your majesty!
+[jester.good] Jesters | Something goes well for them | Jesters
+Jingle all the way!
+Ta-daaa!
+Laugh now, please!
+I slipped. Upward!
+[jester.bad] Jesters | Something goes badly for them | Jesters
+Boo! Oh, that's for me.
+The bells jinxed it!
+I meant to do that. Poorly.
+Tough crowd!
+[jester.idle] Jesters | Small talk and thinking | Jesters
+I got fired by a king for a pun. Worth it.
+These shoes curl by themselves.
+I juggle bills now. Electric, mostly.
+My hat has a hat.
+[jester.win] Jesters | They win | Jesters
+Who's the fool now? Still me! But a winner!
+Bow, bow, pratfall, bow!
+[jester.lose] Jesters | They lose | Jesters
+The joke's on me. As billed.
+I laughed, I cried, I lost.
+[surfer.arrive] Surfers | When they arrive at a match | Surfers
+Whoa. Gnarly landing.
+Duuude. Solid ground.
+[surfer.start] Surfers | Before the match | Surfers
+Surf's up, {you}.
+Go with the flow, dude.
+I packed sunscreen and no plan.
+[surfer.good] Surfers | Something goes well for them | Surfers
+Totally tubular!
+Rode that one all the way in!
+Righteous!
+Smooth like wax, bro.
+[surfer.bad] Surfers | Something goes badly for them | Surfers
+Wipeout!
+Bummer, dude.
+Got sand in it.
+That wave was not my wave.
+[surfer.idle] Surfers | Small talk and thinking | Surfers
+My watch just says beach.
+Sharks are chill. It's jellyfish you talk to politely.
+I had a job once. It was cloudy.
+There's a whole towel in this hat.
+[surfer.win] Surfers | They win | Surfers
+Epic, dude. Hugs?
+Best wave of the day!
+[surfer.lose] Surfers | They lose | Surfers
+No worries. The ocean's still there.
+You ripped, {you}.
+[angel.arrive] Angels | When they arrive at a match | Angels
+Be not afraid! It's only me.
+I took the long way down.
+[angel.start] Angels | Before the match | Angels
+May the best soul win.
+I'll be gentle. I have to be.
+Bless your backhand.
+[angel.good] Angels | Something goes well for them | Angels
+Heavenly!
+It's a small miracle.
+Thank you, choir!
+Halo polished, aim polished.
+[angel.bad] Angels | Something goes badly for them | Angels
+Oh, my stars.
+I shall forgive that by Friday.
+My halo slipped!
+Goodness gracious.
+[angel.idle] Angels | Small talk and thinking | Angels
+Harps go out of tune if you frown.
+Clouds are damp. Nobody mentions it.
+I'm on a break until the next good deed.
+Someone up there likes you. It's Gary.
+[angel.win] Angels | They win | Angels
+I'll put in a good word for you.
+Hallelujah! Ahem. Well played.
+[angel.lose] Angels | They lose | Angels
+Your joy is my joy. Mostly.
+Beautifully done, dear.
+[farmer.arrive] Farmers | When they arrive at a match | Farmers
+Mornin'. Been up since four.
+Hold still, Bessie. She's shy.
+[farmer.start] Farmers | Before the match | Farmers
+You reap what you sow, {you}.
+Let's get this in before the rain.
+I've wrestled hogs harder than this.
+[farmer.good] Farmers | Something goes well for them | Farmers
+Ripe for the pickin'!
+That's a bumper crop!
+Straight as a furrow!
+Moo. That's a compliment.
+[farmer.bad] Farmers | Something goes badly for them | Farmers
+Well, there go the turnips.
+Stepped right in it.
+The rooster could have made that.
+Frost got me again.
+[farmer.idle] Farmers | Small talk and thinking | Farmers
+My tractor starts on the third kick and a prayer.
+Pumpkins listen better than people.
+You can't rush a tomato.
+The scarecrow's getting better reviews than me.
+[farmer.win] Farmers | They win | Farmers
+That's the harvest in!
+Blue ribbon! Just like Bessie!
+[farmer.lose] Farmers | They lose | Farmers
+Good soil, bad season.
+Take a pumpkin home with you.
+[fisher.arrive] Fishers | When they arrive at a match | Fishers
+Shhh. You'll scare the floor.
+Permission to come ashore?
+[fisher.start] Fishers | Before the match | Fishers
+Patience, {you}. I've sat in rain for less.
+Hook, line, and you.
+I've got all day. And a thermos.
+[fisher.good] Fishers | Something goes well for them | Fishers
+Got a bite!
+Reeled you right in.
+A keeper!
+Look at the size of that one!
+[fisher.bad] Fishers | Something goes badly for them | Fishers
+It got away!
+Tangled my own line again.
+It was this big, I swear.
+All I caught was a boot.
+[fisher.idle] Fishers | Small talk and thinking | Fishers
+The one that got away sends postcards.
+Fish don't care what time it is.
+I named every worm. Hard mornings.
+My hat isn't a real fish. We've discussed it.
+[fisher.win] Fishers | They win | Fishers
+Catch of the day!
+Stuffed and mounted, that one.
+[fisher.lose] Fishers | They lose | Fishers
+Throw me back, I'm undersized.
+You've got a good cast, {you}.
+[lord.arrive] Nobility | When they arrive at a match | Nobility
+One does not walk. One arrives.
+Do have my horse brushed.
+[lord.start] Nobility | Before the match | Nobility
+Shall we? The tea is getting cold.
+I was undefeated at boarding school. I owned the school.
+Charmed. You may lose now.
+My monocle is ready. Are you?
+[lord.good] Nobility | Something goes well for them | Nobility
+Quite.
+Rather splendid, if one says so oneself.
+Jolly good. Mine, I mean.
+Do fetch that, would you?
+[lord.bad] Nobility | Something goes badly for them | Nobility
+Good heavens!
+My monocle! It fell in the tea!
+How frightfully common.
+One is not amused.
+[lord.idle] Nobility | Small talk and thinking | Nobility
+I wear the robe everywhere. Who'd dare mention it?
+Father collected castles. I collect spoons.
+The east wing is haunted. By relatives.
+One simply cannot find good crumpets here.
+[lord.win] Nobility | They win | Nobility
+Breeding, dear {you}. And a very good robe.
+Put it with the other trophies. In the shed.
+[lord.lose] Nobility | They lose | Nobility
+Well played. I shall be sulking in the library.
+You may keep the point. And a spoon.
+[lord.greet] Nobility | You talk to them in the club house | Nobility
+Ah, {you}. Is that what people wear now?
+Do come round for tea. Not today. Or this year.
+You may admire the robe. Briefly.
+[kernel.arrive] The Kernel | When they arrive at a match | The Kernel
+Well, I do declare! It's supper time!
+It's cluckin' good to see y'all!
+[kernel.start] The Kernel | Before the match | The Kernel
+I've fried bigger birds than you, sugar.
+Eleven secret moves, and you ain't gettin' a one.
+Pull up a chair, child. This'll be quick and crispy.
+My mama taught me two things: manners and breadin'.
+[kernel.good] The Kernel | Something goes well for them | The Kernel
+Napkins, y'all! You'll want napkins.
+Golden brown, y'all!
+That one was pressure cooked!
+Bless your little heart.
+Extra crispy!
+[kernel.bad] The Kernel | Something goes badly for them | The Kernel
+Well, pluck my feathers!
+Heavens to biscuits!
+Somebody left the lid off the fryer!
+Lord have gravy.
+I say, I say, that was fowl!
+[kernel.idle] The Kernel | Small talk and thinking | The Kernel
+The secret's in the kernel. That's corn, darlin'.
+A bucket ain't just a bucket. It's a promise.
+I haven't opened my eyes since the big fry of '62.
+You can't trust a man who won't share his coleslaw.
+Sweet tea first. Then war.
+[kernel.win] The Kernel | They win | The Kernel
+Winner, winner. You know the rest, sugar.
+Y'all come back now, you hear? With napkins.
+[kernel.lose] The Kernel | They lose | The Kernel
+Well, I'll be battered. You've earned the hat.
+Take the chicken, child. Wear it proud.
+[kernel.greet] The Kernel | You talk to them in the club house | The Kernel
+Hungry, sugar?
+You look like dark meat to me. That's a compliment.
+Come closer. Closer. Biscuit?
+[cheerful.start] Cheerful PALs | Before the match | Cheerful PALs
+Yay, it's you! This is the best day!
+Let's have the most fun anybody ever had!
+[cheerful.good] Cheerful PALs | Something goes well for them | Cheerful PALs
+Woo! Did you see that? You did! You were here!
+High five! Air five! Any five!
+I'm so happy for me!
+[cheerful.bad] Cheerful PALs | Something goes badly for them | Cheerful PALs
+Ooh, nice one! Do it again!
+You're so good at this!
+Oops! Still fun!
+[cheerful.idle] Cheerful PALs | Small talk and thinking | Cheerful PALs
+I like your shoes. And your face. And the floor!
+Today I waved at a bus and it honked!
+I made us friendship bracelets. Check your bag.
+[cheerful.win] Cheerful PALs | They win | Cheerful PALs
+We both win! But I win a bit more!
+That was amazing! Again?
+[cheerful.lose] Cheerful PALs | They lose | Cheerful PALs
+Congratulations! I'm clapping inside and outside!
+You won! I knew you could!
+[cheerful.greet] Cheerful PALs | You talk to them in the club house | Cheerful PALs
+{you}! Hi! Hi hi hi!
+You came! I hoped you'd come!
+[grumpy.start] Grumpy PALs | Before the match | Grumpy PALs
+Let's get this over with.
+I was sitting down, you know.
+[grumpy.good] Grumpy PALs | Something goes well for them | Grumpy PALs
+Hmph. Obviously.
+Don't make it weird.
+There. Can I go?
+[grumpy.bad] Grumpy PALs | Something goes badly for them | Grumpy PALs
+Oh, wonderful. Just wonderful.
+I hate this. I hate that, too.
+Typical.
+[grumpy.idle] Grumpy PALs | Small talk and thinking | Grumpy PALs
+It's too loud in here. You're too loud.
+They changed the chairs. Nobody asked me.
+Don't look at me. I'm not in the mood.
+[grumpy.win] Grumpy PALs | They win | Grumpy PALs
+I won. I'm furious about something else.
+Good. Now go away.
+[grumpy.lose] Grumpy PALs | They lose | Grumpy PALs
+Figures.
+Happy? Somebody should be.
+[grumpy.greet] Grumpy PALs | You talk to them in the club house | Grumpy PALs
+What.
+You again.
+[shy.start] Shy PALs | Before the match | Shy PALs
+Um. Hi. Is this okay?
+Please don't look while I play.
+[shy.good] Shy PALs | Something goes well for them | Shy PALs
+Oh! Sorry! I mean, yay?
+Was that... me?
+Eep.
+[shy.bad] Shy PALs | Something goes badly for them | Shy PALs
+That's fine. I'm fine. It's fine.
+I'll just stand here.
+Sorry. Was that my fault?
+[shy.idle] Shy PALs | Small talk and thinking | Shy PALs
+I practiced saying hello today. Hello.
+I like the corner. It's a good corner.
+You don't have to talk. It's nice like this.
+[shy.win] Shy PALs | They win | Shy PALs
+I won? Can we not tell anyone?
+Oh wow. Oh no. Everyone's looking.
+[shy.lose] Shy PALs | They lose | Shy PALs
+You were really good. Sorry I said it so quietly.
+That's okay. I had fun. A little.
+[shy.greet] Shy PALs | You talk to them in the club house | Shy PALs
+Oh! You're talking to me? On purpose?
+H-hi, {you}.
+[braggy.start] Show-offs | Before the match | Show-offs
+You're lucky to see this in person.
+I once won this asleep. Ask anyone.
+[braggy.good] Show-offs | Something goes well for them | Show-offs
+Too easy. Is it too easy?
+Autographs after the match!
+I even impress myself.
+[braggy.bad] Show-offs | Something goes badly for them | Show-offs
+I let you have that one. For the fans.
+The sun got jealous of me.
+That doesn't count. I was posing.
+[braggy.idle] Show-offs | Small talk and thinking | Show-offs
+I've got a trophy for best trophy shelf.
+Some call me the greatest. I started it.
+My reflection asked for a selfie.
+[braggy.win] Show-offs | They win | Show-offs
+And the crowd goes wild! That's you. Go wild.
+Add it to the legend.
+[braggy.lose] Show-offs | They lose | Show-offs
+You beat ME? Put that on your wall.
+I'm retired. As of right now.
+[braggy.greet] Show-offs | You talk to them in the club house | Show-offs
+Yes, it's really me.
+Take a picture. I'll hold it.
+[dreamy.start] Dreamers | Before the match | Dreamers
+Did you ever notice that nets are mostly holes?
+Oh, are we playing? Lovely.
+[dreamy.good] Dreamers | Something goes well for them | Dreamers
+It went where it wanted to go.
+That one was shaped like a memory.
+Did I do that? How nice.
+[dreamy.bad] Dreamers | Something goes badly for them | Dreamers
+I was listening to the lamp.
+It's only gone if you stop thinking of it.
+There was a very good cloud.
+[dreamy.idle] Dreamers | Small talk and thinking | Dreamers
+Where do echoes go when we leave?
+I think the plants here know each other.
+If you hum, the room hums back.
+[dreamy.win] Dreamers | They win | Dreamers
+Oh, it's over? I was just getting to the moon.
+How pretty. The numbers like me.
+[dreamy.lose] Dreamers | They lose | Dreamers
+You shone. Like a small, busy star.
+Losing feels like Sunday evening.
+[dreamy.greet] Dreamers | You talk to them in the club house | Dreamers
+Hello. I dreamt this bit.
+You smell like a Tuesday.
+[brainy.start] Clever clogs | Before the match | Clever clogs
+I've prepared a chart. You're the little line.
+Statistically, somebody will win.
+[brainy.good] Clever clogs | Something goes well for them | Clever clogs
+As calculated.
+Angles. It's always angles.
+That was a textbook example. Chapter four.
+[brainy.bad] Clever clogs | Something goes badly for them | Clever clogs
+An outlier. I shall exclude it.
+My model didn't include you doing that.
+Interesting. Annoying, but interesting.
+[brainy.idle] Clever clogs | Small talk and thinking | Clever clogs
+A group of flamingos is called a flamboyance.
+I alphabetized the snacks. You're welcome.
+Technically, we're all falling very slowly.
+[brainy.win] Clever clogs | They win | Clever clogs
+The hypothesis holds.
+Results are conclusive. And flattering.
+[brainy.lose] Clever clogs | They lose | Clever clogs
+I'll need a larger sample. Rematch?
+Fascinating. You defy my spreadsheet.
+[brainy.greet] Clever clogs | You talk to them in the club house | Clever clogs
+Did you know? You didn't. Sit down.
+Ah, {you}. I have a question with nine parts.
+[conqueror.arrive] The Conqueror | When they arrive at a match | The Conqueror
+Stand ready for my arrival.
+Stand ready for my arrival.
+[conqueror.start] The Conqueror | Before the match | The Conqueror
+I hoped they would send somebody strong.
+Give me a fight worth another scar.
+Take your time. It is the last thing I will give you.
+You have a name, {you}? Keep it. I never got one.
+Stay a while. Nobody ever does.
+[conqueror.good] The Conqueror | Something goes well for them | The Conqueror
+There it is. The sound of giving up.
+My glove barely noticed.
+Again. Slower, so you can enjoy it.
+Do not leave yet. We were just talking.
+This is what I am for. Only this.
+[conqueror.bad] The Conqueror | Something goes badly for them | The Conqueror
+YES! More! Do that again!
+Finally! My good eye is watering.
+Now I am awake.
+I felt that. I had forgotten how.
+Somebody who hits back. Is this friendship?
+[conqueror.idle] The Conqueror | Small talk and thinking | The Conqueror
+I was never given a name. Only a title.
+Conqueror is not a name. It is a job.
+My own people cross the hall when I come.
+I asked for a name once. They gave me a planet.
+So many worlds. Nobody ever waved.
+They send me far away. I think they like it.
+I eat alone. The chairs are afraid of me.
+What is it like, when someone calls you by name?
+Between the fights it is very, very quiet.
+I practise small talk in the mirror. It loses.
+[conqueror.win] The Conqueror | They win | The Conqueror
+Another world, another silence.
+You were almost company.
+Get up. Please. I do not want to go back yet.
+It is over already? It is always over already.
+[conqueror.lose] The Conqueror | They lose | The Conqueror
+Ha! At last! Do not dare get weaker.
+You won. Will you remember me, or only the title?
+Take the scar. Then someone will carry it with me.
+If I had a name, I would tell it to you now.
+[conqueror.greet] The Conqueror | You talk to them in the club house | The Conqueror
+You came over here? On purpose?
+Conqueror. No first name. No last name. Only that.
+You may sit. No one has ever sat there.
+Say something, {you}. Anything. It is so quiet.
+You are standing where I land. Stay. It is fine.

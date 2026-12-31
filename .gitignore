@@ -1,0 +1,4 @@
+build/
+romfs/legal/source.zip
+__pycache__/
+*.pyc
