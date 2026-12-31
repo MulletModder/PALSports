@@ -35,7 +35,7 @@ Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/instal
 | **Boxing** | **Basketball** | **Ping pong** | **Pool** |
 | ![Boxing](docs/boxing.png) | ![Basketball](docs/basketball.png) | ![Ping pong](docs/ping_pong.png) | ![Pool](docs/pool.png) |
 
-**New in v0.6: beer pong rebuilt, Mr X behind the bar, and any PAL in every seat at the poker table**
+**New in v0.6: beer pong rebuilt, Mr X's secret shop behind the bar, and any PAL in every seat at the poker table**
 
 | Beer pong | Mr X | Poker |
 |:-:|:-:|:-:|
