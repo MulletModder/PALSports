@@ -41,7 +41,8 @@ void button(float x,float y,float w,float h,bool on,const char*s,const char*r){i
 void gauge(float x,float y,float w,float h,float k,int r,int g,int b){color(12,16,34,230);rect(x-2,y-2,w+4,h+4);color(60,68,96,255);rect(x,y,w,h);color(r,g,b,255);rect(x,y,w*clampf(k,0,1),h);color(255,255,255,70);rect(x,y,w*clampf(k,0,1),h*.35f);}
 void panel_title(const char*s){color(255,226,130,255);text(160,PY,s,1,.62f,1);}
 // ------------------------------------------------------------------ 3D
-void setcam(V3 e,float yaw,float pitch,float f){eye=e;fov=f;view=mm(mm(rx(-pitch),ry(-yaw)),mt(-e.x,-e.y,-e.z));gfx_camera(&view,f);}
+static bool fin(float x){uint32_t u;memcpy(&u,&x,4);return (u&0x7f800000)<0x49800000;} // looks at the bits, because fast math believes that broken numbers don't exist
+void setcam(V3 e,float yaw,float pitch,float f){if(!fin(e.x)||!fin(e.y)||!fin(e.z)||!fin(yaw)||!fin(pitch))e=v3(0,3,9),yaw=pitch=0;if(!fin(f)||f<.05f||f>2.9f)f=50*PI/180;eye=e;fov=f;view=mm(mm(rx(-pitch),ry(-yaw)),mt(-e.x,-e.y,-e.z));gfx_camera(&view,f);}
 static void lights_off(void);void look(V3 e,V3 at,float f){lights_off();V3 d=sub(at,e);setcam(e,yaw_to(d.x,d.z),atan2f(d.y,hypotf(d.x,d.z)),f);}
 void cam_to(Cam*c,V3 e,V3 a,float f,float rate,float dt){if(!c->set||rate<=0){c->e=e;c->a=a;c->f=f;c->set=true;return;}float k=1-expf(-rate*dt);c->e=mix3(c->e,e,k);c->a=mix3(c->a,a,k);c->f=mixf(c->f,f,k);}
 void cam_use(const Cam*c){
