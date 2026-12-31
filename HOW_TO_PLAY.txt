@@ -1,4 +1,4 @@
-PAL SPORTS v0.5.4 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.5.5 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -31,7 +31,7 @@ A big dark shadow always lies straight under a flying ball, so you can see where
 Want more? Options, Highlight the ball: a ring, or a ring and an arrow. It works in every game with a ball or a puck.
 
 SOUND
-Options, Sound and music. Music: disco in the club house, disco everywhere, the older tunes, or off. It stops by itself while a song or a video plays. Background sounds: every place has its own, from birds on the golf course to stamping feet in the basketball hall. PAL voices: PALs talk like a trumpet with a mute. Each can be switched off.
+Options, Sound and music. Music: disco in the club house, disco everywhere, the older tunes, or off. It stops by itself while a song or a video plays. Background sounds: every place has its own, from birds on the golf course to stamping feet in the basketball hall. PAL voices: PALs talk like a low trumpet with a mute. Each can be switched off.
 
 LEVELS
 Easy, Normal, Hard and Ultra Hard. On Ultra Hard you only meet philtrumites, who are faster and stronger than anybody else. Wins there earn more tokens and points. In boxing the Conqueror turns up there more often, about once in 12 fights.
@@ -68,4 +68,4 @@ GRAPHICS AND SPEED (Options)
   Show the speed puts pictures per second on the top screen, with the time for
   the graphics chip and the game. Under 16.7 ms each means a full 60.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.4.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.5.zip.
