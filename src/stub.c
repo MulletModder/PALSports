@@ -40,5 +40,5 @@ const Sport AIRHOCKEY={"Air hockey","Coming",0,"1|2|3",{1,2,3},{0},0,n,u,t,t,t,b
 void golf_view(void){}
 #endif
 #ifndef HAVE_MEDIA
-void media_init(void){}void media_exit(void){}void media_tick(float d){}void media_panel(void){}void media_touch(const Pad*p){}bool media_playing(void){return false;}bool media_picture(int*i,float*u,float*v,float*a){return false;}void media_keys(const Pad*p){}float media_level(int i){return 0;}bool media_full;
+void media_init(void){}void media_exit(void){}void media_tick(float d){}void media_panel(void){}void media_touch(const Pad*p){}bool media_playing(void){return false;}bool media_picture(int*i,float*u,float*v,float*a){return false;}void media_keys(const Pad*p){}float media_level(int i){return 0;}bool media_full,media_big;bool media_wide(void){return false;}void media_big_draw(void){}float media_loud(void){return 0;}
 #endif

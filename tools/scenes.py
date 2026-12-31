@@ -55,6 +55,7 @@ def cpal(o,f,s=1.,tint=(1,1,1),far=0,up=None,seat=False):
     fx,fy=(face%4)*.25,(face//4)*.25; O=np.array((0,1.,0))
     def pt(a,q,y): return o+(f*np.cos(a)+r*np.sin(a))*q*s+np.array((0,y*s,0))
     def V(p,n,q,u=(.97,.97)): k_=.66+.36*max(-.4,float(np.dot(n,Ld)))+.10*max(0,float(np.dot(n,f))); return (*p,*u,*[int(min(255,max(0,255*k_*v*t*br))) for v,t in zip(q,tint)],255)
+    if far<0: return fine(o,f,r,s,up,k,h,hc,c,c2,st,tl,sq,(fx,fy),V,pt,fl)
     L=cur.setdefault((SOLID,fl,TX['crowd']),[])
     def band(A,r0,y0,r1,y1,q,uv=False,ny=0.):
         for i,(a,b) in enumerate(zip(A,A[1:])):
@@ -85,6 +86,73 @@ def cpal(o,f,s=1.,tint=(1,1,1),far=0,up=None,seat=False):
             z=(o+r*q*.37*s+f*.10*s+O*(1.14+R_.uniform(-.06,.10))*s) if up else (o+r*q*.20*s+f*.24*s+O*.40*s); H=.085*s; e=[z+v*H for v in (r,O,-r,-O)]; m=z+f*H*.9
             for j in range(4): x,y=(e[j],e[(j+1)%4]); x,y=(x,y) if np.dot(np.cross(y-x,m-x),f)>0 else (y,x); L.extend((V(x,x-z,k),V(y,y-z,k),V(m,f,k)))
     PALC[1]+=(sum(map(len,cur.values()))-n0)//3
+CX_=np.random.RandomState(77)
+def fine(o,f,r,s,up,k,h,hc,c,c2,st,tl,sq,fc,V,pt,fl):
+    """a spectator of the front rows: shoulders, arms, round hands, ears, more hair and hats"""
+    R_=CX_; O=np.array((0,1.,0)); pi=np.pi; L=cur.setdefault((SOLID,fl,TX['crowd']),[]); L2=cur.setdefault((SOLID,fl&~CULL,TX['crowd']),[]); n0=sum(map(len,cur.values())); fx,fy=fc
+    W=lambda x,y,z:o+(r*x+O*y+f*z)*s # right, up, forward
+    def rows(A,P,q,uv=False,T=None):
+        T=T or L
+        for (r0,y0),(r1,y1) in zip(P,P[1:]):
+            for i,(a,b) in enumerate(zip(A,A[1:])):
+                col=q(i,y0) if callable(q) else q
+                if col is None: continue
+                X=[]
+                for t,rr,y in ((a,r0,y0),(b,r0,y0),(b,r1,y1),(a,r1,y1)):
+                    n=(f*np.cos(t)+r*np.sin(t))+O*(r0-r1)/max(.04,abs(y1-y0))*.7; n/=np.linalg.norm(n); u=(fx+.25*min(.98,max(.02,.5+np.sin(t)*rr/.50)),fy+.25*min(.985,max(.015,(1.13+tl-y)/.50))) if uv else (.97,.97); X.append(V(pt(t,rr,y),n,col,u))
+                if r0>1e-4: L.extend((X[0],X[1],X[2])) if T is L else T.extend((X[0],X[1],X[2]))
+                if r1>1e-4: T.extend((X[0],X[2],X[3]))
+    def rod(a,b,w0,w1,q): # a round arm: three visible sides
+        d=(b-a)/np.linalg.norm(b-a); u=np.cross(d,f); u=u/np.linalg.norm(u) if np.linalg.norm(u)>.05 else r; v=np.cross(u,d); v=v if np.dot(v,f)>0 or abs(np.dot(v,f))<.1 else -v
+        C=[(-1,0),(0,1),(1,0)]
+        for (p0,p1),(q0,q1) in zip(C,C[1:]):
+            e=[a+(u*p0+v*p1)*w0*s,a+(u*q0+v*q1)*w0*s,b+(u*q0+v*q1)*w1*s,b+(u*p0+v*p1)*w1*s]; N=[u*p0+v*p1,u*q0+v*q1]; N=[N[0],N[1],N[1],N[0]]; X=[V(p,n,q) for p,n in zip(e,N)]
+            if np.dot(np.cross(e[1]-e[0],e[3]-e[0]),N[0]+N[1])<0: X=X[::-1]
+            L.extend((X[0],X[1],X[2],X[0],X[2],X[3]))
+    def hand(z,H=.078):
+        z=np.array(z); ring=[z+(r*np.cos(t)+O*np.sin(t))*H*s for t in np.arange(6)*pi/3]; m=z+f*H*.95*s
+        for j in range(6):
+            x,y=ring[j],ring[(j+1)%6]; x,y=(x,y) if np.dot(np.cross(y-x,m-x),f)>0 else (y,x); L.extend((V(x,(x-z)/(H*s),k),V(y,(y-z)/(H*s),k),V(m,f,k)))
+    # the shirt: plain, striped, two colors, or an open jacket over a white shirt
+    j=R_.randint(5); wh=(.95,.95,.97); B=np.linspace(-pi*.56,pi*.56,6)
+    cc=(lambda i,y:c) if j<2 else (lambda i,y:c2 if y in (.24,) else c) if j==2 else (lambda i,y:c2 if y<.2 else c) if j==3 else (lambda i,y:wh if i==2 else c)
+    rows(B,[(.262,.02),(.250,.24),(.226,.40),(.196,.55),(.120,.645),(.075,.70)],cc)
+    # arms: up in the air, clapping, or on the knees
+    pose=2 if up else R_.randint(2); pr=R_.randint(9)
+    for q in (-1,1):
+        S_=W(q*.165,.575,.03)
+        if pose==2: E_,Z=W(q*.335,.74,.08),W(q*(.36+R_.uniform(-.03,.03)),1.12+R_.uniform(-.05,.09),.12)
+        elif pose==1: E_,Z=W(q*.31,.42,.12),W(q*.075,.54,.31)
+        else: E_,Z=W(q*.31,.38,.10),W(q*.19,.30,.30)
+        rod(S_,E_,.074,.060,c); rod(E_,Z,.050,.044,k if R_.rand()<.6 else c); hand(Z)
+        if pose==2 and q==1 and pr<3: # a small flag, or a big foam finger
+            if pr<2:
+                t0,t1=Z-O*.05*s,Z+O*.42*s; w=r*.010*s; X=[V(p,f,(.92,.90,.84)) for p in (t0-w,t0+w,t1+w,t1-w)]; L2.extend((X[0],X[1],X[2],X[0],X[2],X[3])); X=[V(p,f,c2) for p in (t1,t1-O*.20*s,t1-O*.08*s+r*.30*s+f*.04*s)]; L2.extend(X)
+            else:
+                P_=[(-.09,0),(.09,0),(.10,.17),(-.10,.17)]; X=[V(Z+(r*x+O*y+f*.05)*s,f,c2) for x,y in P_]; L2.extend((X[0],X[1],X[2],X[0],X[2],X[3])); X=[V(Z+(r*x+O*y+f*.05)*s,f,c2) for x,y in ((-.015,.17),(.075,.17),(.07,.36),(-.01,.36))]; L2.extend((X[0],X[1],X[2],X[0],X[2],X[3]))
+    # head with chin, cheeks and ears
+    A=np.linspace(-pi*.60,pi*.60,7); g=lambda i,y:h if st==1 and i in (0,5) and y>.8 else k
+    rows(A,[(.085,.605+tl),(.215*sq,.675+tl),(.288*sq,.80+tl),(.304*sq,.93+tl),(.286*sq,1.05+tl),(.245*sq,1.135+tl)],g,True)
+    if st not in (1,):
+        for q in (-1,1): z=pt(q*pi*.50,.300*sq,.885+tl); X=[V(p,f,tuple(v*.92 for v in k)) for p in (z-O*.045*s,z+r*q*.050*s+O*.005*s,z+O*.050*s)]; L2.extend(X)
+    # hair and hats
+    H=[(.312,.985+tl),(.306,1.09+tl),(.250,1.185+tl),(.130,1.250+tl),(0,1.265+tl)]; ex=R_.randint(4)
+    if st==3 and ex==0: rows(A,[(.245*sq,1.135+tl),(.13,1.205+tl),(0,1.225+tl)],k) # bald
+    elif st==3 or (st==2 and ex<2): # a straw hat or a sun hat with a wide brim
+        q=(.93,.80,.50) if ex%2 else c2; A9=np.linspace(-pi*.72,pi*.72,8); rows(A9,[(.300,1.075+tl),(.275,1.22+tl),(.15,1.275+tl),(0,1.285+tl)],q); rows(A9,[(.302,1.075+tl),(.300,1.115+tl)],lambda i,y:c if ex<2 else (.25,.30,.45)); rows(A9,[(.470,1.045+tl),(.295,1.085+tl)],q,T=L2)
+    elif st==2: # a cap with a round visor
+        rows(A,H,hc); T=np.linspace(-.95,.95,6)
+        for a,b in zip(T,T[1:]): X=[V(p,O,tuple(v*.86 for v in hc)) for p in (pt(a,.305,1.035+tl),pt(b,.305,1.035+tl),pt(b,.30+.20*np.cos(b),1.00+tl),pt(a,.30+.20*np.cos(a),1.00+tl))]; L2.extend((X[0],X[1],X[2],X[0],X[2],X[3]))
+    elif st==4: rows(A,[(.330,.93+tl),(.385,1.06+tl),(.365,1.21+tl),(.250,1.335+tl),(0,1.385+tl)],h) # big round hair
+    else:
+        rows(A,H if ex!=1 else [(.312,1.01+tl),(.318,1.11+tl),(.262,1.215+tl),(.12,1.275+tl),(0,1.275+tl)],lambda i,y:h)
+        if ex==2: rows(A,[(.318,1.030+tl),(.318,1.075+tl)],c2) # a headband
+        if st==1: [rows(q,[(.330,.60+tl),(.352,.80+tl),(.330,1.06+tl)],h) for q in (np.linspace(-pi*.72,-1.08,3),np.linspace(1.08,pi*.72,3))]
+        if st==5: # a bun on top
+            z=W(0,1.33+tl,-.02); [L.extend((V(z+(r*np.cos(a)+O*np.sin(a))*.105*s,r*np.cos(a)+O*np.sin(a),h),V(z+(r*np.cos(b)+O*np.sin(b))*.105*s,r*np.cos(b)+O*np.sin(b),h),V(z+f*.10*s,f,h))[::1 if np.dot(np.cross((r*np.cos(b)+O*np.sin(b))-(r*np.cos(a)+O*np.sin(a)),f*.95-(r*np.cos(a)+O*np.sin(a))),f)>0 else -1]) for a,b in zip(np.arange(6)*pi/3,np.arange(1,7)*pi/3)]
+        if ex==3 and st==0: [L.extend((V(pt(a-.14,.29,1.13+tl),O,h),V(pt(a+.14,.29,1.13+tl),O,h),V(pt(a,.33,1.27+tl),f,h))) for a in (-.75,-.38,0,.38,.75)] # a spiky fringe
+    PALC[0]+=0; PALC[1]+=(sum(map(len,cur.values()))-n0)//3; FN[0]+=1; FN[1]+=(sum(map(len,cur.values()))-n0)//3
+FN=[0,0]
 def bowl(W,*a,close=False,skip=(),**kw):
     """stands along a chain of corners: the rows of neighbors meet, so the corners have seats too"""
     W=[np.array(p,float) for p in W]; n=len(W)-1; D=[(b-a_)/np.linalg.norm(b-a_) for a_,b in zip(W,W[1:])]; N=[np.array((d[1],-d[0])) for d in D]
@@ -159,7 +227,7 @@ line(0,-5.4,0,5.4,.016,.05); [line(0,z,0,z-np.sign(z)*.3,.016,.05) for z in (-10
 for x in (-4.3,4.3): cyl(x,0,.05,0,1.02,(.95,.95,.95),8); cyl(x,0,.16,0,.05,(.3,.34,.4),8)
 quad((-4.3,.02,0),(4.3,.02,0),(4.3,.90,0),(-4.3,.90,0),'white',(.06,.09,.18,.22),lit=0,fl=BLEND); quad((-4.3,.02,.005),(4.3,.02,.005),(4.3,.9,.005),(-4.3,.9,.005),'net',(.9,.95,1,.8),((0,1),(9.6,1),(9.6,0),(0,0)),0,BLEND); box(-4.3,.88,-.02,4.3,.97,.02,(1,1,1)); box(-.03,.0,-.022,.03,.9,.022,(1,1,1))
 NV=(.10,.20,.42)
-bowl([(-8.4,16),(-8.4,-11.6),(-5.2,-15),(5.2,-15),(8.4,-11.6),(8.4,16)],6.4,1.15,5.4,wall=(.17,.31,.62),roof=True,board=NV,big=1.6,lod=(0,0,1,2))
+bowl([(-8.4,16),(-8.4,-11.6),(-5.2,-15),(5.2,-15),(8.4,-11.6),(8.4,16)],6.4,1.15,5.4,wall=(.17,.31,.62),roof=True,board=NV,big=1.6,lod=(-1,-1,1,2)); print("front rows",FN)
 for s_ in (-1,1): # light boards along the side walls, handrails over the wall
     for z0,k in ((-9.6,0),(-3.2,2),(3.2,1)): P=[(s_*8.38,.16,z0-1.5),(s_*8.38,.16,z0+1.5),(s_*8.38,.98,z0+1.5),(s_*8.38,.98,z0-1.5)]; quad(*(P if s_<0 else [P[1],P[0],P[3],P[2]]),'ads',(1,1,1),((0,(k+1)/8-.002),(1,(k+1)/8-.002),(1,k/8+.002),(0,k/8+.002)) if s_>0 else ((0,(k+1)/8-.002),(1,(k+1)/8-.002),(1,k/8+.002),(0,k/8+.002)),0)
 # the scoreboards on the back corners and flags on the roof
@@ -278,7 +346,12 @@ for i in range(20):
 def dsc(x,y,z,r,c,n=16):
     for k in range(n): a,b=2*np.pi*k/n,2*np.pi*(k+1)/n; put('white',[np.array(p,float) for p in ((x,y,z),(x+r*np.cos(a),y+r*np.sin(a),z),(x+r*np.cos(b),y+r*np.sin(b),z))],((0,0),)*3,c,np.array((0,0,1.)),0)
 dsc(dx,dy,-6.939,.37,(.09,.09,.10),24); dsc(dx,dy,-6.932,.027,(.14,.60,.34)); dsc(dx,dy,-6.930,.013,(.90,.18,.18)); floor(dx-.5,-4.68,dx+.5,-4.62,.012,'white',(1,.9,.4))
-box(-1.55,1.25,-7,1.55,3.05,-6.9,(.07,.07,.09)); box(-1.0,0,-6.95,1.0,.5,-6.5,(.40,.24,.16))
+TVZ=-1.0; box(-9,1.25,TVZ-1.55,-8.90,3.05,TVZ+1.55,(.07,.07,.09)); box(-9,1.12,TVZ-.9,-8.72,1.18,TVZ+.9,(.40,.24,.16)) # the TV hangs by the pool table
+for i in range(22): # behind the singer: a red stage curtain in folds, gold trim and the logo in lights
+    x0,x1=-2.42+i*.22,-2.42+(i+1)*.22; z0,z1=(-6.93,-6.80) if i%2 else (-6.80,-6.93); quad((x0,.28,z0),(x1,.28,z1),(x1,3.18,z1),(x0,3.18,z0),'white',(.66,.10,.16) if i%2 else (.50,.06,.12),lit=0,shade=lambda P:.72+.10*P[1])
+for i in range(11): # the pelmet with its scallops
+    x0,x1=-2.42+i*.44,-2.42+(i+1)*.44; xm=(x0+x1)/2; quad((x0,3.02,-6.74),(x1,3.02,-6.74),(x1,3.40,-6.74),(x0,3.40,-6.74),'white',(.72,.12,.18),lit=0); put('white',[np.array(p,float) for p in ((x0,3.02,-6.74),(xm,2.86,-6.74),(x1,3.02,-6.74))],((0,0),)*3,(.98,.78,.30),np.array((0,0,1.)),0)
+box(-2.46,3.38,-6.95,2.46,3.46,-6.70,(.95,.74,.28)); quad((-1.55,2.18,-6.73),(1.55,2.18,-6.73),(1.55,2.70,-6.73),(-1.55,2.70,-6.73),'logo',(1.15,1.12,1.02),((0,.334),(1,.334),(1,.002),(0,.002)),0,CULL|BLEND)
 box(2.5,0,-6.95,3.7,1.7,-6.35,(.72,.22,.26)); cyl(3.1,-6.65,.60,1.7,1.71,(.95,.75,.3),16); [quad((2.62+i*.27,.55,-6.34),(2.84+i*.27,.55,-6.34),(2.84+i*.27,1.55,-6.34),(2.62+i*.27,1.55,-6.34),'white',c,lit=0) for i,c in enumerate(((1,.8,.3),(.3,.85,.95),(.95,.4,.7),(.5,.9,.45)))]
 box(5.4,0,-5.4,8.6,1.0,-4.9,(.44,.26,.16)); box(5.3,1.0,-5.5,8.7,1.06,-4.8,(.70,.48,.30)); [box(5.6,y,-7,8.6,y+.05,-6.7,(.55,.36,.22)) for y in (1.4,2.0,2.6)]; [cyl(5.8+i*.24,-6.85,.055,y+.05,y+.36,((.3,.7,.45),(.85,.35,.25),(.9,.75,.3),(.35,.5,.85))[(i+int(y*5))%4],7,.03) for y in (1.4,2.0,2.6) for i in range(12)]
 for i,x in enumerate((-3.6,-2.3)): quad((x-.5,1.5,-6.98),(x+.5,1.5,-6.98),(x+.5,1.76,-6.98),(x-.5,1.76,-6.98),'ads',(1,1,1),((0,(i+1)/8),(1,(i+1)/8),(1,i/8),(0,i/8)),0)
@@ -332,7 +405,7 @@ LT=[dict(amb=((.72,.80,.95),(.52,.52,.50)),sun=((.42,.85,.36),(.52,.46,.32)),L=[
  dict(amb=((.30,.29,.44),(.26,.22,.34)),L=[((x,3.3,z),W,.62,3.4,.35) for z in (4,-1,-6,-11,-16) for x in (-4.3,0,4.3)]+[((x,1.5,-18.4),(1,.97,.9),.8,1.6,.1) for x in (-5,-2.5,0,2.5,5)]+[((s*6.7,1.5,z),c,.75,1.7,0) for s in (-1,1) for z,c in ((5,(1,.35,.7)),(0,(.3,.8,1)),(-5,(1,.35,.7)),(-10,(.3,.8,1)),(-15,(1,.35,.7)))]),
  dict(amb=((.20,.22,.38),(.14,.15,.26)),L=[((x,5.2,z),(1,.96,.86),.42,5.2,.25) for x in (-2,0,2) for z in (-3,3)]+[((s*10,3.6,z),(.55,.68,1),.55,6,.4) for s in (-1,1) for z in (-6,0,6)]+[((z,3.6,s*10),(.55,.68,1),.55,6,.4) for s in (-1,1) for z in (-6,0,6)]),
  dict(amb=((.34,.36,.50),(.32,.27,.26)),L=[((x,8.8,z),(1,.94,.82),.42,7.5,.4) for z in (-8.4,-2.8,2.8,8.4) for x in (-4.2,4.2)]),
- dict(amb=((.46,.45,.54),(.40,.34,.34)),L=[((x,2.42,z),W,1.45,2.1,.22) for x,z in TB]+[((x,2.80,z),W,1.15,1.7,.12) for x,z in BR]+[((x*.91,1.6,z),tuple(.55+.45*v for v in c),.85,1.7,.15) for x,z,c in DOORS]+[((x*.945 if abs(x)==9 else x,2.25,z if abs(x)==9 else 5+(z-5)*.955),(1,.84,.60),.62,1.7,.06) for x,z in SC]+[((0,2.1,-6.3),(.55,.75,1),.9,2.0,.3),((-1.9,2.9,-4.6),W,.8,1.8,.1),((1.9,2.9,-4.6),W,.8,1.8,.1),((3.1,1.2,-5.9),(1,.5,.75),.7,1.1,0),((6.4,2.8,-5.9),W,.7,1.7,.1),((7.9,2.8,-5.9),W,.7,1.7,.1),((8.1,3.1,2.0),W,.9,1.5,.1),((-6.4,2.15,-5.9),W,1.5,1.3,.1),((-4.9,3.0,7.4),W,.9,1.9,.2),((0,2.2,16.0),(.6,.75,1),.7,1.9,.3),((0,3.2,6.9),W,.6,2.4,.2)])]
+ dict(amb=((.46,.45,.54),(.40,.34,.34)),L=[((x,2.42,z),W,1.45,2.1,.22) for x,z in TB]+[((x,2.80,z),W,1.15,1.7,.12) for x,z in BR]+[((x*.91,1.6,z),tuple(.55+.45*v for v in c),.85,1.7,.15) for x,z,c in DOORS]+[((x*.945 if abs(x)==9 else x,2.25,z if abs(x)==9 else 5+(z-5)*.955),(1,.84,.60),.62,1.7,.06) for x,z in SC]+[((-8.3,2.1,TVZ),(.55,.75,1),.9,2.0,.3),((0,2.5,-5.9),(1,.80,.55),.8,1.9,.2),((-1.9,2.9,-4.6),W,.8,1.8,.1),((1.9,2.9,-4.6),W,.8,1.8,.1),((3.1,1.2,-5.9),(1,.5,.75),.7,1.1,0),((6.4,2.8,-5.9),W,.7,1.7,.1),((7.9,2.8,-5.9),W,.7,1.7,.1),((8.1,3.1,2.0),W,.9,1.5,.1),((-6.4,2.15,-5.9),W,1.5,1.3,.1),((-4.9,3.0,7.4),W,.9,1.9,.2),((0,2.2,16.0),(.6,.75,1),.7,1.9,.3),((0,3.2,6.9),W,.6,2.4,.2)])]
 NEON=((.95,.35,.65),(.30,.85,.95),(.98,.80,.30)); EM=[(1,1,.92),(1,.96,.86),(1,.97,.86),(1,1,.85),(1,.95,.75)]
 def court(P): d=np.hypot(np.maximum(0,abs(P[:,0])-7),np.maximum(0,abs(P[:,2])-12)); return (.44+.62*np.exp(-(d/4.2)**2-np.maximum(0,P[:,1]-1.2)*.10))[:,None]*np.array((1,.97,.98))
 def ringside(P): d=np.maximum(abs(P[:,0]),abs(P[:,2])); return (.66+.62*np.exp(-((d-5.2)/2.2)**2))[:,None]*np.array((.98,.96,1.08))

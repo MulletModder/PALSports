@@ -1433,3 +1433,106 @@ Conqueror. No first name. No last name. Only that.
 You may sit. No one has ever sat there.
 Say something, {you}. Anything. It is so quiet.
 You are standing where I land. Stay. It is fine.
+[nerd.arrive] Nerds | When they arrive at a match | Nerds
+Sorry I'm late. The bus ignored my timetable.
+Is this the gym? I followed the smell of rubber.
+Hello! I brought a clipboard and a spare clipboard.
+*sniff* Let the experiment begin.
+[nerd.start] Nerds | Before the match | Nerds
+My tie has more stripes than you have chances.
+I've simulated this 4,000 times. I tripped in most of them.
+Please hold still, I'm measuring the wind.
+Mom said I have to be home by nine.
+Don't touch the tie. It's load-bearing.
+I stretched! Two fingers and an eyebrow.
+[nerd.good] Nerds | Something goes well for them | Nerds
+Eureka! Write that down!
+Physics works! It works outdoors, too!
+Take that, gym class!
+Carry the one... and yes, I'm amazing.
+Force equals mass times ME!
+Did somebody film that? For science?
+That was a perfect parabola. I might cry.
+[nerd.bad] Nerds | Something goes badly for them | Nerds
+My glasses! Oh. They're on my face.
+I forgot about air resistance again.
+Error between chair and floor.
+Ow. My funny bone is not funny. It's the ulnar nerve.
+The formula was right. The arm was wrong.
+Quick, somebody undo that!
+My inhaler and I need a moment.
+[nerd.idle] Nerds | Small talk and thinking | Nerds
+The red stripes are for speed. The blue ones are also for speed.
+I named my calculator. She's called Tangent.
+I know pi to 60 places. I'm not invited to many places.
+My pocket protector has its own pocket protector.
+I once stayed up until 9:40. Wild night.
+I built a robot to do my homework. It asked for a day off.
+There are 118 elements, and I have a favorite. It's bismuth.
+I ironed this shirt with a warm textbook.
+I've got a slide rule and I'm not afraid to slide it.
+My chess club and my friends are the same two people.
+Is anyone else's sock wet? Just mine? Noted.
+A tomato is a fruit. Ketchup is a philosophical problem.
+[nerd.win] Nerds | They win | Nerds
+The nerds shall inherit the scoreboard!
+I'd like to thank gravity, for being so consistent.
+I'm putting this in my science fair project.
+Is this what sweat is? Fascinating.
+[nerd.lose] Nerds | They lose | Nerds
+I demand a peer review!
+Good game. May I have your data?
+Back to the laboratory. It's also my bedroom.
+A negative result is still a result. *sniff*
+[nerd.greet] Nerds | You talk to them in the club house | Nerds
+Oh! A person! Do you want to see my rock collection?
+Hi, {you}! Your name is worth 14 points in my notebook.
+Careful, I'm holding a very sharp pencil.
+Would you like to hear about bismuth? You have two hours, right?
+We're starting a club. So far it's me and the chair.
+[mrx.arrive] Mr X | When they arrive at a match | Mr X
+I was already here.
+You are on time. I had you down as late.
+Do not look at the door. I did not use it.
+[mrx.start] Mr X | Before the match | Mr X
+This match was arranged some while ago.
+You will find that everything is in order, {you}.
+I do not play. I attend.
+Somebody is very interested in your next move.
+Straighten up. This is being written down.
+[mrx.good] Mr X | Something goes well for them | Mr X
+That was on page nine.
+Precisely as filed.
+You seemed surprised. I was not.
+Noted. Stamped. Closed.
+Please do not take it personally. Nobody here has a person.
+[mrx.bad] Mr X | Something goes badly for them | Mr X
+That page was supposed to be blank.
+Hm. Someone has moved a decimal.
+I shall have to make a call. To no one.
+Interesting. You were not told you could do that.
+I will allow it. Someone else may not.
+[mrx.idle] Mr X | Small talk and thinking | Mr X
+The X is not short for anything. It marks something.
+I have only the one suit. It has never been washed. Or worn.
+Count the chairs. Now count them again.
+I knew this building when it was a promise.
+Three people watch you play. You have met two.
+My briefcase is empty. That is what makes it so heavy.
+Blink whenever you like. I have stopped.
+There is no Mr W. Not any more.
+You have a kind face. It is in the folder.
+I am told that the coffee here is hot. I am told many things.
+[mrx.win] Mr X | They win | Mr X
+That concludes our business. For today.
+You played well. It will be left out of the report.
+We thank you for your cooperation.
+[mrx.lose] Mr X | They lose | Mr X
+Good. Then it was the right one of you.
+Congratulations. You will not remember who said so.
+How unlikely. I shall tell them it rained.
+[mrx.greet] Mr X | You talk to them in the club house | Mr X
+Yes, {you}. I know. Yes. That, too.
+We have not met. Kindly keep it that way.
+You are standing on the mark. Stay there.
+Ask me nothing, and I will be honest with you.

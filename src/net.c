@@ -21,7 +21,8 @@
 #else
 #define PORT 24890
 #endif
-#define VERSION 2
+#define VERSION 3 // both consoles need the same cast and rules
+#define BOARDV 2 // the results board has not changed since v0.2
 int net_mode,net_state;char net_code[8],net_msg[96];NetSetup net_setup;Look net_look[2];uint8_t net_skin[2][16];uint32_t net_seed;int net_mid,net_delay=5;bool net_friend;float net_stall;Entry board[NBOARD];int nboard;
 typedef struct sockaddr_in Addr;
 static float now,stateT;static int us=-1;static uint8_t K[32],ntag[4];static uint32_t myid;static void fail(const char*why);
@@ -152,10 +153,10 @@ static void run_(void){bool h=net_mode==NET_HOST;float gap=h?far_(&pe.a)?.050f:.
   float g=playing&&rmid==net_mid?1.0f:playing?.12f:.25f;if(now<sendT)sendT=0;if(now-sendT>g&&(h?pe.on:true)){sendT=now;if(h){Buf b=pk('L');w32(&b,++pseq);wn(&b,&net_setup,sizeof net_setup);w8(&b,net_mid);w8(&b,playing);w32(&b,net_seed);w8(&b,net_delay);echo(&b);wme(&b);out(&b,&pe.a);}else{Buf b=pk('K');w32(&b,myid);w8(&b,net_mid);echo(&b);out(&b,&srv);}}}
 // ---------------------------------------------------------------- the board: one message per player, kept by the brokers
 static int unpub;
-static void boardpub(Broker*b){uint8_t o[400];char t[48];int tl=btopic(t,S.uid),n=0;Buf p;p.n=p.r=0;p.bad=false;if(S.share==1){w32(&p,S.uid);w8(&p,VERSION);Look l=S.pals[S.cur];wn(&p,&l,sizeof l);uint32_t pl=0;for(int i=0;i<13;i++){w16(&p,S.pts[i]>65000?65000:S.pts[i]);w16(&p,S.wins[i]>65000?65000:S.wins[i]);pl+=S.plays[i];}w32(&p,pl);}
+static void boardpub(Broker*b){uint8_t o[400];char t[48];int tl=btopic(t,S.uid),n=0;Buf p;p.n=p.r=0;p.bad=false;if(S.share==1){w32(&p,S.uid);w8(&p,BOARDV);Look l=S.pals[S.cur];wn(&p,&l,sizeof l);uint32_t pl=0;for(int i=0;i<13;i++){w16(&p,S.pts[i]>65000?65000:S.pts[i]);w16(&p,S.wins[i]>65000?65000:S.wins[i]);pl+=S.plays[i];}w32(&p,pl);}
   else if(!unpub)return; // an empty message takes the old one away
   n=p.n?p.n+16:0;int rl=2+tl+n,k=0;o[k++]=0x31;if(rl>127){o[k++]=(rl&127)|128;o[k++]=rl>>7;}else o[k++]=rl;o[k++]=0;o[k++]=tl;memcpy(o+k,t,tl);k+=tl;if(n)seal(p.b,p.n,o+k);k+=n;bsend(b,o,k);}
-static void boardin(Buf*b){Entry e;memset(&e,0,sizeof e);e.id=r32(b);if(r8(b)!=VERSION)return;rn(b,&e.l,sizeof e.l);for(int i=0;i<13;i++){e.pts[i]=r16(b);e.win[i]=r16(b);}e.play=r32(b);if(b->bad||!e.id||e.id==S.uid)return;clean(&e.l);for(int i=0;i<nboard;i++)if(board[i].id==e.id){if(e.play>=board[i].play)board[i]=e;return;}
+static void boardin(Buf*b){Entry e;memset(&e,0,sizeof e);e.id=r32(b);if(r8(b)!=BOARDV)return;rn(b,&e.l,sizeof e.l);for(int i=0;i<13;i++){e.pts[i]=r16(b);e.win[i]=r16(b);}e.play=r32(b);if(b->bad||!e.id||e.id==S.uid)return;clean(&e.l);for(int i=0;i<nboard;i++)if(board[i].id==e.id){if(e.play>=board[i].play)board[i]=e;return;}
   if(nboard<NBOARD){board[nboard++]=e;return;}int w=-1;uint32_t m=~0u;for(int i=0;i<nboard;i++){uint32_t s=0;for(int k=0;k<13;k++)s+=board[i].pts[k];if(!board[i].mine&&s<m)m=s,w=i;}uint32_t s=0;for(int k=0;k<13;k++)s+=e.pts[k];if(w>=0&&s>m)board[w]=e;}
 static void boardme(void){int k=-1;for(int i=0;i<nboard;i++)if(board[i].mine)k=i;if(k<0){if(nboard==NBOARD)nboard--;k=nboard++;}Entry*e=&board[k];memset(e,0,sizeof*e);e->id=S.uid;e->mine=true;e->l=S.pals[S.cur];for(int i=0;i<13;i++)e->pts[i]=S.pts[i]>65000?65000:S.pts[i],e->win[i]=S.wins[i]>65000?65000:S.wins[i];}
 void board_open(void){if(!S.uid){plat_random((uint8_t*)&S.uid,4);S.uid|=1;save_now();}nboard=0;boardme();begin(NET_BOARD);unpub=S.share==2;}

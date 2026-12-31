@@ -387,6 +387,7 @@ new('TOP43'); shell(line(.58,.27,.25),lambda th,ph,v:1.026+.05*edge(v),K=24) # f
 new('TOP44'); shell(line(.56,.27,.25),lambda th,ph,v:1.026+.06*edge(v),K=20)
 for ph,n,r in ((.52,9,.072),(.86,8,.078),(1.22,4,.080)): # curls on a fade
     for i in range(n): t=2*np.pi*(i+.5*(ph>.8))/n; ball(r,sph(t,ph+(.12 if abs(np.sin(t/2))<.4 and ph<.6 else 0),HR*1.14),(1,.9,1),(.88+.12*(i&1),)*3,7,4)
+new('TOP54'); shell(line(.60,.24,-.30),lambda th,ph,v:1.004+.022*edge(v),K=24) # buzz cut
 new('TOP45'); shell(line(.60,.50,.48),lambda th,ph,v:1.03+(.05+.62*max(0,np.sin(ph))**2.2)*edge(v),lambda p:np.array((p[0]*(1 if p[1]<1.5 else 1.10),min(p[1],1.775),p[2]*(1 if p[1]<1.5 else 1.06))),K=24,J=7) # high top fade
 # ---- long hair
 def rope(P,R,c=(1,1,1),n=7,sub=3,flat=1.0): # a smooth rope through points with their radii
@@ -957,11 +958,67 @@ for k,(x,y,z,c) in enumerate(_S):
     else: [tri([np.array((x,y+.11,z-.02)),np.array((x+r0*np.sin(a0),y+.11+r0*np.cos(a0),z)),np.array((x+r1*np.sin(a1),y+.11+r1*np.cos(a1),z))][::q],[(0,0,-1.)]*3,((0,0),)*3,c) for j in range(10) for a0,a1,r0,r1 in ((j*np.pi/5,(j+1)*np.pi/5,.105 if j%2==0 else .045,.045 if j%2==0 else .105),) for q in (1,-1)]
 new('VGLASS'); box(-.40,.64,-.34,.18,1.72,-.335)
 # hair under a hat: the same hair, but everything above the brim is pulled under the skull, so that it can't poke through
-for nm in (2,4,8,9,10,11,12,13,14,16,40,41,42,43,44,45,46,47,48,49,50,51,52,53):
+for nm in (2,4,8,9,10,11,12,13,14,16,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54):
     src=dict(M)['TOP%d'%nm]; out=[]
     for v in src: # below the brim the hair keeps its shape; under the hat it lies on the skull and still covers it, so no gap shows
         x,y,z=v[:3]; c=np.array((0,HY,0)); d=np.array((x,y,z))-c; r=np.linalg.norm(d)+1e-9; side=max(0,min(1,(1.36-y)/.10)); r2=min(r,(.355+.12*side) if nm!=42 else .355+.24*side) if nm<46 or y>1.36 else r; k=float(np.clip((y-1.345)/.045,0,1)); k=k*k*(3-2*k); r2=r2*(1-k)+min(r2,.327)*k; q=c+d/r*r2; out.append((*q,*v[3:]))
     M.append(('UND%d'%nm,out))
+# ---- coat suit and suit with tie. The parts that end in 1 take the color of the coat, 2 the shirt's, 3 the tie's; 4 has its own colors
+def cskirt(prof,g0,g1,c=(1,1,1),n=22):
+    """the lower part of a coat: (radius, height) from top to bottom, open in front by g0 (top) to g1 (bottom) radians"""
+    P=[]
+    for i,(r,y) in enumerate(prof):
+        g=g0+(g1-g0)*(i/(len(prof)-1))**1.6; P.append([np.array((r*np.sin(a),y,-r*np.cos(a))) for a in np.linspace(g,2*np.pi-g,n+1)])
+    for i in range(len(prof)-1):
+        for k in range(n):
+            q=[P[i][k],P[i][k+1],P[i+1][k+1],P[i+1][k]]; N=[np.array((p[0],.05,p[2]))/np.hypot(p[0],p[2]) for p in q]; g=np.cross(q[1]-q[0],q[2]-q[0])
+            for w in ((0,1,2),(0,2,3)):
+                w=w if np.dot(g,N[0])>0 else w[::-1]; tri([q[j] for j in w],[N[j] for j in w],((0,0),)*3,c)
+def pads(r,x0,y0,h,drop): # shoulder pads: flat on top, square at the end, and a short sleeve below
+    for s in (-1,1):
+        n0=len(cur); lathe([(0,-.125),(r*.62,-.120),(r*.86,-.085),(r*.98,-.030),(r,.0),(r*.94,h*.55),(r*.76,h*.92),(r*.4,h*1.12),(0,h*1.16)],16,(s*x0,y0,0),(1.12,1,1.0))
+        for i in range(n0,len(cur)): v=cur[i]; cur[i]=(v[0],v[1]-drop*max(0,abs(v[0])-.10),*v[2:])
+def lapel(top,bot,wide,c,c2,k=1.066):
+    """notched lapels: from the neck down to the button at height bot"""
+    for s in (-1,1):
+        X0=lambda t:.078-.076*t; X1=lambda t:.078+wide-(.076+wide-.012)*t**1.25; Y=lambda t:top-.075-(top-.075-bot)*t; N=6
+        for i in range(N):
+            lo=sorted((s*X0((i+1)/N),s*X1((i+1)/N))); hi=sorted((s*X0(i/N),s*X1(i/N))); onb((lo[0],lo[1],Y((i+1)/N)),(hi[0],hi[1],Y(i/N)),c,k,1,2)
+        a=sorted((s*.072,s*(.078+wide*.62))); b=sorted((s*.094,s*(.098+wide*.18))); onb((a[0],a[1],top-.062),(b[0],b[1],top+.012),c2,k+.012,2,2) # the collar above the notch
+def ccol(r=1): lathe([(.118,.925),(.150,.918),(.166,.940),(.150,.985),(.128,1.012),(.112,1.000)],18,(0,0,.016),(r,1,r)) # the collar behind the neck
+def wing(): lathe([(.128,.93),(.150,.935),(.136,.985),(.110,1.012),(.098,1.0)],16); [ext([(.166,.905),(.196,.905),(.168,.972),(.136,.985)],.030,(1,1,1),x) for x in (-.052,.052)]
+def cbut(y,x=0,k=1.07,r=.016): p=(x,y,bz(x,y,k)); ball(r,p,(1,1,.55),(.30,.24,.21),8,4); ball(r*.45,(p[0],p[1],p[2]-r*.42),(1,1,.4),(.62,.54,.46),5,3)
+CD=(.80,.80,.83); CL=(1.10,1.10,1.12)
+new('COAT1'); cskirt([(br_(.50)*1.03,.50),(.272,.40),(.284,.31),(.296,.20),(.304,.125),(.296,.120)],.02,.26); pads(.118,.140,.905,.046,.16); ccol(); lapel(.965,.585,.088,CL,CD)
+onb((-.006,.004,.29),(-.004,.004,.585),(.56,.56,.62),1.058,5,1); [onb((s*.135-.046,s*.135+.046,.375),(s*.135-.046,s*.135+.046,.415),CD,1.085,1,2) for s in (-1,1)]; onb((-.150,-.088,.725),(-.146,-.090,.745),CD,1.05,1,2)
+new('COAT2'); onb((-.004,.004,.585),(-.092,.092,.945),(1,1,1),1.040,6,3); wing(); onb((-.007,.007,.62),(-.007,.007,.915),(.88,.88,.91),1.052,4,1)
+new('COAT4'); [cbut(y,.0,1.085,.018) for y in (.565,.475,.385)]; [ball(.007,(0,y,bz(0,y,1.056)),(1,1,.6),(.97,.97,.95),5,3) for y in (.67,.745,.82)]
+new('TSUIT1'); cskirt([(br_(.50)*1.03,.50),(.270,.41),(.282,.32),(.288,.245),(.280,.240)],.02,.42); pads(.102,.128,.900,.036,.26); ccol(.98); lapel(.960,.555,.070,CL,CD)
+onb((-.006,.004,.36),(-.004,.004,.555),(.56,.56,.62),1.058,4,1); [onb((s*.140-.042,s*.140+.042,.385),(s*.140-.042,s*.140+.042,.415),CD,1.085,1,2) for s in (-1,1)]; onb((-.150,-.088,.725),(-.146,-.090,.745),CD,1.05,1,2)
+new('TSUIT2'); onb((-.004,.004,.555),(-.088,.088,.945),(1,1,1),1.040,6,3); wing()
+new('TSUIT3'); onb((-.014,.014,.560),(-.036,.036,.660),(1,1,1),1.058,2,2); onb((-.036,.036,.660),(-.017,.017,.885),(1,1,1),1.062,4,2); [onb((-.030+.006*i,.030-.006*i,.690+.062*i),(-.028+.006*i,.028-.006*i,.706+.062*i),(.78,.78,.82),1.068,1,1) for i in range(3)]
+ball(.030,(0,.908,-.186),(1.05,.95,.72),(1.06,1.06,1.06),9,6); [onb((-.143+.019*k,-.120+.019*k,.742),(-.136+.019*k,-.127+.019*k,.768+.012*(k==1)),(1,1,1),1.062,1,1) for k in range(3)] # knot and pocket square
+new('TSUIT4'); [cbut(y,.0,1.085,.016) for y in (.535,.450)]
+# ---- a short-sleeved white shirt with a silly wide striped tie: 1 what has the shirt's color, 2 and 3 the two colors of the tie, 4 pens, buttons, belt
+new('NERD1'); onb((-.030,.030,.40),(-.034,.034,.935),(1.02,1.02,1.03),1.030,7,2); wing(); onb((.074,.150,.635),(.070,.140,.745),(.93,.93,.96),1.045,3,3); onb((.070,.153,.722),(.068,.146,.752),(.84,.84,.89),1.060,1,3)
+def tie_(which):
+    yt,yb=.885,.385; HW=lambda y:np.interp(y,[.385,.485,.62,.80,.885],[.002,.112,.094,.040,.026]); n=22; st=.030
+    K_=lambda x,y:1.066+.09*max(0,(.60-y)/.215)**2 # it sticks out more and more towards its end
+    P=lambda x,y:np.array((x,y,bz(x,min(max(y,.27),1),K_(x,y))))
+    cols=8
+    for j in range(cols):
+        u0,u1=-1+2*j/cols,-1+2*(j+1)/cols
+        for i in range(n):
+            if i//2%2!=which: continue
+            y0,y1=yt-(yt-yb)*(i+1)/n,yt-(yt-yb)*i/n; sl=lambda u,y:y+u*HW(y)*.62
+            f=lambda u,y:P(u*HW(min(yt,max(yb,sl(u,y)))),min(yt,max(yb,sl(u,y))))
+            q=[f(u1,y0),f(u0,y0),f(u0,y1),f(u1,y1)]; Nn=[(lambda a:a/np.linalg.norm(a))(np.array((k[0]*1.2,.10,k[2]))) for k in q]
+            if np.linalg.norm(q[0]-q[3])+np.linalg.norm(q[1]-q[2])<1e-4: continue
+            tri(q[:3],Nn[:3],((0,0),)*3,(1.04,1.04,1.04)); tri([q[0],q[2],q[3]],[Nn[0],Nn[2],Nn[3]],((0,0),)*3,(1.04,1.04,1.04))
+new('NERD2'); tie_(0); ball(.034,(.004,.912,-.186),(1.15,.90,.72),(1.08,1.08,1.08),9,6)
+new('NERD3'); tie_(1)
+new('NERD4'); [(lathe([(0,.70),(.0075,.70),(.0075,.785),(.004,.800),(0,.802)],6,(x,0,bz(x,.745,1.075)),(1,1,1),c),onb((x-.003,x+.003,.715),(x-.003,x+.003,.768),(.92,.92,.95),1.10,1,1)) for x,c in ((.090,(.20,.36,.86)),(.108,(.86,.18,.20)),(.126,(.16,.17,.22)))]
+ringb(.318,.352,(.30,.20,.14),1.055); onb((-.034,.034,.312),(-.034,.034,.358),(.90,.76,.36),1.085,1,2); onb((-.020,.020,.323),(-.020,.020,.347),(.34,.24,.18),1.095,1,2)
 vb=b''; tab=b''; n=0
 for name,v in M: tab+=struct.pack('<ii',n,len(v)); n+=len(v); vb+=b''.join(struct.pack('<5f4B',*x) for x in v)
 open(sys.argv[1]+'/models.bin','wb').write(struct.pack('<ii',len(M),n)+tab+vb)

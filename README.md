@@ -19,7 +19,7 @@ You need a 3DS with custom firmware and Wi-Fi. In FBI, choose Remote Install, th
 
 <img src="docs/install-qr.png" width="240" alt="QR code that installs PAL Sports">
 
-Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/install/PALSports.cia), copy it to the SD card and install it with FBI. Installing over an older version keeps your PALs and prizes. For sound, run the DSP1 app once on the console.
+Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/install/PALSports.cia), copy it to the SD card and install it with FBI. Installing over an older version keeps your PALs and prizes. No sound? Dump the sound file once: hold L + D-Pad Down, press Select, then Miscellaneous options, Dump DSP firmware.
 
 [How to play](HOW_TO_PLAY.txt)
 
@@ -39,6 +39,10 @@ Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/instal
 
 <img src="docs/special_pals.png" width="640" alt="Philtrumites, vikings, cowboys, soldiers and more">
 
+**The nerds, Mr X, the coat and the suits**
+
+<img src="docs/nerds_and_mr_x.png" width="640" alt="PALs in white shirts with striped ties, and PALs in suits">
+
 **The Conqueror and the hero visor**
 
 <img src="docs/conqueror.png" width="640" alt="The boxing boss, his achievement and the visor">
@@ -47,7 +51,7 @@ Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/instal
 
 <img src="docs/what_my_pal_says.png" width="640" alt="Picking and writing lines for a PAL">
 
-The pictures come from the PC test version, which draws the same screens as the 3DS. The game has been tested in an emulator, not yet on a real console.
+The pictures come from the PC test version, which draws the same screens as the 3DS. The game is tested in an emulator before each version. A real console can still behave differently.
 
 ## Source
 
@@ -57,3 +61,7 @@ Free software under the AGPL v3 or later. Credits are in [NOTICES.txt](romfs/leg
 - Assets: `mkdir -p build/raw romfs`, then `python3 tools/tex_env.py romfs tools/Rubik.ttf`, `tools/tex_pal.py romfs tools/Rubik.ttf`, `tools/golf.py`, `tools/scenes.py build/raw` (works out the light too; needs `pip install embreex`), `tools/models.py build/raw src/modelids.h`, `tools/pack.py build/raw romfs` (shares equal corners and puts a box around every part of a place), `tools/snd.py romfs src/sndids.h`, `cp tools/dialogue.txt romfs/`. The signs of the achievements: `build/host icons && python3 tools/ach.py romfs`.
 - 3DS: `docker run --rm -v $PWD:/g -v FFMPEG:/ff devkitpro/devkitarm bash /g/ctr/build.sh`, where FFMPEG holds FFmpeg 7.1 built for the 3DS (include, lib). Then `B=bannertool M=makerom sh cia/make_cia.sh`.
 - PC: `sh host/build.sh`; `host/net/local.sh` plays a match between two copies.
+
+## The 3D HOME Menu banner
+
+`FRESH=1 build/host banner && python3 tools/banner/make.py build cia/banner.cgfx` builds it from the PALs in the game. `python3 tools/banner/check.py cia/banner.cgfx out.png` checks it and draws a preview.

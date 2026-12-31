@@ -1,9 +1,9 @@
-PAL SPORTS v0.4.1 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.5 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
 Copy PALSports.cia to the SD card and install it with FBI. Or put PALSports.3dsx in /3ds/ and start it from the Homebrew Launcher.
-For sound, the DSP1 app must have been run once on the console.
+No sound? The console needs its sound file once: hold L + D-Pad Down and press Select, choose Miscellaneous options, then Dump DSP firmware. Close the game and start it again.
 
 START
 You start in the club house. Walk with the Circle Pad and press A at a table, a door, the singer or a vending machine. START opens the menu with every game in a list. "How to play" on a game's setup page explains its buttons.
@@ -12,6 +12,8 @@ At Texas hold'em one of the PALs puts a prize on the table. Win all the chips an
 
 SPECIAL PALS
 Philtrumites, vikings, cowboys, soldiers and many more turn up as rivals and in the club house, each with their own way of talking. Three of them are very rare and very hard to beat: the Kernel, the Threeman, and the Conqueror, who only boxes. Beat the Conqueror to get his bronze gauntlet (under Boxing gloves on the boxing page), his way of arriving and his scarred eye. Beating special PALs unlocks achievements and prizes.
+The nerds wear a white shirt with a silly striped tie. Mr X is rare as well, and nobody knows who sent him.
+Can't wait for the Conqueror? Options, Cheat code: lonely
 
 LEVELS
 Easy, Normal, Hard and Ultra Hard. On Ultra Hard you only meet philtrumites, who are faster and stronger than anybody else. Wins there earn more tokens and points. In boxing the Conqueror turns up there more often, about once in 12 fights.
@@ -23,12 +25,14 @@ THE BOTTOM SCREEN
 During a match, touch Scores, Map or Media. The media player reads:
   music   /3ds/PALSports/music
   videos  /3ds/PALSports/videos
+Touch the small picture to fill the whole bottom screen. "Top too" also fills the top screen. X or B goes back.
+In the club house the TV hangs by the pool table, and the singer's mouth follows the song.
 
 YOUR OWN PALS AND LINES
 Make a PAL on the online maker and enter its code under PALs and wardrobe. A saved PAL file goes in /3ds/PALSports/npcs and walks around as an extra character. Your own dialogue.txt goes in /3ds/PALSports.
 
 PLAY WITH A FRIEND
-Menu, Play with a friend. One makes a room and picks the game, the other types the 6-letter code. It works on the same Wi-Fi or over the internet, for all 13 games. Both need v0.2 or newer: it does not play with v0.1. The internet match goes encrypted through public message relays, so nobody sees the other's internet address. Expect a short delay on the buttons.
+Menu, Play with a friend. One makes a room and picks the game, the other types the 6-letter code. It works on the same Wi-Fi or over the internet, for all 13 games. Both need v0.5: it does not play with older versions. The internet match goes encrypted through public message relays, so nobody sees the other's internet address. Expect a short delay on the buttons.
 
 LEADERBOARD
 Menu, Online leaderboard. It asks before it shows you to anyone. If you say yes, your PAL, its name and your points are public. You can leave at any time. Your entry is updated when you open the board. There is no protection against cheating.
@@ -44,4 +48,4 @@ GRAPHICS AND SPEED (Options)
   Show the speed puts pictures per second on the top screen, with the time for
   the graphics chip and the game. Under 16.7 ms each means a full 60.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.4.1.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.zip.

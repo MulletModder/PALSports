@@ -2,7 +2,7 @@
 // Special rivals have their own; the others can be won from the fourth machine and are used by your own PAL.
 #include "core.h"
 const char*const ENTN[NENT]={"Just walk on","Float down","White doorway","Helicopter","Green pipe","Longship","On horseback","Puff of smoke","Rocket","Hero landing","Disco ball","Out of a cannon","Chicken bucket","The shambles","Money rain","The Conqueror"};
-static const uint8_t EK[NKIND]={[K_PHIL]=1,[K_HAZ]=2,[K_THREE]=2,[K_CF]=3,[K_L2E]=3,[K_ITAL]=4,[K_VIKING]=5,[K_FISHER]=5,[K_COWBOY]=6,[K_KNIGHT]=6,[K_FARMER]=6,[K_NINJA]=7,[K_WIZARD]=7,[K_SKEL]=7,[K_DETECT]=7,[K_ASTRO]=8,[K_HERO]=9,[K_DISCO]=10,[K_JESTER]=11,[K_PIRATE]=11,[K_BANANA]=11,[K_SURFER]=9,[K_KERNEL]=12,[K_CHEF]=12,[K_HOTDOG]=12,[K_HUG]=13,[K_GOLD]=14,[K_LORD]=6,[K_ANGEL]=1,[K_CONQ]=15};
+static const uint8_t EK[NKIND]={[K_PHIL]=1,[K_HAZ]=2,[K_THREE]=2,[K_CF]=3,[K_L2E]=3,[K_ITAL]=4,[K_VIKING]=5,[K_FISHER]=5,[K_COWBOY]=6,[K_KNIGHT]=6,[K_FARMER]=6,[K_NINJA]=7,[K_WIZARD]=7,[K_SKEL]=7,[K_DETECT]=7,[K_ASTRO]=8,[K_HERO]=9,[K_DISCO]=10,[K_JESTER]=11,[K_PIRATE]=11,[K_BANANA]=11,[K_SURFER]=9,[K_KERNEL]=12,[K_CHEF]=12,[K_HOTDOG]=12,[K_HUG]=13,[K_GOLD]=14,[K_LORD]=6,[K_ANGEL]=1,[K_CONQ]=15,[K_NERD]=7,[K_MRX]=2};
 int entrance_of(int n){int k=npc[n].kind?npc[n].kind:npc[n].mine?kind_of(n):0;return EK[k];}
 #define LEN 3.7f
 static float t_,pt_;
