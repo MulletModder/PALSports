@@ -5,7 +5,9 @@ const uint8_t REDC[3]={236,72,72},BLUC[3]={64,140,240},YELC[3]={255,212,72},GRNC
 int wraprows(const char*s,float w){color(0,0,0,0);return wrap(0,-900,s,w,1,0);}
 static struct{char s[80];V3 at;float t;}bub[4];
 const char*talk_of(int n){Npc*q=&npc[n];if(q->nline)return q->line[crnd(q->nline)];return "Good luck!";}
-void bubble(int w,V3 at,const char*s,float t){snprintf(bub[w&3].s,80,"%s",s);bub[w&3].at=at;bub[w&3].t=t;snd3(S_TALK1+crnd(4),at,1,.9f+.07f*(w&3));}
+int bub_n,bub_force; // 1: also said when the PALs talk now and then, 2: always
+bool hush(void){return S.lines==2||(S.lines==1&&crnd(3));}
+void bubble(int w,V3 at,const char*s,float t){if(bub_force<2&&*s&&(bub_force?S.lines==2:hush()))return;bub_n+=*s!=0;snprintf(bub[w&3].s,80,"%s",s);bub[w&3].at=at;bub[w&3].t=t;snd3(S_TALK1+crnd(4),at,1,.9f+.07f*(w&3));}
 void bubble_off(int w){bub[w&3].t=0;}
 void bubbles_step(float dt){for(int i=0;i<4;i++)if(bub[i].t>0)bub[i].t-=dt;}
 void bubbles_draw(void){for(int i=0;i<4;i++)if(bub[i].t>0){float x,y;if(!project(bub[i].at,&x,&y))continue;float w=tw(bub[i].s,0,1);float bw=w>150?(w>290?w/3+34:w/2+30):w+16;if(bw>190)bw=190;int rows=wraprows(bub[i].s,bw-12);float bh=rows*18+8;x=clampf(x,bw/2+4,396-bw/2);y=clampf(y,bh+(app_state()==5?36:10),200);int a=255*clampf(bub[i].t*4,0,1);color(20,26,50,a);rect(x-bw/2-1,y-bh-1,bw+2,bh+2);tri2(x-7,y,x+7,y,x,y+9);color(255,255,255,a);rect(x-bw/2,y-bh,bw,bh);tri2(x-5,y,x+5,y,x,y+7);color(24,30,60,a);wrap(x,y-bh+4,bub[i].s,bw-12,1,1);}}

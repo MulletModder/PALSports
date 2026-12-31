@@ -1,4 +1,4 @@
-PAL SPORTS v0.5 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.5.1 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -20,6 +20,7 @@ Easy, Normal, Hard and Ultra Hard. On Ultra Hard you only meet philtrumites, who
 
 WHAT YOUR PAL SAYS
 Menu, What my PAL says. Pick a ready-made line for each moment, a surprise, or nothing. "Advanced: write my own" (X) lets you type your own line. Use {you} for your PAL's name and {rival} for the other one.
+Too much talk? Options, What PALs say: all lines, now and then, or only if I ask (only when you walk up to a PAL and press A).
 
 THE BOTTOM SCREEN
 During a match, touch Scores, Map or Media. The media player reads:
@@ -48,4 +49,4 @@ GRAPHICS AND SPEED (Options)
   Show the speed puts pictures per second on the top screen, with the time for
   the graphics chip and the game. Under 16.7 ms each means a full 60.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.5.1.zip.

@@ -8,7 +8,7 @@ static int sel;static char now_[100];static float now_t,wait_t,cool,talk_t;stati
 static int options(int k){return FIRST+dlg_count(KEY[k]);}
 const char*me_line(int k){int v=S.say[k];if(v==SILENT)return "";if(v==OWN)return dlg_fill(S.mine[k]);if(v>=options(k))v=SURPRISE;return v==SURPRISE?dlg(KEY[k]):dlg_fill(dlg_line(KEY[k],v-FIRST));}
 void me_quiet(void){now_t=wait_t=cool=0;next_=-1;}
-void me_say(int k,float delay){if(demo)return;next_=k;wait_t=delay;}
+void me_say(int k,float delay){if(demo||(k!=SAY_GREET&&hush()))return;next_=k;wait_t=delay;}
 // the rival said something: now and then your PAL answers. Good for them is bad for you
 void me_hear(const char*mood){if(demo||cool>0||next_>=0||crnd(2))return;if(!strcmp(mood,"good"))me_say(SAY_BAD,1.3f);else if(!strcmp(mood,"bad"))me_say(SAY_GOOD,1.3f);}
 void me_step(float dt){if(now_t>0)now_t-=dt;if(cool>0)cool-=dt;if(next_>=0&&(wait_t-=dt)<=0){const char*s=me_line(next_);next_=-1;if(*s){snprintf(now_,sizeof now_,"%s",s);now_t=2.6f;cool=9;}}}
