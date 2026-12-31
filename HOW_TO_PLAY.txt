@@ -1,4 +1,4 @@
-PAL SPORTS v0.6 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.6.1 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -17,8 +17,8 @@ Dr. Keliver is a bald scientist with glasses who mostly talks about his ridiculo
 Vina, the face of Grape Escape soda, and Blaze, the face of Dragon Drool hot sauce, hang on posters in the club house and play too. Beat Vina for the Soda Popper achievement and her purple visor with the logo. Beat Blaze for Too Hot to Handle and the flaming headband. Both are in the pages of faces under Rival.
 Can't wait for the Conqueror? Options, Cheat code: lonely
 
-MR X AT THE BAR
-Walk up to the bar in the club house and press A. For 25 tokens he puts three special things on the counter: hats, whole suits, odd equipment and entrances, never something you already have. Now and then (about 1 time in 17) one of them is something you'd otherwise only get by beating a very rare rival. The achievement itself you still have to earn. You can also just talk to him.
+MR X'S SECRET SHOP
+Walk up to the bar in the club house and press A. Three special things lie on the counter: hats, whole suits, odd equipment and entrances, never something you already have. Choose with Left and Right (or touch) and press A to buy, for 10 to 18 tokens each. The stock is picked at random, and changes every 5 minutes and whenever you start the game again. Now and then (about 1 stock in 17) it holds something you'd otherwise only get by beating a very rare rival, for 60 tokens. The achievement itself you still have to earn. You can also just talk to him.
 
 CHOOSE YOUR RIVAL
 On a game's setup page, press A on Rival (or touch it) for pages of faces. Two of them are locked at first. Lord Lip and Dr. Keliver walk around near the front door of the club house:
@@ -86,4 +86,4 @@ GRAPHICS AND SPEED (Options)
   Show the speed puts pictures per second on the top screen, with the time for
   the graphics chip and the game. Under 16.7 ms each means a full 60.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.6.zip.
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.6.1.zip.

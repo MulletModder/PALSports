@@ -1,12 +1,12 @@
 {
- "revision": 1,
+ "revision": 2,
  "apps": [
   {
    "title": "PAL Sports",
    "file": "PALSports.cia",
    "url": "https://raw.githubusercontent.com/MulletModder/PALSports/install/PALSports.cia",
    "repo": "PALSports",
-   "version": "0.6",
+   "version": "0.6.1",
    "author": "MulletModder",
    "category": [
     "game"
@@ -15,7 +15,7 @@
    "uid": 1006625,
    "license": "agpl-3.0",
    "description": "Six sports and seven club house games starring PALs that you make yourself. Two players over Wi-Fi or online.",
-   "notes": "- Beer pong rebuilt from scratch\n- Mr X deals special items behind the bar\n- Pick any PAL for every seat at the poker table\n- Over 600 exchanges between different kinds of PALs\n- Better pictures and calmer cameras in all 13 games\n\nOnline play needs the same version on both consoles.",
+   "notes": "- Mr X's secret shop: three random things, new every 5 minutes and whenever you start the game\n\nNew in 0.6:\n- Beer pong rebuilt from scratch\n- Mr X deals special items behind the bar\n- Pick any PAL for every seat at the poker table\n- Over 600 exchanges between different kinds of PALs\n- Better pictures and calmer cameras in all 13 games\n\nOnline play needs the same version on both consoles.",
    "shots": [
     [
      "Tennis",
@@ -46,7 +46,7 @@
      "https://raw.githubusercontent.com/MulletModder/PALSports/main/docs/mr_x_bar.png"
     ]
    ],
-   "updated": "2026-12-31 at 11:20"
+   "updated": "2026-12-31 at 19:06"
   },
   {
    "title": "Counter Force",
