@@ -93,5 +93,8 @@ void snd(int s,float v,float p){if(s==S_CHEER||s==S_CLAP)crowd_x=fmaxf(crowd_x,s
 void snd3(int s,V3 p,float v,float pitch){if(S.sfx)return;V3 d=xf(&view,p);float l=len(d),k=v/(1+l*l*.0025f);if(k>.02f)plat_play(s,clampf(k,0,1),clampf(d.x/(l+1),-1,1)*.7f,pitch);}
 void tone(void){snd(S_MENU,.4f,1);}
 void core_init(void){static const char*N[TX_N]={"white","grass","dirt","court","canvas","concrete","lane","parquet","crowd","ads","camo","bball","faces","font","blob","iris","beard","jersey","net","logo","line","blades","suits","ach","letters"};for(int i=0;i<TX_N;i++)tex[i]=gfx_tex(N[i],i<TX_MIPS?1:i>=TX_NET?2:0);
-  int n;uint8_t*m=plat_load("models.bin",&n);mod=(int*)(m+8);vbMod=gfx_vbuf((Vtx*)(m+8+((int*)m)[0]*8),((int*)m)[1]);met=plat_load("font.met",&n);
-  int*h=plat_load("scenes.bin",&n);int nv=h[0];int*q=h+1;for(int i=0;i<SC_N;i++){sc[i].n=*q++;sc[i].c=(Chunk*)q;q+=sc[i].n*4;}vbSc=gfx_vbuf((Vtx*)q,nv);}
+  int n;void*m;vbMod=gfx_vfile("models.bin",1,&m);mod=(int*)m+2;met=plat_load("font.met",&n);
+  vbSc=gfx_vfile("scenes.bin",0,&m);int*q=(int*)m+1;for(int i=0;i<SC_N;i++){sc[i].n=*q++;sc[i].c=(Chunk*)q;q+=sc[i].n*4;}}
+#ifndef __3DS__
+int gfx_vfile(const char*name,int word,void**head){int n;uint8_t*d=plat_load(name,&n);int k=((int*)d)[word];*head=d;return gfx_vbuf((Vtx*)(d+n-k*sizeof(Vtx)),k);}
+#endif

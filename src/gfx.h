@@ -7,6 +7,7 @@ typedef struct { float m[4][4]; } M4;             // rows, column vectors
 enum { F_BLEND=1, F_NOWRITE=2, F_NOTEST=4, F_ADD=8, F_CULL=16 };
 int  gfx_tex(const char*name,int mip);          // 0 sharp, 1 smaller copies without alpha, 2 with alpha
 int  gfx_vbuf(const Vtx*v,int n);
+int  gfx_vfile(const char*name,int word,void**head); // the corners at the end of a file go straight to the graphics memory, the start of it into *head. Their count is the file's first or second number
 void gfx_draw(int vb,int first,int n,int tex,const M4*model,const float*tint,float du,float dv,int flags);
 void gfx_dyn(const Vtx*v,int n,int tex,const float*tint,int flags);   // world space, or pixels in 2D
 void gfx_camera(const M4*view,float fovy);
