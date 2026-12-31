@@ -1,6 +1,6 @@
 """A large picture of the 3D banner, three times as sharp as on the console. From the main folder, after FRESH=1 build/host banner:
      python3 tools/banner/big.py docs/banner-3d.png"""
-import sys;OUT=sys.argv[1]
+import sys;DEST=sys.argv[1]
 import re
 s=open('tools/banner/make.py').read()
 def R(a,b,n=1):
@@ -19,4 +19,4 @@ import numpy as np;from PIL import Image
 z=np.load('/tmp/big.npz');v,ix,p=z['V'],z['I'],z['A'];h,wd=p.shape[:2]
 src=open('tools/banner/check.py').read();a=src.index("T=v[ix]");e=src.index("Image.fromarray(")
 sys.argv=['x'];exec(src[a:e].replace('S=3;','S=10;'))
-im=Image.fromarray((np.clip(out,0,1)*255).astype('uint8'));k=10/3;im=im.crop(tuple(int(q*k) for q in(138,150,1058,610)));im.resize((1536,768),Image.LANCZOS).save(OUT,optimize=True)
+im=Image.fromarray((np.clip(out,0,1)*255).astype('uint8'));k=10/3;im=im.crop(tuple(int(q*k) for q in(138,150,1058,610)));im.resize((1536,768),Image.LANCZOS).save(DEST,optimize=True)
