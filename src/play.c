@@ -7,8 +7,8 @@ static struct{char s[80];V3 at;float t;}bub[4];
 const char*talk_of(int n){Npc*q=&npc[n];if(q->nline)return q->line[crnd(q->nline)];return "Good luck!";}
 int bub_n,bub_force; // 1: also said when the PALs talk now and then, 2: always
 bool hush(void){return S.lines==2||(S.lines==1&&crnd(3));}
-// PALs talk like a trumpet with a mute: wah wah. Everybody has a pitch of their own, and long lines take longer. talker: the PAL who says the next bubble
-int talker=-1;void wah(const char*s,int who,const V3*at){if(S.novoice||!*s)return;int n=strlen(s),k=who<0||who>=1000?0:kind_of(who);float p=who<0?1:.84f+((who*7)%11)*.036f;if(k==K_CONQ)p=.64f;if(k==K_HUG)p=.58f;if(k==K_NERD)p=1.26f;int c=S_WAH1+(n<14?0:n<36?3:6)+crnd(3);if(at)snd3(c,*at,1,p);else snd(c,.6f,p);}
+// PALs talk in a soft mumble. Everybody has a pitch of their own, and long lines take longer. talker: the PAL who says the next bubble
+int talker=-1;void wah(const char*s,int who,const V3*at){if(S.novoice||!*s)return;int n=strlen(s),k=who<0||who>=1000?0:kind_of(who);float p=who<0?1:.84f+((who*7)%11)*.036f;if(k==K_CONQ)p=.76f;if(k==K_HUG)p=.72f;if(k==K_NERD)p=1.26f;int c=S_WAH1+(n<14?0:n<36?3:6)+crnd(3);if(at)snd3(c,*at,1,p);else snd(c,.6f,p);}
 void bubble(int w,V3 at,const char*s,float t){if(bub_force<2&&*s&&(bub_force?S.lines==2:hush()))return;bub_n+=*s!=0;snprintf(bub[w&3].s,80,"%s",s);bub[w&3].at=at;bub[w&3].t=t;wah(s,talker>=0?talker:1000+(w&3),&at);talker=-1;}
 void bubble_off(int w){bub[w&3].t=0;}
 void bubbles_step(float dt){for(int i=0;i<4;i++)if(bub[i].t>0)bub[i].t-=dt;}
