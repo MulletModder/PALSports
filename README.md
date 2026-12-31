@@ -13,6 +13,14 @@ A free sports game for the Nintendo 3DS, starring PALs that you make yourself. Y
 - Hats, suits, equipment and grand entrances from vending machines, for tokens you win by playing. No real money
 - 55 achievements, a music and video player, and optional replays
 
+## Room browser
+
+**[Find a room to join: mulletmodder.github.io/PALSports](https://mulletmodder.github.io/PALSports/)**
+
+<a href="https://mulletmodder.github.io/PALSports/"><img src="docs/room_browser.png" width="640" alt="The room browser with three example rooms, their codes, games and hosts"></a>
+
+It shows the codes of players who are waiting for somebody, live. To show your own room, choose Play with a friend, then Make a room, and press Y. Rooms stay private unless you do that. (The rooms in the picture are examples.)
+
 ## Install
 
 You need a 3DS with custom firmware and Wi-Fi. In FBI, choose Remote Install, then Scan QR Code:
@@ -24,8 +32,6 @@ Or download [PALSports.cia](https://github.com/MulletModder/PALSports/raw/instal
 **With Universal-Updater:** open Settings, then Select UniStore, press the + and scan this code. It adds a store with PAL Sports, Counter Force, Left2Extract, Mii-dia Center and the Hotstick remote, and shows when one of them has an update.
 
 <img src="docs/universal-updater-qr.png" width="240" alt="QR code that adds the MulletModder store to Universal-Updater">
-
-**Open rooms:** [mulletmodder.github.io/PALSports](https://mulletmodder.github.io/PALSports/) shows the room codes of players who are waiting for somebody. Press Y in your room to show yours.
 
 [How to play](HOW_TO_PLAY.txt)
 
