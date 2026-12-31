@@ -55,7 +55,9 @@ void gfx_yuv(int id,const u8*const p[3],const int s[3],int w,int h){C3D_Tex*t=&t
   #define C8(v) ((v)<0?0:(v)>255?255:(v))
   for(int y=0;y<h;y++){const u8*Y=p[0]+y*s[0],*U=p[1]+(y>>1)*s[1],*V=p[2]+(y>>1)*s[2];u16*d=(u16*)t->data+(y>>3)*W*8+M8[y&7]*2;for(int x=0;x<w;x++){int c=298*(Y[x]-16)+128,u=U[x>>1]-128,v=V[x>>1]-128,r=(c+409*v)>>8,g=(c-100*u-208*v)>>8,b=(c+516*u)>>8;d[(x>>3)*64+M8[x&7]]=(C8(r)>>3)<<11|(C8(g)>>2)<<5|C8(b)>>3;}}C3D_TexFlush(t);}
 int gfx_vbuf(const Vtx*v,int n){Vtx*p=linearAlloc(n*sizeof(Vtx));if(!p||nvb>=8)fail("No room for the models","");vb[nvb]=p;memcpy(p,v,n*sizeof(Vtx));GSPGPU_FlushDataCache(p,n*sizeof(Vtx));return nvb++;}
-int gfx_vfile(const char*name,int word,void**head){at_file(name);FILE*f=open_(name);int h[2]={0};fread(h,4,2,f);fseek(f,0,SEEK_END);int k=h[word]*sizeof(Vtx),s=ftell(f)-k;rewind(f);*head=malloc(s);Vtx*p=linearAlloc(k);if(!*head||!p||nvb>=8)fail("No room for the models",name);fread(*head,1,s,f);if(fread(p,1,k,f)!=(size_t)k)fail("A file of the game can't be read",name);fclose(f);GSPGPU_FlushDataCache(p,k);vb[nvb]=p;return nvb++;}
+typedef struct{u16*ix;int nb,*b;}Pack;static Pack pk[8]; // triangles that name their corners by number, in blocks of at most 65535 corners
+int gfx_vfile(const char*name,void**head){at_file(name);FILE*f=open_(name);int h[5];bool ok=fread(h,4,5,f)==5;if(nvb>=8)fail("Too many models",name);Pack*q=&pk[nvb];int*b=malloc(h[4]*8);void*hd=malloc(h[1]);int si=(h[2]*2+15)&~15,sv=h[3]*sizeof(Vtx);q->ix=linearAlloc(si);Vtx*p=linearAlloc(sv);if(!b||!hd||!q->ix||!p)fail("No room for the models",name);
+  ok=ok&&fread(b,8,h[4],f)==(size_t)h[4]&&fread(hd,1,h[1],f)==(size_t)h[1]&&fread(q->ix,1,si,f)==(size_t)si&&fread(p,1,sv,f)==(size_t)sv;fclose(f);if(!ok)fail("A file of the game can't be read",name);q->nb=h[4];q->b=b;*head=hd;GSPGPU_FlushDataCache(q->ix,si);GSPGPU_FlushDataCache(p,sv);vb[nvb]=p;return nvb++;}
 void gfx_vupdate(int b,const Vtx*v,int n){memcpy(vb[b],v,n*sizeof(Vtx));GSPGPU_FlushDataCache(vb[b],n*sizeof(Vtx));}
 static void conv(C3D_Mtx*o,const M4*a){for(int i=0;i<4;i++){o->r[i].x=a->m[i][0];o->r[i].y=a->m[i][1];o->r[i].z=a->m[i][2];o->r[i].w=a->m[i][3];}}
 void gfx_camera(const M4*v,float f){two=false;Mtx_PerspStereoTilt(&proj,f,C3D_AspectRatioTop,gfx_near,gfx_far,iod*app_depth*app_focus,app_focus,false);conv(&view,v);Mtx_Multiply(&pv,&proj,&view);}
@@ -64,10 +66,12 @@ static void state(int t,int fl){if(t!=curTex){C3D_TexBind(0,&tx[t]);curTex=t;}if
   C3D_DepthTest(true,(fl&F_NOTEST)?GPU_ALWAYS:GPU_GEQUAL,(fl&F_NOWRITE)?GPU_WRITE_COLOR:GPU_WRITE_ALL);C3D_CullFace((fl&F_CULL)?GPU_CULL_BACK_CCW:GPU_CULL_NONE);
   if(fl&(F_BLEND|F_ADD)){int d=(fl&F_ADD)?GPU_ONE:GPU_ONE_MINUS_SRC_ALPHA;C3D_AlphaBlend(GPU_BLEND_ADD,GPU_BLEND_ADD,GPU_SRC_ALPHA,d,GPU_ONE,d);C3D_AlphaTest(true,GPU_GREATER,3);}else{C3D_AlphaBlend(GPU_BLEND_ADD,GPU_BLEND_ADD,GPU_ONE,GPU_ZERO,GPU_ONE,GPU_ZERO);C3D_AlphaTest(false,GPU_ALWAYS,0);}}
 static void src(int id,Vtx*p){if(curVb==id)return;curVb=id;C3D_BufInfo*b=C3D_GetBufInfo();BufInfo_Init(b);BufInfo_Add(b,p,sizeof(Vtx),3,0x210);}
-static void unis(const float*t,float u,float v){C3D_FVUnifSet(GPU_VERTEX_SHADER,uA,gfx_la[0],gfx_la[1],gfx_la[2],1);C3D_FVUnifSet(GPU_VERTEX_SHADER,uK,gfx_lk[0],gfx_lk[1],gfx_lk[2],0);C3D_FVUnifSet(GPU_VERTEX_SHADER,uG,gfx_lg[0],gfx_lg[1],gfx_lg[2],gfx_lg[3]);if(t)C3D_FVUnifSet(GPU_VERTEX_SHADER,uT,t[0],t[1],t[2],t[3]);else C3D_FVUnifSet(GPU_VERTEX_SHADER,uT,1,1,1,1);C3D_FVUnifSet(GPU_VERTEX_SHADER,uO,u,v,0,0);}
+// the light and the color of a part: only what has changed is sent again
+static float ul[20];static bool uok;static void uni(int k,int reg,float a,float b,float c,float d){float*p=ul+k*4;if(uok&&p[0]==a&&p[1]==b&&p[2]==c&&p[3]==d)return;p[0]=a;p[1]=b;p[2]=c;p[3]=d;C3D_FVUnifSet(GPU_VERTEX_SHADER,reg,a,b,c,d);}
+static void unis(const float*t,float u,float v){uni(0,uA,gfx_la[0],gfx_la[1],gfx_la[2],1);uni(1,uK,gfx_lk[0],gfx_lk[1],gfx_lk[2],0);uni(2,uG,gfx_lg[0],gfx_lg[1],gfx_lg[2],gfx_lg[3]);if(t)uni(3,uT,t[0],t[1],t[2],t[3]);else uni(3,uT,1,1,1,1);uni(4,uO,u,v,0,0);uok=true;}
 void gfx_draw(int b,int first,int n,int t,const M4*m,const float*tint,float u,float v,int fl){if(n<3)return; // nothing to draw freezes the real graphics chip (an emulator doesn't mind)
-  C3D_Mtx M,R;conv(&M,m);Mtx_Multiply(&R,&pv,&M);state(t,fl);src(b,vb[b]);C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER,uM,&R);unis(tint,u,v);C3D_DrawArrays(GPU_TRIANGLES,first,n);}
-void gfx_dyn(const Vtx*v,int n,int t,const float*tint,int fl){if(dn+n>DYN||n<3)return;Vtx*d=dyn[di]+dn;memcpy(d,v,n*sizeof(Vtx));GSPGPU_FlushDataCache(d,n*sizeof(Vtx));state(t,fl);src(100+di,dyn[di]);C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER,uM,two?&proj:&pv);unis(tint,0,0);C3D_DrawArrays(GPU_TRIANGLES,dn,n);dn+=n;}
+  C3D_Mtx M,R;conv(&M,m);Mtx_Multiply(&R,&pv,&M);state(t,fl);Pack*q=&pk[b];int k=0;if(q->ix){while(k+1<q->nb&&first>=q->b[k*2+2])k++;src(b*16+k,vb[b]+q->b[k*2+1]);}else src(b*16,vb[b]);C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER,uM,&R);unis(tint,u,v);if(q->ix)C3D_DrawElements(GPU_TRIANGLES,n,C3D_UNSIGNED_SHORT,q->ix+first);else C3D_DrawArrays(GPU_TRIANGLES,first,n);}
+void gfx_dyn(const Vtx*v,int n,int t,const float*tint,int fl){if(dn+n>DYN||n<3)return;Vtx*d=dyn[di]+dn;memcpy(d,v,n*sizeof(Vtx));GSPGPU_FlushDataCache(d,n*sizeof(Vtx));state(t,fl);src(200+di,dyn[di]);C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER,uM,two?&proj:&pv);unis(tint,0,0);C3D_DrawArrays(GPU_TRIANGLES,dn,n);dn+=n;}
 // ---- sound: channel 0 the game's music, 1 to 18 the effects, 20 the media player
 static ndspWaveBuf wb[24];static s16*pcm[S_COUNT];static int pl[S_COUNT];static bool snd;
 static void sound_init(void){snd=R_SUCCEEDED(ndspInit());if(!snd)return;ndspSetOutputMode(NDSP_OUTPUT_STEREO);for(int i=0;i<S_COUNT;i++){char b[40];int n;snprintf(b,40,"%s.pcm",SNDN[i]);void*d=plat_load(b,&n);pcm[i]=linearAlloc(n);if(pcm[i]){memcpy(pcm[i],d,n);DSP_FlushDataCache(pcm[i],n);pl[i]=n/2;}free(d);}}
@@ -120,7 +124,7 @@ static void on_crash(ERRF_ExceptionInfo*i,CpuRegisters*r){static bool once;if(on
 static void hello(void){FILE*f=fopen(BOOT,"r");char l[32]="";if(f){fgets(l,32,f);fclose(f);safe=!strncmp(l,"starting",8);}bootlog(safe?"simple start":"starting"); // a simple start isn't followed by another
   int n;u8*d=plat_load("logo.tex",&n),*s=d+4;for(int e=0;e<2;e++){u8*fb=gfxGetFramebuffer(GFX_TOP,e?GFX_RIGHT:GFX_LEFT,NULL,NULL);box(fb,0,0,400,240,26,72,92);for(int y=0;y<128;y++)for(int x=0;x<256;x++){int c[4]={0};for(int k=0;k<4;k++){u8*q=s+((y*2+(k>>1))*512+x*2+(k&1))*4;for(int j=0;j<3;j++)c[j]+=q[j]*q[3];c[3]+=q[3];}u8*p=fb+((x+72)*240+239-(y+56))*3;for(int j=0;j<3;j++)p[2-j]=(c[j]+p[2-j]*(1020-c[3]))/1020;}}
   free(d);gfxFlushBuffers();gfxScreenSwapBuffers(GFX_TOP,true);booting=true;bar();}
-static u64 frames;
+static u64 frames;static Speed spd;void plat_speed(Speed*s){*s=spd;}
 // waits for the graphics chip, but not for ever
 static void frame_begin(void){u64 t=svcGetSystemTick();C3D_FrameSync();while(!C3D_FrameBegin(C3D_FRAME_NONBLOCK)){if(svcGetSystemTick()-t>6ULL*SYSCLOCK_ARM11){char b[80];snprintf(b,80,"Picture %llu, %s",frames,at_);fail("The graphics chip stopped answering.",b);}svcSleepThread(200000);}frames++;}
 int main(void){
@@ -136,7 +140,7 @@ int main(void){
 #ifdef TESTLOG
   tl_=fopen(DIR_"/log.txt","w");fprintf(tl_,"smooth target %d, linear free %lu KB of %lu, other memory used %d KB of %lu, new %d, sound %d, y2r %d\n",A!=0,(unsigned long)linearSpaceFree()/1024,__ctru_linear_heap_size/1024,mallinfo().uordblks/1024,__ctru_heap_size/1024,isnew,snd,y2r);fflush(tl_);
 #endif
-  u64 last=svcGetSystemTick();bool fine=false;int slow=0;aptSetSleepAllowed(true);
+  u64 last=svcGetSystemTick();bool fine=false,half=false;int slow=0,lastpl=-9;static u8 ease[8];float cpu_=0,gpu_=0,fps_=0;aptSetSleepAllowed(true);
   while(aptMainLoop()){hidScanInput();irrstScanInput();u64 now=svcGetSystemTick();float dt=(now-last)/(float)SYSCLOCK_ARM11;last=now;if(dt>.05f)dt=.05f;if(dt<.004f)dt=.004f;
     Pad p;memset(&p,0,sizeof p);p.held=hidKeysHeld();p.down=hidKeysDown();circlePosition c;hidCircleRead(&c);
     #define AX(v,d,m) (abs(v)<(d)?0.f:((v)>0?(float)((v)-(d)):(float)((v)+(d)))/((m)-(d)))
@@ -147,16 +151,20 @@ int main(void){
     extern void test_pad(Pad*p,float dt);test_pad(&p,dt);
 #endif
     if(!app_update(&p,dt))break;
-    float s=osGet3DSliderState();bool f=A&&s<=0&&slow<30;frame_begin();
+    const Gset*g=app_gset();if(g->half!=half){half=g->half;C3D_FrameRate(half?30:60);}
+    int pl=gfx_place+1;u8*ez=&ease[pl&7];float s=g->flat?0:osGet3DSliderState();bool f=A&&s<=0&&(g->edges==1||(!g->edges&&*ez<2));
+    cpu_=C3D_GetProcessingTime();frame_begin();gpu_=C3D_GetDrawingTime();if(frames==60)bootlog("ready");
 #ifdef TESTFAIL
     if(frames==40)fail("A test","of this screen");
 #endif
-    if(frames==60)bootlog("ready");
-    if(C3D_GetDrawingTime()>15.2f&&fine)slow++;else if(slow>0&&slow<30)slow--; // too much for this scene: back to the plain way
+    // too much for this place: first the touch screen is drawn in every second picture, then the smooth edges go. Each place finds its own way
+    if(pl!=lastpl){lastpl=pl;slow=0;}else if((gpu_>cpu_?gpu_:cpu_)>(half?31.f:15.4f)){if(++slow>45&&*ez<2){++*ez;slow=0;}}else if(slow>0)slow--;
+    {static u64 t0;static int k0;u64 t1=svcGetSystemTick();k0++;if(t1-t0>SYSCLOCK_ARM11/2){fps_=k0*(float)SYSCLOCK_ARM11/(t1-t0);t0=t1;k0=0;spd=(Speed){fps_,cpu_,gpu_,(f?0:1)};}}
     if(f!=fine){fine=f;C3D_RenderTargetSetOutput(f?A:L,GFX_TOP,GFX_LEFT,DTF(f?GX_TRANSFER_SCALE_XY:GX_TRANSFER_SCALE_NO));}
+    bool low=(g->touch==2||(!g->touch&&*ez>0&&!half))&&(frames&1);uok=false;
     di^=1;dn=0;curTex=curFl=-1;curVb=-2;C3D_RenderTarget*q=f?A:L;C3D_RenderTargetClear(q,C3D_CLEAR_ALL,0x000000FF,0);C3D_FrameDrawOn(q);bottom=false;iod=-s*.026f;app_top(-1);
     if(s>0){C3D_RenderTargetClear(R,C3D_CLEAR_ALL,0x000000FF,0);C3D_FrameDrawOn(R);iod=s*.026f;app_top(1);}
-    C3D_RenderTargetClear(B,C3D_CLEAR_ALL,0x1A222EFF,0);C3D_FrameDrawOn(B);bottom=true;iod=0;app_bottom();
+    if(!low){C3D_RenderTargetClear(B,C3D_CLEAR_ALL,0x1A222EFF,0);C3D_FrameDrawOn(B);bottom=true;iod=0;app_bottom();}
 #ifdef TESTLOG
     tg+=C3D_GetDrawingTime();tc+=C3D_GetProcessingTime();if(dn>tmx)tmx=dn;if(++tf==120){fprintf(tl_,"draw %.1f ms, program %.1f ms, moving vertices %.0f of %d, commands %.0f%%, fine %d slow %d, linear free %lu KB, other used %d KB, held %d KB\n",tg/120,tc/120,tmx,DYN,C3D_GetCmdBufUsage()*100,fine,slow,(unsigned long)linearSpaceFree()/1024,mallinfo().uordblks/1024,mallinfo().arena/1024);fflush(tl_);tf=0;tg=tc=tmx=0;}
 #endif

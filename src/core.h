@@ -105,7 +105,7 @@ enum{SAY_ARRIVE,SAY_START,SAY_GOOD,SAY_BAD,SAY_WIN,SAY_LOSE,SAY_GREET}; // what 
 const char*me_line(int k); void me_say(int k,float delay); void me_hear(const char*mood); void me_step(float dt); void me_draw(float y); void me_quiet(void); void me_bubble(const char*s,float x,float y,float wmax,int mood); void say_open(void); bool say_update(const Pad*p,float dt); void say_top(void); void say_bottom(void);
 int dlg_count(const char*key); const char*dlg_line(const char*key,int i); const char*dlg_fill(const char*r); void sky2(void);
 enum { C_TOKENS,C_PULLS,C_TALKS,C_WINROW,C_REPLAYS,C_SONGS,C_KO,C_HR,C_STRIKE,C_ACE,C_THREE,C_POT,C_STREAK,C_NET,C_NETW,C_PHIL,C_SPEC,C_KINDS,C_HAZ,C_ITAL,C_HUG,C_SOLD,C_BOSS,C_STAKE,C_N=24 }; // counters
-typedef struct { int magic; Look pals[NPALS]; int npals,cur,music,bot3,gyro,vol,sfx,replays; uint8_t medal[16]; int wins[16],plays[16],best[16]; int skill,len[16],chips,champ,tokens; uint8_t own[32],skin[16],seen; int cnt[C_N]; uint32_t ach[2]; uint32_t uid,pts[16]; int share; uint8_t enter,say[7],spare[24]; char mine[7][72]; } Save; extern Save S; void save_now(void);
+typedef struct { int magic; Look pals[NPALS]; int npals,cur,music,bot3,gyro,vol,sfx,replays; uint8_t medal[16]; int wins[16],plays[16],best[16]; int skill,len[16],chips,champ,tokens; uint8_t own[32],skin[16],seen; int cnt[C_N]; uint32_t ach[2]; uint32_t uid,pts[16]; int share; uint8_t enter,say[7],gset[5],spare[19]; char mine[7][72]; } Save; extern Save S; void save_now(void);
 extern Look*ME;
 // ---- the match that is on
 // ---- officials, the film crew and the replays (crew.c)

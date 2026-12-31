@@ -7,7 +7,7 @@ typedef struct { float m[4][4]; } M4;             // rows, column vectors
 enum { F_BLEND=1, F_NOWRITE=2, F_NOTEST=4, F_ADD=8, F_CULL=16 };
 int  gfx_tex(const char*name,int mip);          // 0 sharp, 1 smaller copies without alpha, 2 with alpha
 int  gfx_vbuf(const Vtx*v,int n);
-int  gfx_vfile(const char*name,int word,void**head); // the corners at the end of a file go straight to the graphics memory, the start of it into *head. Their count is the file's first or second number
+int  gfx_vfile(const char*name,void**head); // a file packed by tools/pack.py: the triangles go to the graphics memory, the start of the original file into *head
 void gfx_draw(int vb,int first,int n,int tex,const M4*model,const float*tint,float du,float dv,int flags);
 void gfx_dyn(const Vtx*v,int n,int tex,const float*tint,int flags);   // world space, or pixels in 2D
 void gfx_camera(const M4*view,float fovy);
@@ -33,3 +33,7 @@ typedef struct { float cx,cy,sx,sy,gx,gy; uint32_t held,down; bool touch,touchDo
 enum { K_A=1,K_B=2,K_SELECT=4,K_START=8,K_RIGHT=16,K_LEFT=32,K_UP=64,K_DOWN=128,K_R=256,K_L=512,K_X=1024,K_Y=2048,K_ZL=1<<14,K_ZR=1<<15 };
 void app_init(void); bool app_update(const Pad*p,float dt); void app_top(float eye); void app_bottom(void);
 extern float app_depth;
+// graphics settings: edges 0 automatic, 1 always smooth, 2 off; flat: no 3D depth; half: 30 pictures a second; touch: the bottom screen 0 automatic, 1 in every picture, 2 in every second one
+typedef struct{unsigned char edges,flat,half,touch,speed;}Gset; const Gset*app_gset(void);
+extern int gfx_place;                                          // which place is on the screen: 0 to 5, or -1
+typedef struct{float fps,cpu,gpu;int ease;}Speed; void plat_speed(Speed*s); // ms per picture; ease: what was left out in this place to keep up

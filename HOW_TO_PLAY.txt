@@ -1,4 +1,4 @@
-PAL SPORTS v0.3.3 for the Nintendo 3DS (custom firmware needed)
+PAL SPORTS v0.4 for the Nintendo 3DS (custom firmware needed)
 
 INSTALL
 Install it over any older version: your PALs, prizes and medals stay.
@@ -36,4 +36,12 @@ Menu, Online leaderboard. It asks before it shows you to anyone. If you say yes,
 SETTINGS FILES
 Your progress is in /3ds/PALSports/save.bin.
 
-LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.3.3.zip.
+GRAPHICS AND SPEED (Options)
+  Automatic shows everything. Only a place that is too much for your console
+  draws the touch screen less often, and then gives up smooth edges.
+  Full looks never leaves anything out. Fastest turns off smooth edges and 3D.
+  PALs, crowds, light and talk stay the same in all of them.
+  Show the speed puts pictures per second on the top screen, with the time for
+  the graphics chip and the game. Under 16.7 ms each means a full 60.
+
+LICENCES are in the app under romfs:/legal, and the source code is in PALSports-source-v0.4.zip.

@@ -51,7 +51,7 @@ void cam_use(const Cam*c){
   look(c->e,c->a,c->f);}
 bool visible(V3 p,float r){V3 v=xf(&view,p);float th=tanf(fov/2),tx=th*400/240*1.08f,d=-v.z;return d>-r&&d<gfx_far+r&&fabsf(v.x)-d*tx<r*2&&fabsf(v.y)-d*th<r*1.6f;}
 bool project(V3 p,float*x,float*y){V3 v=xf(&view,p);if(v.z>-.1f)return false;float k=120/tanf(fov/2)/-v.z;*x=200+v.x*k;*y=120-v.y*k;return true;}
-static int vbMod,vbSc,*mod;typedef struct{int tex,first,n,flags;}Chunk;static struct{int n;Chunk*c;}sc[SC_N];
+static int vbMod,vbSc,*mod;typedef struct{int tex,first,n,flags;float c[3],h[3];}Chunk;static struct{int n;Chunk*c;}sc[SC_N];
 #include "lamps.h"
 // The light on somebody: a base light, and a main light from the side where the lamps are. The shader adds the main light by how far
 // a corner lies on the lamps' side of the body. place_: -2 a bright room (menus, the maker), -1 the open air, 0 and up: a scene
@@ -66,13 +66,15 @@ void lamp_light(bool on,V3 p,float s){lit_on=on;if(!on){gfx_la[0]=gfx_la[1]=gfx_
 void part(int id,const M4*m,const uint8_t*c,float k,int tx,float du,float dv,int fl){if(rec_on)rec_part(id,m,c,k,tx,du,dv,fl);float t[4]={c[0]/255.f*k,c[1]/255.f*k,c[2]/255.f*k,1};if(lit_on)for(int j=0;j<4;j++){gfx_lg[j]=j==3?ld_[3]:0;for(int i=0;i<3;i++)gfx_lg[j]+=ld_[i]*m->m[i][j];}gfx_draw(vbMod,mod[id*2],mod[id*2+1],tx,m,t,du,dv,fl);}
 void gfx_glass(int id,const M4*m){float t[4]={.80f,.93f,1,.22f};gfx_draw(vbMod,mod[id*2],mod[id*2+1],tex[TX_WHITE],m,t,0,0,F_BLEND|F_NOWRITE|F_CULL);}
 void ballm(V3 p,float r,const uint8_t*c,bool low){M4 m=mm(mt(p.x,p.y,p.z),ms(r,r,r));part(low?M_BALLLOW:M_BALL,&m,c,1.05f,tex[TX_WHITE],0,0,F_CULL);}
-float crowd_x;
-void scene(int id){M4 I=ident();place_=id;for(int i=0;i<sc[id].n;i++){Chunk*c=&sc[id].c[i];int g=c->flags>>5;M4 m=I;if(g){float w=crowd_x;m.m[1][3]=g==3?fabsf(sinf(T*(3.4f+w*3.6f)))*(.07f+.24f*w):(.5f+.5f*sinf(T*(1.6f+g*.5f+w*5)+g*2))*(.03f+.16f*w);} // three groups of the crowd bob in their own time
+float crowd_x;int gfx_place=-1;
+// is a box anywhere in the picture? h: half its size. A little room is left for the two eyes of the 3D picture and for the crowd that jumps
+static bool box_seen(const float*c,const float*h){V3 v=xf(&view,v3(c[0],c[1]+.2f,c[2]));float e[3];for(int i=0;i<3;i++)e[i]=fabsf(view.m[i][0])*(h[0]+.1f)+fabsf(view.m[i][1])*(h[1]+.3f)+fabsf(view.m[i][2])*(h[2]+.1f);float ty=tanf(fov/2)*1.02f,tx=ty*400/240+.018f,d=-v.z+e[2];return d>0&&-v.z-e[2]<gfx_far&&fabsf(v.x)-e[0]<tx*d+.25f&&fabsf(v.y)-e[1]<ty*d+.05f;}
+void scene(int id){M4 I=ident();place_=gfx_place=id;for(int i=0;i<sc[id].n;i++){Chunk*c=&sc[id].c[i];if(!box_seen(c->c,c->h))continue;int g=c->flags>>5;M4 m=I;if(g){float w=crowd_x;m.m[1][3]=g==3?fabsf(sinf(T*(3.4f+w*3.6f)))*(.07f+.24f*w):(.5f+.5f*sinf(T*(1.6f+g*.5f+w*5)+g*2))*(.03f+.16f*w);} // three groups of the crowd bob in their own time
   gfx_draw(vbSc,c->first,c->n,tex[c->tex],&m,0,0,0,c->flags&31);}}
 const uint8_t SKYDAY[4][3]={{214,238,250},{160,212,246},{92,170,238},{52,118,214}},SKYEVE[4][3]={{255,206,150},{240,170,160},{140,130,200},{70,80,160}};
 static void clouds(bool day){static Vtx v[9*5*6];int n=0;uint32_t h=77;for(int i=0;i<9;i++){h=h*1103515245u+12345;float a=i*2*PI/9+(h>>16&255)/400.f+T*.0025f,el=.17f+(h>>8&127)/420.f,big=.055f+(h>>20&63)/900.f;for(int k=0;k<5;k++){float da=(k-2)*big*.95f,r=big*(k==2?1.15f:k==1||k==3?.92f:.60f),rr=gfx_far*.78f,ce=cosf(el);static const float o[6][2]={{-1,-1},{1,-1},{1,1},{-1,-1},{1,1},{-1,1}};
   for(int j=0;j<6;j++){float A=a+da+o[j][0]*r*1.25f,E=el+r*.35f+o[j][1]*r*.80f;uint8_t w=o[j][1]<0?day?226:236:255;v[n++]=(Vtx){eye.x+cosf(A)*ce*rr,eye.y+sinf(E)*rr,eye.z+sinf(A)*ce*rr,o[j][0]*.5f+.5f,o[j][1]*.5f+.5f,w,day?w+4>255?255:w+4:210,day?255:210,day?235:120};}}}gfx_dyn(v,n,tex[TX_BLOB],0,F_BLEND|F_NOWRITE|F_NOTEST);}
-void skybox(const uint8_t c[4][3]){place_=-1;static const float el[4]={-.55f,.10f,.42f,1.35f};static Vtx v[12*3*6];int n=0;for(int i=0;i<12;i++)for(int j=0;j<3;j++){static const int o[6][2]={{0,0},{1,0},{1,1},{0,0},{1,1},{0,1}};for(int k=0;k<6;k++){float a=(i+o[k][0])*PI/6;int e=j+o[k][1];float r=gfx_far*.8f;v[n++]=(Vtx){eye.x+cosf(a)*cosf(el[e])*r,eye.y+sinf(el[e])*r,eye.z+sinf(a)*cosf(el[e])*r,0,0,c[e][0],c[e][1],c[e][2],255};}}gfx_dyn(v,n,tex[TX_WHITE],0,F_NOWRITE|F_NOTEST);clouds(c==SKYDAY);}
+void skybox(const uint8_t c[4][3]){place_=gfx_place=-1;static const float el[4]={-.55f,.10f,.42f,1.35f};static Vtx v[12*3*6];int n=0;for(int i=0;i<12;i++)for(int j=0;j<3;j++){static const int o[6][2]={{0,0},{1,0},{1,1},{0,0},{1,1},{0,1}};for(int k=0;k<6;k++){float a=(i+o[k][0])*PI/6;int e=j+o[k][1];float r=gfx_far*.8f;v[n++]=(Vtx){eye.x+cosf(a)*cosf(el[e])*r,eye.y+sinf(el[e])*r,eye.z+sinf(a)*cosf(el[e])*r,0,0,c[e][0],c[e][1],c[e][2],255};}}gfx_dyn(v,n,tex[TX_WHITE],0,F_NOWRITE|F_NOTEST);clouds(c==SKYDAY);}
 static Vtx bv[2400],sv[600],pv3[1800];static int nb,ns,np3;
 void blob(V3 p,float r,int a){if(ns+6>600||!visible(p,r))return;static const float o[6][2]={{-1,-1},{1,1},{1,-1},{-1,-1},{-1,1},{1,1}};for(int k=0;k<6;k++)sv[ns++]=(Vtx){p.x+o[k][0]*r,p.y,p.z+o[k][1]*r,o[k][0]*.5f+.5f,o[k][1]*.5f+.5f,10,14,30,(uint8_t)a};}
 void blobs_draw(void){if(ns)gfx_dyn(sv,ns,tex[TX_BLOB],0,F_BLEND|F_NOWRITE);ns=0;}
@@ -93,8 +95,9 @@ void snd(int s,float v,float p){if(s==S_CHEER||s==S_CLAP)crowd_x=fmaxf(crowd_x,s
 void snd3(int s,V3 p,float v,float pitch){if(S.sfx)return;V3 d=xf(&view,p);float l=len(d),k=v/(1+l*l*.0025f);if(k>.02f)plat_play(s,clampf(k,0,1),clampf(d.x/(l+1),-1,1)*.7f,pitch);}
 void tone(void){snd(S_MENU,.4f,1);}
 void core_init(void){static const char*N[TX_N]={"white","grass","dirt","court","canvas","concrete","lane","parquet","crowd","ads","camo","bball","faces","font","blob","iris","beard","jersey","net","logo","line","blades","suits","ach","letters"};for(int i=0;i<TX_N;i++)tex[i]=gfx_tex(N[i],i<TX_MIPS?1:i>=TX_NET?2:0);
-  int n;void*m;vbMod=gfx_vfile("models.bin",1,&m);mod=(int*)m+2;met=plat_load("font.met",&n);
-  vbSc=gfx_vfile("scenes.bin",0,&m);int*q=(int*)m+1;for(int i=0;i<SC_N;i++){sc[i].n=*q++;sc[i].c=(Chunk*)q;q+=sc[i].n*4;}}
+  int n;void*m;vbMod=gfx_vfile("models.bin",&m);mod=(int*)m+2;met=plat_load("font.met",&n);
+  vbSc=gfx_vfile("scenes.bin",&m);int*q=m;for(int i=0;i<SC_N;i++){sc[i].n=*q++;sc[i].c=(Chunk*)q;q+=sc[i].n*10;}}
 #ifndef __3DS__
-int gfx_vfile(const char*name,int word,void**head){int n;uint8_t*d=plat_load(name,&n);int k=((int*)d)[word];*head=d;return gfx_vbuf((Vtx*)(d+n-k*sizeof(Vtx)),k);}
+int gfx_vfile(const char*name,void**head){int n;uint8_t*d=plat_load(name,&n);int*q=(int*)d,nh=q[1],ni=q[2],nv=q[3],nb=q[4],*b=q+5;(void)nv;uint8_t*h=(uint8_t*)(b+nb*2);uint16_t*ix=(uint16_t*)(h+nh);Vtx*v=(Vtx*)((uint8_t*)ix+((ni*2+15)&~15)),*o=malloc(ni*sizeof(Vtx));*head=h;
+  for(int i=0,k=0;i<ni;i++){while(k+1<nb&&i>=b[k*2+2])k++;o[i]=v[b[k*2+1]+ix[i]];}return gfx_vbuf(o,ni);}
 #endif
